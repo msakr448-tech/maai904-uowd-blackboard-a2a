@@ -1,0 +1,60 @@
+# Split deployment: Pub/Sub broker, independent Blackboard server, Node.js agent and the agents host / web UI.
+#   python scripts/init_demo_env.py     (creates .env with SECRET_KEY and A2A_SHARED_KEY)
+#   docker compose -f docker-compose.yml -f docker-compose.a2a.yml up --build
+# NOT verified in the packaging environment (no Docker there). The same topology is verified without Docker by
+# `python scripts/run_split.py` and tests/test_split_deployment.py. Each service has its own SQLite file.
+services:
+  app:
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      SECRET_KEY: ${SECRET_KEY:?Set a strong SECRET_KEY in .env}
+      A2A_SHARED_KEY: ${A2A_SHARED_KEY:?Set A2A_SHARED_KEY in .env}
+      DB_PATH: /app/runtime/app.db
+      BLACKBOARD_A2A_BASE: http://blackboard:8001
+      PUBSUB_URL: http://broker:8002
+      A2A_REMOTE_AGENTS: PatientHistoryAgent=http://node-agent:8010
+    depends_on:
+      blackboard: {condition: service_healthy}
+      broker: {condition: service_healthy}
+  broker:
+    build: .
+    command: ["python", "-m", "uvicorn", "app.pubsub.service:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set a strong SECRET_KEY in .env}
+      A2A_SHARED_KEY: ${A2A_SHARED_KEY:?Set A2A_SHARED_KEY in .env}
+      DB_PATH: /app/runtime/pubsub.db
+    volumes: [smartassist_runtime:/app/runtime]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+  blackboard:
+    build: .
+    command: ["python", "-m", "uvicorn", "app.blackboard.standalone:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set a strong SECRET_KEY in .env}
+      A2A_SHARED_KEY: ${A2A_SHARED_KEY:?Set A2A_SHARED_KEY in .env}
+      DB_PATH: /app/runtime/blackboard.db
+      PUBSUB_URL: http://broker:8002
+      PUBSUB_IDENTITY: blackboard
+    volumes: [smartassist_runtime:/app/runtime]
+    depends_on:
+      broker: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+  node-agent:
+    image: node:22-slim
+    working_dir: /agent
+    command: ["node", "patient_history_agent.mjs"]
+    volumes: ["./agents_node:/agent:ro"]
+    environment:
+      A2A_SHARED_KEY: ${A2A_SHARED_KEY:?Set A2A_SHARED_KEY in .env}
+      BLACKBOARD_URL: http://blackboard:8001
+      NODE_AGENT_PORT: "8010"
+      NODE_AGENT_HOST: 0.0.0.0
+    depends_on:
+      blackboard: {condition: service_healthy}

@@ -1,0 +1,208 @@
+department: research
+articles:
+  - id: RES-001
+    question: "Does UOWD offer PhD or research degrees?"
+    paraphrases:
+      - "phd at uowd"
+      - "Can I do a doctorate here?"
+      - "research degrees"
+      - "doctoral program uowd"
+      - "masters by research"
+      - "fi PhD?"
+    answer: |
+      Research degree options, entry requirements and how to apply are handled by Research and Graduate Studies. Availability can change, so I can raise your question with the team so they can tell you what is currently offered in your field. Please share your name, your field of interest and your highest qualification.
+    audience: [visitor, student]
+    tags: [phd, research degree, doctorate]
+    links:
+      - {title: "Study Postgraduate at UOWD", url: "https://pages.uowdubai.ac.ae/study-postgraduate"}
+    escalation:
+      action: refer
+      reason: "Research office advice"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-002
+    question: "How do I find a research supervisor?"
+    paraphrases:
+      - "find supervisor"
+      - "who can supervise my phd"
+      - "contact potential supervisor"
+      - "research areas of faculty"
+      - "supervisor for my thesis"
+    answer: |
+      Look at the research interests of academic staff in your faculty and prepare a short research proposal before you get in touch. Research and Graduate Studies can help match you with possible supervisors. I can raise a request with the team for you.
+    audience: [visitor, student]
+    tags: [supervisor, phd, proposal]
+    links: []
+    escalation:
+      action: refer
+      reason: "Matching by research office"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-003
+    question: "Do I need ethics approval for my research project?"
+    paraphrases:
+      - "ethics approval"
+      - "research with human participants"
+      - "survey ethics application"
+      - "do i need ethics for interviews"
+      - "human research ethics"
+    answer: |
+      Research involving people (for example surveys, interviews or experiments) or sensitive data generally needs ethics approval before you start collecting data. Talk to your supervisor first, then follow the university ethics process. Approval decisions are made by the ethics committee, not by me. I can raise a question with Research and Graduate Studies for you.
+    steps:
+      - "Discuss your project and methods with your supervisor."
+      - "Prepare your ethics application, consent forms and survey or interview questions."
+      - "Submit through the university ethics process and wait for approval before collecting data."
+    audience: [student, staff]
+    tags: [ethics, human participants, approval]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: none
+      reason: "Process information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-004
+    question: "What is the status of my ethics application?"
+    paraphrases:
+      - "ethics status"
+      - "ethics approval taking long"
+      - "has my ethics been approved"
+      - "ethics committee decision"
+      - "ethics revisions requested"
+    answer: |
+      I cannot see ethics applications or decisions. I can raise a request with Research and Graduate Studies to check the status for you; please include your name, your supervisor's name and your application reference if you have one.
+    audience: [student, staff]
+    tags: [ethics, status]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff must check the application"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-005
+    question: "How do I apply for research funding or grants?"
+    paraphrases:
+      - "research grants"
+      - "funding for my research"
+      - "internal grant uowd"
+      - "conference funding"
+      - "apply for research money"
+    answer: |
+      Research and Graduate Studies shares information about internal and external funding calls and can help with applications. Eligibility and deadlines depend on each scheme. I can raise a request with the team so they can tell you what is open now.
+    audience: [staff, student]
+    tags: [grants, funding, conference]
+    links: []
+    escalation:
+      action: refer
+      reason: "Advice from research office"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-006
+    question: "What research centres or groups does UOWD have?"
+    paraphrases:
+      - "research centres"
+      - "research groups uowd"
+      - "join a research lab"
+      - "research areas at uowd"
+      - "research institute dubai"
+    answer: |
+      UOWD faculties carry out research across their subject areas, and Research and Graduate Studies can tell you about current research centres and groups. I can raise your question with the team; tell me which area interests you.
+    audience: [visitor, student, staff]
+    tags: [research centres, groups]
+    links: []
+    escalation:
+      action: refer
+      reason: "Information from research office"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-007
+    question: "Can I get help publishing my research?"
+    paraphrases:
+      - "publication support"
+      - "how to publish a paper"
+      - "choose a journal"
+      - "open access fees"
+      - "predatory journals check"
+    answer: |
+      Research and Graduate Studies and the Library can help with choosing a suitable journal, avoiding predatory publishers and understanding open access options. Talk to your supervisor or co-authors too. I can raise a request for publication support for you.
+    audience: [student, staff]
+    tags: [publication, journal, open access]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: refer
+      reason: "Advice from research staff and librarians"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-008
+    question: "How do I submit my thesis?"
+    paraphrases:
+      - "thesis submission"
+      - "submit dissertation"
+      - "thesis format requirements"
+      - "thesis examination process"
+      - "deadline for thesis"
+    answer: |
+      Thesis submission follows the university's research degree rules, including formatting, supervisor approval and the examination process. Confirm the current requirements and your deadline with your supervisor and Research and Graduate Studies well before you submit. I can raise a request with the team for you.
+    audience: [student]
+    tags: [thesis, dissertation, submission]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: none
+      reason: "Process information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"
+
+  - id: RES-009
+    question: "I want to extend my research candidature or change my supervisor."
+    paraphrases:
+      - "extend candidature"
+      - "change supervisor"
+      - "thesis extension"
+      - "problem with my supervisor"
+      - "suspend phd"
+    answer: |
+      Extensions, suspensions and supervisor changes are formal requests that need approval under the research degree rules. I cannot approve them, but I can raise a confidential request with Research and Graduate Studies. Include your name, student number, supervisor and the reason for your request.
+    audience: [student]
+    tags: [extension, supervisor change, candidature]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Formal approval required"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Research & Graduate Studies"

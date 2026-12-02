@@ -1,0 +1,252 @@
+department: international
+articles:
+  - id: INT-001
+    question: "Can UOWD sponsor my student visa?"
+    paraphrases:
+      - "student visa"
+      - "Does the university provide visa sponsorship?"
+      - "visa for international students"
+      - "uowd visa sponsorship"
+      - "i need visa to study in dubai"
+      - "fi visa min el jam3a?"
+    answer: |
+      UOWD can provide student visa sponsorship for eligible students. Information on visa sponsorship is included on the official fees pages, including the Master's Degree Fees page. The requirements, costs and steps are confirmed by the International Students and Visa team. I can raise a request with them for you; please give your full name and passport country.
+    audience: [visitor, student]
+    tags: [visa, sponsorship, international]
+    links:
+      - {title: "Master's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree"}
+    escalation:
+      action: none
+      reason: "General information; ticket on request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-002
+    question: "What documents do I need for my student visa application?"
+    paraphrases:
+      - "visa documents"
+      - "papers needed for student visa"
+      - "what to submit for visa"
+      - "passport validity visa"
+      - "photo requirements visa"
+    answer: |
+      Visa applications usually need a valid passport copy, a passport-size photo and your offer or enrolment confirmation, and you may be asked for other documents. The exact list is set by UAE authorities and can change, so the International team will send you the current checklist. I can raise a request so they can send it to you.
+    audience: [visitor, student]
+    tags: [visa documents, passport, checklist]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Current checklist from International team"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-003
+    question: "What is the status of my visa application?"
+    paraphrases:
+      - "visa status"
+      - "Is my visa ready?"
+      - "visa taking long"
+      - "update on my residence visa"
+      - "when will i get my visa"
+    answer: |
+      I cannot see the status of individual visa applications. I can raise a request with the International Students and Visa team to check for you; please give your full name, student number or application ID, and passport country.
+    audience: [visitor, student]
+    tags: [visa status, update]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff must check the visa file"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-004
+    question: "How do I get an Emirates ID and complete the medical test?"
+    paraphrases:
+      - "emirates id"
+      - "medical fitness test for visa"
+      - "biometrics appointment"
+      - "where to do medical test"
+      - "emirates id application student"
+    answer: |
+      As part of the UAE residence visa process, sponsored students normally complete a medical fitness test and an Emirates ID application with biometrics. The International team will guide you through the steps and appointments for your case. I can raise a request so they can contact you with the next steps.
+    audience: [student]
+    tags: [emirates id, medical test, biometrics]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Appointments arranged with International team"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-005
+    question: "How do I renew my student visa?"
+    paraphrases:
+      - "visa renewal"
+      - "my visa is expiring"
+      - "extend student visa"
+      - "renew residence visa uowd"
+      - "visa expiry next month"
+    answer: |
+      Start the renewal well before your visa expires, because you need to be enrolled and meet the sponsorship conditions. The International team will tell you the documents, costs and timing. I can raise a renewal request for you; please include your student number and your visa expiry date.
+    audience: [student]
+    tags: [visa renewal, expiry]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff must process the renewal"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-006
+    question: "What happens to my visa if I withdraw or finish my studies?"
+    paraphrases:
+      - "visa cancellation"
+      - "cancel student visa after graduation"
+      - "visa after withdrawal"
+      - "leaving the uae visa"
+      - "grace period after visa cancel"
+    answer: |
+      A UOWD-sponsored visa is linked to your enrolment, so it usually has to be cancelled when you withdraw or complete your studies. The rules and time limits are set by UAE authorities, so contact the International team before you change your enrolment or leave the country. I can raise this with them for you.
+    audience: [student]
+    tags: [visa cancellation, withdrawal, graduation]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Visa status change needs staff action"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-007
+    question: "Does UOWD provide student housing?"
+    paraphrases:
+      - "accommodation"
+      - "Is there a dorm or hostel?"
+      - "where can i live in dubai as a student"
+      - "student housing near uowd"
+      - "help finding accommodation"
+      - "sakan lil students?"
+    answer: |
+      The International team can give guidance on housing options for students in Dubai. Before you sign anything, check the contract, location and transport options. I can raise a request so the team can share the current housing guidance with you.
+    audience: [visitor, student]
+    tags: [housing, accommodation, dorm]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Housing guidance from International team"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-008
+    question: "What should I do when I arrive in Dubai as a new international student?"
+    paraphrases:
+      - "arrival in dubai"
+      - "new international student checklist"
+      - "first week in uae"
+      - "airport pickup"
+      - "arrival support uowd"
+    answer: |
+      Let the International team know your arrival date so they can guide you on your visa steps, medical test, Emirates ID and orientation. Keep your passport, offer letter and documents with you. Make sure you attend orientation so you can set up your accounts and meet other students.
+    steps:
+      - "Tell the International team your arrival date."
+      - "Keep your passport, visa papers and offer letter with you."
+      - "Complete your medical test and Emirates ID steps as guided."
+      - "Attend orientation and set up your university accounts."
+    audience: [student]
+    tags: [arrival, orientation, new student]
+    links:
+      - {title: "MY|UOWD Student Video Tutorials", url: "https://my.uowdubai.ac.ae/student-video-tutorials"}
+    escalation:
+      action: none
+      reason: "General guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-009
+    question: "Do I need health insurance as an international student?"
+    paraphrases:
+      - "health insurance visa"
+      - "medical insurance requirement"
+      - "is insurance included"
+      - "insurance for student visa"
+      - "do i need my own insurance"
+    answer: |
+      Health insurance is generally required for UAE residence visas. Whether it is arranged through the university or by you depends on your situation. The International team can confirm what you need. I can raise the question for you.
+    audience: [visitor, student]
+    tags: [health insurance, visa]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Case-specific confirmation"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-010
+    question: "Can I travel outside the UAE while my visa is being processed?"
+    paraphrases:
+      - "travel during visa processing"
+      - "can i go home in the break"
+      - "leaving uae with visa in process"
+      - "travel with student visa"
+      - "passport with immigration"
+    answer: |
+      Travelling while your visa is being processed can cause problems, so please check with the International team before you book any travel. They can tell you whether it is safe to travel at your stage of the process. I can raise this with them now.
+    audience: [student]
+    tags: [travel, visa processing]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Case-specific visa advice"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"
+
+  - id: INT-011
+    question: "Can my family come to the UAE on my student visa?"
+    paraphrases:
+      - "sponsor family student visa"
+      - "can my parents visit me"
+      - "dependent visa"
+      - "bring spouse to dubai"
+      - "family visa for student"
+    answer: |
+      Family sponsorship and visit visas follow UAE immigration rules, which can change. The International team can explain what is possible in your situation. I can raise this with them for you.
+    audience: [student]
+    tags: [family, dependents, visit visa]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Immigration rules need staff confirmation"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "International Students & Visa"

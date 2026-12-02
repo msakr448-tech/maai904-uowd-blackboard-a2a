@@ -1,0 +1,330 @@
+department: admissions
+articles:
+  - id: ADM-001
+    question: "How do I apply to UOWD?"
+    paraphrases:
+      - "how to apply for uowd"
+      - "What is the application process for the University of Wollongong in Dubai?"
+      - "i want to join uowd, where do i start"
+      - "aplication process pls"
+      - "kaif a9eer student in UOWD? how to apply"
+      - "Steps to submit an application for a bachelor or master program"
+    answer: |
+      You can start your application through the Join UOWD section of the official website, which lists the steps for undergraduate and postgraduate applicants. Choose your program first, check its entry requirements, then prepare your documents and submit the application. Once it is submitted, the Admissions team reviews it and contacts you by email about next steps.
+    steps:
+      - "Choose the program you are interested in (see the Program Selection Guide)."
+      - "Check the entry and English language requirements for that program."
+      - "Prepare scanned copies of your documents (academic certificates, transcripts, passport and any test results)."
+      - "Submit your application through the Join UOWD page."
+      - "Watch your personal email for messages from Admissions about your application."
+    audience: [visitor]
+    tags: [apply, application, join, how to apply]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "General process information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-002
+    question: "What are the entry requirements for a bachelor's degree?"
+    paraphrases:
+      - "bachelor entry requirements"
+      - "What grades do I need to get into an undergraduate program?"
+      - "min requirements for undergrad?"
+      - "Do I qualify for a bachelor degree with my high school results?"
+      - "what marks needed for engineering at uowd"
+      - "shu el requirements for bachelor?"
+    answer: |
+      Entry requirements depend on the program you choose and the school curriculum you studied (for example UAE, British, American, IB or Indian curricula). The current minimum requirements for each program are published on the Join UOWD page and in the Program Selection Guide. Some programs also have subject prerequisites, such as mathematics for engineering and IT. If you are unsure whether your results qualify, I can raise this with Admissions so an officer can check your case.
+    audience: [visitor]
+    tags: [entry requirements, undergraduate, bachelor, eligibility]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Published requirements; offer ticket if the user wants a personal check"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-003
+    question: "What are the entry requirements for a master's degree?"
+    paraphrases:
+      - "master entry requirements"
+      - "Can I apply for a postgraduate program with my bachelor's degree?"
+      - "do i need work experience for mba"
+      - "requirments for masters at uowd"
+      - "What qualifications are needed for postgraduate study?"
+      - "ana 3andi bachelor, can I do master here?"
+    answer: |
+      Master's programs generally require a recognised bachelor's degree, and some programs also ask for relevant work experience or a specific undergraduate background. The exact requirements for each master's program are listed on the Master's Degrees page and the Study Postgraduate page. Admissions makes the final decision on eligibility, so if your background is unusual I can raise your question with them.
+    audience: [visitor]
+    tags: [entry requirements, postgraduate, master, mba]
+    links:
+      - {title: "Master's Degrees at UOWD", url: "https://www.uowdubai.ac.ae/degrees/masters"}
+      - {title: "Study Postgraduate at UOWD", url: "https://pages.uowdubai.ac.ae/study-postgraduate"}
+    escalation:
+      action: none
+      reason: "Published requirements"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-004
+    question: "What English language test scores do I need?"
+    paraphrases:
+      - "ielts requirement"
+      - "Which English proficiency tests does UOWD accept?"
+      - "do i need toefl to apply"
+      - "english requirment for uowd"
+      - "Is there an English exemption if I studied in English?"
+      - "IELTS score kam lazim?"
+    answer: |
+      Every program has a minimum English language requirement, and the accepted tests and minimum scores are published on the Join UOWD page. In some cases previous study in English may be considered, but this is assessed by Admissions. If you do not yet meet the requirement, ask Admissions about English pathway options. I cannot confirm a specific score for your situation, but I can raise the question with Admissions for you.
+    audience: [visitor]
+    tags: [english, ielts, toefl, language requirement]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+    escalation:
+      action: none
+      reason: "Published information; exemptions decided by Admissions"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-005
+    question: "What documents do I need to submit with my application?"
+    paraphrases:
+      - "documents required for admission"
+      - "Which papers should I prepare before applying?"
+      - "what do i upload in the application"
+      - "docs needed to apply?"
+      - "Do I need an equivalency certificate for my school certificate?"
+      - "eish el documents el matlooba?"
+    answer: |
+      Applicants are usually asked for copies of their academic certificates and transcripts, a valid passport, a passport-size photo, and English test results if required. Residents of the UAE are normally asked for an Emirates ID copy, and depending on your curriculum you may need an equivalency or attested certificate. The exact list depends on your program and background, so please check the Join UOWD page or ask Admissions to confirm before you submit.
+    steps:
+      - "Scan your certificates and transcripts clearly (all pages)."
+      - "Prepare your passport copy and, if you live in the UAE, your Emirates ID copy."
+      - "Add your English test result if your program requires one."
+      - "Check the Join UOWD page for any program-specific documents."
+    audience: [visitor]
+    tags: [documents, application, certificates, equivalency]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+    escalation:
+      action: none
+      reason: "General checklist"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-006
+    question: "When are the intakes and application deadlines?"
+    paraphrases:
+      - "when can i start at uowd"
+      - "What are the intake dates for next year?"
+      - "application deadline?"
+      - "Is there a January intake?"
+      - "When does the next trimester start for new students?"
+      - "intake emta?"
+    answer: |
+      UOWD accepts new students at more than one point in the academic year, and the current intake dates and application deadlines are published on the official website. Dates change each year, so please check the Join UOWD page for the latest information. If you need to know whether a particular program is open for a specific intake, I can raise this with Admissions for you.
+    audience: [visitor]
+    tags: [intake, deadline, start date, trimester]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+    escalation:
+      action: none
+      reason: "Published dates"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-007
+    question: "How can I check the status of my application?"
+    paraphrases:
+      - "application status"
+      - "I applied last week, have I been accepted?"
+      - "any update on my admission?"
+      - "status of my aplication pls"
+      - "When will I hear back about my application?"
+      - "Has my offer letter been issued?"
+    answer: |
+      I cannot see or share the status of individual applications. Admissions will contact you by the personal email you used to apply, so please check your inbox and spam folder. If you have not heard back, I can raise a request with Admissions for you; please have your full name, personal email, application or reference number and the program you applied for ready.
+    audience: [visitor]
+    tags: [application status, offer, acceptance]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Needs Admissions to look up the applicant record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-008
+    question: "Will I be accepted with my grades?"
+    paraphrases:
+      - "can i get in with 70 percent"
+      - "Am I eligible for admission with my qualifications?"
+      - "will uowd accept me"
+      - "chances of admission with low grades?"
+      - "Can you confirm I meet the requirements for Computer Science?"
+      - "my marks are borderline, will i get admission?"
+    answer: |
+      I am not able to make or predict admission decisions; only the Admissions team can assess your qualifications. You can compare your results with the published minimum requirements for your program, and I can raise a request so an admissions officer reviews your case. Please be ready to share your full name, personal email, program of interest and a summary of your qualifications.
+    audience: [visitor]
+    tags: [eligibility, admission decision, grades]
+    links:
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: auto_ticket
+      reason: "Admission decisions require an admissions officer"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-009
+    question: "How do I contact the Admissions office?"
+    paraphrases:
+      - "admissions email"
+      - "What is the contact number for UOWD?"
+      - "how to reach admission team"
+      - "admisions contact?"
+      - "I want to speak to someone about applying"
+      - "raqam el university?"
+    answer: |
+      You can email Admissions at admissions@uowdubai.ac.ae. For general enquiries you can call UOWD on 800-UOWD (8693) from inside the UAE or +971 4 278 1800 from abroad, or email info@uowdubai.ac.ae.
+    audience: [visitor, student]
+    tags: [contact, admissions, phone, email]
+    links:
+      - {title: "UOWD home page", url: "https://www.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Verified contact details"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae (main university and admissions contacts)"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-010
+    question: "Can I visit the campus or attend an open day?"
+    paraphrases:
+      - "open day"
+      - "Is there a campus tour for prospective students?"
+      - "can i come see the uni before applying"
+      - "when is the next open house"
+      - "Can my parents meet an advisor on campus?"
+      - "campus visit possible?"
+    answer: |
+      UOWD runs open days and information sessions for future students, and you can also arrange to meet an advisor on campus in Dubai Knowledge Park. Event dates are announced on the official website. I can raise a request with Admissions to arrange a visit or consultation; please share your name, personal email and the program you are interested in.
+    audience: [visitor]
+    tags: [open day, campus tour, visit, consultation]
+    links:
+      - {title: "UOWD home page", url: "https://www.uowdubai.ac.ae/"}
+    escalation:
+      action: refer
+      reason: "Admissions staff arrange visits"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-011
+    question: "Can I transfer to UOWD from another university?"
+    paraphrases:
+      - "transfer from another uni"
+      - "Will my previous credits be recognised if I transfer?"
+      - "credit transfer to uowd"
+      - "i studied 1 year somewhere else, can i continue at uowd"
+      - "How does advanced standing work?"
+      - "transfer student requirements"
+    answer: |
+      Yes, students can apply to transfer from another institution. You apply through the normal admissions process and include your official transcripts and subject outlines so that previous study can be assessed for credit (advanced standing). Whether credit is granted, and how much, is decided by the faculty, not by me. I can raise this with Admissions so they can guide you through the assessment.
+    steps:
+      - "Apply through the Join UOWD page as a transfer applicant."
+      - "Attach official transcripts from your current or previous institution."
+      - "Attach subject outlines or descriptions for the subjects you want credit for."
+      - "Wait for the faculty's credit assessment before you enrol."
+    audience: [visitor]
+    tags: [transfer, credit, advanced standing, recognition of prior learning]
+    links:
+      - {title: "Join UOWD", url: "https://www.uowdubai.ac.ae/join-uowd"}
+    escalation:
+      action: auto_ticket
+      reason: "Credit assessment is a faculty decision"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-012
+    question: "Can I defer my offer or change the program I applied for?"
+    paraphrases:
+      - "defer my offer"
+      - "I got an offer but want to start next intake"
+      - "change program before starting"
+      - "can i switch from business to IT after getting offer"
+      - "postpone admission?"
+      - "I need to delay my start date"
+    answer: |
+      Requests to defer an offer or change the program you applied for are handled by Admissions and depend on your offer conditions and program availability. I cannot approve this myself, but I can raise a request with Admissions. Please include your full name, personal email, application or reference number, the current program and what you want to change.
+    audience: [visitor]
+    tags: [defer, offer, change program, postpone]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Changes to an offer need Admissions to act on the applicant record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"
+
+  - id: ADM-013
+    question: "Is there an application fee?"
+    paraphrases:
+      - "application fee"
+      - "Do I have to pay to apply?"
+      - "how much does it cost to submit an application"
+      - "aplication fees uowd"
+      - "Is applying free?"
+    answer: |
+      Any application or registration fees that apply are published on the official UOWD fees pages for bachelor's and master's programs. I cannot quote an amount here because fees can change. If you cannot find the information, I can raise this with Admissions for you.
+    audience: [visitor]
+    tags: [application fee, cost, apply]
+    links:
+      - {title: "Bachelor's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree"}
+      - {title: "Master's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Admissions & Future Students"

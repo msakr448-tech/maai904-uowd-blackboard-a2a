@@ -1,0 +1,350 @@
+department: registry
+# Appeals and grievance questions come from the official Registry FAQ via the ingest code.
+# Article ids start at 101 here to avoid clashing with ids generated from that source.
+articles:
+  - id: REG-101
+    question: "Where is the Registry office and when is it open?"
+    paraphrases:
+      - "registry timings"
+      - "What are the Registry counter opening hours?"
+      - "where is registry"
+      - "is registry open on saturday"
+      - "Registry office location please"
+      - "wain el registry?"
+    answer: |
+      The Registry counter is on the 1st floor of the UOWD campus. It is open Monday to Friday from 8:30 AM to 6:30 PM, and Saturday to Sunday from 8:30 AM to 4:30 PM. You can also email Registry@uowdubai.ac.ae.
+    audience: [student]
+    tags: [registry, hours, location, contact]
+    links: []
+    escalation:
+      action: none
+      reason: "Verified contact details"
+    restricted: false
+    verified: true
+    source: "UOWD Registry FAQ"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-102
+    question: "Where can I find Registry forms?"
+    paraphrases:
+      - "registry forms"
+      - "Where do I download student request forms?"
+      - "form for withdrawal where"
+      - "documents and forms myuowd"
+      - "I need a form from registry"
+      - "wain alaqi el forms?"
+    answer: |
+      Registry forms are on MY|UOWD under Documents and Forms. You can search for the form you need by name, fill it in, and then hand it in at the Registry counter on the 1st floor or email it to Registry@uowdubai.ac.ae.
+    audience: [student]
+    tags: [forms, documents, myuowd]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: true
+    source: "UOWD Registry FAQ"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-103
+    question: "How do I request an official academic transcript?"
+    paraphrases:
+      - "transcript request"
+      - "I need my official transcript for a job application"
+      - "how to get transcript"
+      - "transcrpit plz"
+      - "Can I get a stamped copy of my grades?"
+      - "abgha transcript min registry"
+      - "academic record copy"
+    answer: |
+      Official transcripts are issued by Registry. Look for the transcript request form on MY|UOWD under Documents and Forms, complete it and submit it at the Registry counter or by email. Any fee and the processing time are explained on the form or by Registry. I cannot share your grades or records here, but I can raise the request with Registry for you.
+    steps:
+      - "Open MY|UOWD, go to Documents and Forms and search for the transcript request form."
+      - "Fill in your student number, the number of copies and how you want to receive them."
+      - "Submit the form at the Registry counter (1st floor) or email it to Registry@uowdubai.ac.ae."
+      - "Registry will tell you when your transcript is ready."
+    audience: [student]
+    tags: [transcript, grades, academic record]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: auto_ticket
+      reason: "Registry must issue an official record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-104
+    question: "How do I get an enrolment or to-whom-it-may-concern letter?"
+    paraphrases:
+      - "enrolment letter"
+      - "I need a letter saying I am a student for my visa"
+      - "to whom it may concern letter"
+      - "proof of enrollment for embassy"
+      - "letter for my employer that i study at uowd"
+      - "student status letter"
+    answer: |
+      Registry can issue letters confirming your enrolment, for example for an embassy, a bank or your employer. Request it using the letter request form on MY|UOWD under Documents and Forms, and say who the letter is addressed to and what it must state. I can raise the request with Registry for you; please give your student number, university email and the purpose of the letter.
+    steps:
+      - "Find the letter request form on MY|UOWD under Documents and Forms."
+      - "State who the letter is for and any wording the organisation needs."
+      - "Submit it at the Registry counter or by email."
+    audience: [student]
+    tags: [enrolment letter, proof of enrolment, letter]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: auto_ticket
+      reason: "Registry must produce an official document"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-105
+    question: "How do I enrol in or change my subjects?"
+    paraphrases:
+      - "add drop subjects"
+      - "How do I register for subjects next trimester?"
+      - "subject enrolment"
+      - "cant enrol in a subject its full"
+      - "how to swap a class"
+      - "enroll courses sols"
+    answer: |
+      Subject enrolment and changes are normally done online through SOLS (Student Online Services) using your UOW account, within the dates in the academic calendar. Check your program structure before choosing subjects. If SOLS will not let you enrol (for example a full class, a prerequisite block or a hold on your record), I can raise this with Registry for you.
+    audience: [student]
+    tags: [enrolment, add drop, subjects, sols]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service; ticket only if blocked"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-106
+    question: "How do I withdraw from a subject?"
+    paraphrases:
+      - "drop a subject"
+      - "Can I withdraw from one subject without penalty?"
+      - "withdraw from course"
+      - "i want to drop math this trimester"
+      - "last date to drop a subject"
+      - "subject withdrawl"
+    answer: |
+      You can withdraw from a subject within the dates in the academic calendar. Withdrawing before the published deadline usually has fewer academic and financial consequences than withdrawing later, so check the dates on MY|UOWD first. Think about how it affects your study load, visa conditions if you are sponsored by UOWD, and any scholarship. If you are past the deadline or unsure, I can raise this with Registry for you.
+    audience: [student]
+    tags: [withdraw, drop subject, deadline]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Process information; ticket if past deadline"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-107
+    question: "How do I withdraw from the university completely?"
+    paraphrases:
+      - "leave uowd"
+      - "I want to discontinue my studies"
+      - "withdraw from university"
+      - "how to quit my degree"
+      - "cancel my enrollment completely"
+      - "What happens if I withdraw from my program?"
+    answer: |
+      Withdrawing from your program is a formal process handled by Registry, and it can affect your fees, visa and academic record. Find the withdrawal form on MY|UOWD under Documents and Forms and submit it to Registry. Any refund is decided by Finance under the published policy, not by me. Before you decide, you may want to talk to your academic advisor or the counselling service. I can raise this with Registry for you.
+    steps:
+      - "Talk to your academic advisor about options such as a deferral."
+      - "Download the withdrawal form from MY|UOWD Documents and Forms."
+      - "Submit it at the Registry counter or by email."
+      - "If you hold a UOWD-sponsored visa, ask about the visa cancellation steps."
+    audience: [student]
+    tags: [withdraw, discontinue, leave university]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: auto_ticket
+      reason: "Changes the student record and may involve refunds and visa"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-108
+    question: "Can I defer my studies or take a leave of absence?"
+    paraphrases:
+      - "defer studies"
+      - "I need to take a break for one trimester"
+      - "leave of absence"
+      - "can i pause my degree"
+      - "deferral for medical reasons"
+      - "Is it possible to freeze my enrolment?"
+    answer: |
+      You can apply to defer your studies or take a leave of absence for a set period. Requests are made to Registry using the form on MY|UOWD under Documents and Forms, and you may need supporting documents such as a medical certificate. Approval is not automatic and can affect your visa and fees, so check with Registry before you stop attending. I can raise this with Registry for you.
+    audience: [student]
+    tags: [deferral, leave of absence, break]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: auto_ticket
+      reason: "Requires approval and a change to the student record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-109
+    question: "How do I change my program or major?"
+    paraphrases:
+      - "change major"
+      - "I want to switch from Finance to Marketing"
+      - "change of program"
+      - "transfer to another degree inside uowd"
+      - "can i change my course"
+      - "switch from business to computer science"
+    answer: |
+      Changing your program or major is done through a formal request to Registry, and the faculty assesses whether you meet the entry requirements and which completed subjects can count. Find the change of program form on MY|UOWD under Documents and Forms. It is a good idea to speak with an academic advisor first, because a change can affect how long you take to graduate. I can raise this with Registry for you.
+    audience: [student]
+    tags: [change program, change major, transfer]
+    links:
+      - {title: "MY|UOWD Documents and Forms", url: "https://my.uowdubai.ac.ae/documents-and-forms"}
+    escalation:
+      action: auto_ticket
+      reason: "Faculty approval and record change needed"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-110
+    question: "Where can I find the academic calendar?"
+    paraphrases:
+      - "academic calendar"
+      - "When does the trimester start and end?"
+      - "key dates"
+      - "when are holidays this term"
+      - "last day of classes?"
+      - "calender for autumn session"
+    answer: |
+      The UOWD academic calendar is available on MY|UOWD. It lists the start and end of each trimester, enrolment and withdrawal deadlines, exam periods and breaks. Always use the UOWD calendar rather than other campuses' dates, because UOWD dates can differ.
+    audience: [student, staff]
+    tags: [academic calendar, key dates, trimester]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-111
+    question: "How do I apply to graduate and attend the ceremony?"
+    paraphrases:
+      - "graduation"
+      - "When is the graduation ceremony?"
+      - "how to register for graduation"
+      - "convocation details"
+      - "can my family come to graduation"
+      - "graduation gown and tickets"
+    answer: |
+      When you are close to completing your degree, Registry announces how to apply to graduate and register for the ceremony through MY|UOWD and your university email. Ceremony dates, guest arrangements and gown details are shared in those announcements. Make sure any outstanding fees are cleared, because holds can stop you from graduating.
+    audience: [student]
+    tags: [graduation, ceremony, convocation]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-112
+    question: "Have I completed all requirements to graduate?"
+    paraphrases:
+      - "graduation eligibility check"
+      - "Am I eligible to graduate this trimester?"
+      - "how many credits left"
+      - "completion letter"
+      - "check if i finished my degree"
+      - "I need a course completion letter before the certificate"
+    answer: |
+      I cannot check your academic record, but Registry can confirm whether you have met all graduation requirements and issue a completion letter if you need one before your certificate. You can see your completed subjects in SOLS. I can raise a graduation eligibility request with Registry for you; please give your student number and university email.
+    audience: [student]
+    tags: [graduation, eligibility, completion letter]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Needs Registry to review the student record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-113
+    question: "How do I update my personal details or correct my name?"
+    paraphrases:
+      - "change my name in records"
+      - "My name is spelled wrong on my ID"
+      - "update phone number"
+      - "change address uowd record"
+      - "update passport details"
+      - "esmi ghalat in the system"
+    answer: |
+      You can usually update contact details such as your phone number or address yourself in SOLS. A name correction or change of passport details needs official documents, such as your passport, and must be processed by Registry. I can raise this with Registry for you; please attach a copy of the supporting document.
+    audience: [student]
+    tags: [personal details, name change, update record]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Registry must change the official record"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"
+
+  - id: REG-114
+    question: "How can I get my degree certificate attested or verified?"
+    paraphrases:
+      - "degree attestation"
+      - "My employer wants to verify my degree"
+      - "certificate verification"
+      - "attest degree for ministry"
+      - "replacement degree certificate"
+      - "lost my graduation certificate"
+    answer: |
+      Registry handles requests for replacement certificates and supports degree verification and attestation. For UAE attestation, ask Registry which documents they can provide. Employers who want to verify a qualification usually need the graduate's written consent, because Registry does not share records without it. I can raise this with Registry for you.
+    audience: [student, visitor]
+    tags: [attestation, verification, certificate]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Involves issuing or disclosing official records"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Registry & Student Services (FRED)"

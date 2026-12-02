@@ -1,0 +1,210 @@
+department: hr_staff
+articles:
+  - id: HRS-001
+    question: "How do I apply for annual leave?"
+    paraphrases:
+      - "apply for leave"
+      - "How do I request vacation days?"
+      - "leave request staff"
+      - "annual leave balance"
+      - "book holiday hr"
+      - "abgha ajaza"
+    answer: |
+      Staff leave requests are submitted through the staff HR process and approved by your line manager. Your leave entitlement is set out in your contract and the HR policies. I cannot see your leave balance, but I can raise a request with HR if you need it confirmed.
+    audience: [staff]
+    tags: [leave, annual leave, vacation]
+    links:
+      - {title: "Staff Service Portal (ServiceNow /uowd/)", url: "https://uowprod.service-now.com/uowd/"}
+    escalation:
+      action: none
+      reason: "Process information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-002
+    question: "How do I report sick leave?"
+    paraphrases:
+      - "sick leave"
+      - "I'm unwell and can't come to work"
+      - "submit medical certificate hr"
+      - "sick day staff"
+      - "call in sick"
+    answer: |
+      Tell your line manager as early as possible on the day you are unwell. Submit your medical certificate through the staff HR process in line with HR policy. If you have questions about sick leave entitlement, I can raise them with HR.
+    audience: [staff]
+    tags: [sick leave, medical certificate]
+    links: []
+    escalation:
+      action: none
+      reason: "Process information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-003
+    question: "I have a question about my salary or payslip."
+    paraphrases:
+      - "payslip"
+      - "salary query"
+      - "my salary is wrong this month"
+      - "when is payday"
+      - "deduction on payslip"
+    answer: |
+      Payroll details are confidential, so I cannot see or discuss your salary. I can raise a confidential request with HR so the payroll team can check your query. Please include your staff ID, the month concerned and a short description.
+    audience: [staff]
+    tags: [payroll, salary, payslip]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Confidential payroll record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-004
+    question: "How do I get or replace my staff ID card?"
+    paraphrases:
+      - "staff id card"
+      - "lost staff card"
+      - "new employee id"
+      - "staff access card not working"
+      - "replace badge"
+    answer: |
+      Staff ID cards are issued as part of onboarding. If yours is lost, damaged or not working, I can raise a request with HR for you; please give your staff ID and what happened to the card.
+    audience: [staff]
+    tags: [staff id, card, access]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Card must be reissued"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-005
+    question: "What do I need to do in my first week as a new staff member?"
+    paraphrases:
+      - "staff onboarding"
+      - "new employee checklist"
+      - "first day at uowd staff"
+      - "induction for new staff"
+      - "joining formalities"
+    answer: |
+      HR will guide you through onboarding, which usually includes submitting your documents, receiving your staff ID card, setting up your IT accounts and attending induction. Keep your passport, qualifications and other requested documents ready. For IT access or equipment, use the Staff Service Portal.
+    steps:
+      - "Submit the documents HR asked for."
+      - "Collect your staff ID card."
+      - "Set up your IT accounts and request equipment via the Staff Service Portal."
+      - "Attend induction and read the key staff policies."
+    audience: [staff]
+    tags: [onboarding, induction, new staff]
+    links:
+      - {title: "Staff Service Portal (ServiceNow /uowd/)", url: "https://uowprod.service-now.com/uowd/"}
+    escalation:
+      action: none
+      reason: "General guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-006
+    question: "How do I request a salary certificate or employment letter?"
+    paraphrases:
+      - "salary certificate"
+      - "employment letter for bank"
+      - "no objection certificate"
+      - "noc letter hr"
+      - "experience letter"
+    answer: |
+      HR issues salary certificates, employment letters and similar documents. I can raise the request for you; please give your staff ID, the type of letter, who it is addressed to and any wording the organisation needs.
+    audience: [staff]
+    tags: [salary certificate, employment letter, noc]
+    links:
+      - {title: "Staff Service Portal (ServiceNow /uowd/)", url: "https://uowprod.service-now.com/uowd/"}
+    escalation:
+      action: auto_ticket
+      reason: "HR must issue the document"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-007
+    question: "Where can I find staff policies?"
+    paraphrases:
+      - "hr policies"
+      - "staff handbook"
+      - "code of conduct staff"
+      - "policy on working hours"
+      - "where are uowd policies"
+    answer: |
+      Staff policies and documents are available on MY|UOWD. Some university-wide policies are also in the UOW Policy Directory. If you cannot find a specific policy, I can ask HR for you.
+    audience: [staff]
+    tags: [policies, handbook, code of conduct]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-008
+    question: "How do I raise a workplace concern or grievance?"
+    paraphrases:
+      - "staff grievance"
+      - "complaint about my manager"
+      - "workplace issue confidential"
+      - "conflict with colleague"
+      - "report misconduct staff"
+    answer: |
+      You can raise a workplace concern confidentially with HR, who will explain the grievance process and your options. I can pass a confidential request to HR so someone contacts you. Share only what you are comfortable with. If you are in danger, call 999.
+    audience: [staff]
+    tags: [grievance, complaint, workplace]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Confidential HR handling"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"
+
+  - id: HRS-009
+    question: "How do I update my personal or bank details with HR?"
+    paraphrases:
+      - "update bank details"
+      - "change address hr"
+      - "new passport details staff"
+      - "update emergency contact"
+      - "change iban salary"
+    answer: |
+      Changes to personal details, emergency contacts or bank details must be made by HR, and bank changes usually need supporting documents. Never send bank details in a chat. I can raise a request so HR contacts you with the secure process; please give your staff ID and what needs to change.
+    audience: [staff]
+    tags: [personal details, bank details, update]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Confidential record change"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Human Resources & Staff Services"

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackboard Console · UOWD SmartAssist</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/console.css">
+</head>
+<body>
+<aside class="rail">
+  <div class="mark">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="3" width="32" height="24" rx="3" fill="#24332d" stroke="#46584f"/><path d="M7 11h9M7 16h14M7 21h7" stroke="#e7ede6" stroke-width="2" stroke-linecap="round"/><path d="M24 10l3 3-3 3" stroke="#f0d077" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="11" y="28" width="12" height="3" rx="1" fill="#46584f"/></svg>
+    <div><b>Blackboard console</b><small>Blackboard on A2A</small></div>
+  </div>
+  <nav id="nav" aria-label="Console sections">
+    <a href="#/problems" data-v="problems">Problems <span id="n-problems"></span></a>
+    <a href="#/architecture" data-v="architecture">Architecture</a>
+    <a href="#/agents" data-v="agents">Agents <span id="n-agents"></span></a>
+    <a href="#/events" data-v="events">Event stream <span id="n-events"></span></a>
+    <a href="#/operations" data-v="operations">Blackboard operations</a>
+  </nav>
+  <div class="topo" id="topo"></div>
+  <a class="back" href="/chat.html">Open the SmartAssist chat</a>
+</aside>
+<main id="main" aria-live="polite"><p class="muted">Loading…</p></main>
+<div id="drawer-root"></div>
+<script defer src="/assets/js/console.js"></script>
+</body>
+</html>

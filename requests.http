@@ -1,0 +1,76 @@
+### Blackboard-on-A2A - ready-made requests for the VS Code "REST Client" extension.
+### Every agent proves its identity with X-A2A-Agent + X-A2A-Token. Print a token with:
+###   python -c "from app.a2a import auth; print(auth.agent_token('MonitoringAgent'))"
+@base = http://127.0.0.1:8000
+@monitoringToken = paste-token-for-MonitoringAgent
+@diagnosisToken = paste-token-for-DiagnosisAgent
+@consoleToken = paste-token-for-console
+
+### Agent Card of the Blackboard server (public)
+GET {{base}}/a2a/blackboard/.well-known/agent-card.json
+
+### Create the problem from the brief
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+X-A2A-Agent: console
+X-A2A-Token: {{consoleToken}}
+
+{"jsonrpc": "2.0", "id": "1", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-1", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "create_problem", "problem_id": "PATIENT-1001", "kind": "cardio"}}]}}}
+
+### write_blackboard - the brief's example, verbatim
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+X-A2A-Agent: MonitoringAgent
+X-A2A-Token: {{monitoringToken}}
+
+{"jsonrpc": "2.0", "id": "2", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-2", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "write_blackboard", "problem_id": "PATIENT-1001", "knowledge_type": "observation",
+ "source_agent": "MonitoringAgent", "data": {"heart_rate": 145, "blood_pressure": "150/95", "ecg_status": "abnormal"}}}]}}}
+
+### read_blackboard - the brief's example, verbatim
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+X-A2A-Agent: DiagnosisAgent
+X-A2A-Token: {{diagnosisToken}}
+
+{"jsonrpc": "2.0", "id": "3", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-3", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "read_blackboard", "problem_id": "PATIENT-1001", "knowledge_type": "observation"}}]}}}
+
+### get_problem_status
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+X-A2A-Agent: DiagnosisAgent
+X-A2A-Token: {{diagnosisToken}}
+
+{"jsonrpc": "2.0", "id": "4", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-4", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "get_problem_status", "problem_id": "PATIENT-1001"}}]}}}
+
+### Impersonation is refused (DiagnosisAgent claiming to be MonitoringAgent)
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+X-A2A-Agent: DiagnosisAgent
+X-A2A-Token: {{diagnosisToken}}
+
+{"jsonrpc": "2.0", "id": "5", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-5", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "write_blackboard", "problem_id": "PATIENT-1001", "knowledge_type": "observation",
+ "source_agent": "MonitoringAgent", "data": {"heart_rate": 60}}}]}}}
+
+### No credential -> HTTP 401
+POST {{base}}/a2a/blackboard
+Content-Type: application/json
+
+{"jsonrpc": "2.0", "id": "6", "method": "message/send", "params": {"message": {"kind": "message", "messageId": "m-6", "role": "user",
+ "parts": [{"kind": "data", "data": {"action": "list_problems"}}]}}}
+
+### Solve a reference-scenario problem with the whole society (console API; sign in as admin first or set CONSOLE_PUBLIC=true)
+POST {{base}}/api/console/problems
+Content-Type: application/json
+
+{"kind": "cardio", "patient_id": "PATIENT-1002"}
+
+### Ask SmartAssist (UOWD enquiry, solved by the controller-driven society)
+POST {{base}}/api/chat
+Content-Type: application/json
+
+{"message": "How do I submit an appeal and can I pay my master's fees in instalments?"}

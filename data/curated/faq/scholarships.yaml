@@ -1,0 +1,256 @@
+department: scholarships
+articles:
+  - id: SCH-001
+    question: "Does UOWD offer scholarships?"
+    paraphrases:
+      - "scholarships"
+      - "Are there scholarships for new students?"
+      - "financial aid uowd"
+      - "any scholarship for bachelor"
+      - "tuition grants"
+      - "fi scholarship?"
+    answer: |
+      Yes. UOWD offers general-purpose and targeted scholarships to new students in recognition of academic and sporting achievement. Details for undergraduate and postgraduate students are on the scholarships pages, and the full rules are in the UOWD Scholarship Policy.
+    audience: [visitor, student]
+    tags: [scholarships, financial aid, tuition grants]
+    links:
+      - {title: "Scholarships for Undergraduate Students", url: "https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants"}
+      - {title: "Scholarships for Postgraduate Students", url: "https://www.uowdubai.ac.ae/postgraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD Scholarship Policy; uowdubai.ac.ae scholarships pages"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-002
+    question: "Is there a scholarship for sports achievement?"
+    paraphrases:
+      - "sports scholarship"
+      - "I play football at national level, is there a scholarship?"
+      - "athlete scholarship"
+      - "scholarship for sportsmen"
+      - "sporting achievement grant"
+    answer: |
+      Yes. UOWD scholarships for new students recognise sporting achievement as well as academic achievement. Eligibility criteria and how to apply are on the undergraduate scholarships page and in the Scholarship Policy.
+    audience: [visitor]
+    tags: [sports scholarship, athlete]
+    links:
+      - {title: "Scholarships for Undergraduate Students", url: "https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants"}
+      - {title: "UOWD Scholarship Policy (PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD Scholarship Policy"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-003
+    question: "What is the Academic Merit Scholarship for continuing master's students?"
+    paraphrases:
+      - "academic merit scholarship masters"
+      - "Can I get a scholarship in my second year of master's?"
+      - "merit scholarship for current postgrad"
+      - "15% or 25% scholarship"
+      - "scholarship for good grades masters"
+    answer: |
+      Continuing master's students can be awarded an Academic Merit Scholarship worth 15% or 25% of tuition for the following academic year. The scholarship is valid for one year. Eligibility details are on the postgraduate scholarships page.
+    audience: [student]
+    tags: [merit scholarship, master, continuing students]
+    links:
+      - {title: "Scholarships for Postgraduate Students", url: "https://www.uowdubai.ac.ae/postgraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD Scholarship Policy; postgraduate scholarships page"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-004
+    question: "Can I use my UOWD scholarship if I transfer to UOW Australia?"
+    paraphrases:
+      - "transfer scholarship to australia"
+      - "Is my scholarship valid at UOW College Australia?"
+      - "scholarship transferable?"
+      - "move to australia keep scholarship"
+      - "tuition grant australia campus"
+    answer: |
+      No. UOWD scholarships and tuition grants are not transferable to UOW Australia or UOW College Australia.
+    audience: [student]
+    tags: [transfer, australia, transferable]
+    links:
+      - {title: "UOWD Scholarship Policy (PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD Scholarship Policy"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-005
+    question: "How do I apply for a scholarship?"
+    paraphrases:
+      - "apply for scholarship"
+      - "scholarship application process"
+      - "where is the scholarship form"
+      - "when to apply for scholarship"
+      - "documents needed for scholarship"
+      - "kaif aqdim 3ala scholarship"
+    answer: |
+      The application process depends on the scholarship. Some are considered as part of your admission application, and others need a separate application with supporting documents, such as academic results or proof of sporting achievement. The scholarships pages explain how to apply for each one and any deadlines. If you are not sure which one fits you, I can raise the question with the Scholarships team.
+    audience: [visitor, student]
+    tags: [apply, scholarship application]
+    links:
+      - {title: "Scholarships for Undergraduate Students", url: "https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants"}
+      - {title: "Scholarships for Postgraduate Students", url: "https://www.uowdubai.ac.ae/postgraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-006
+    question: "Am I eligible for a scholarship?"
+    paraphrases:
+      - "scholarship eligibility"
+      - "Do I qualify for a merit scholarship with my grades?"
+      - "will i get scholarship"
+      - "how much scholarship can i get"
+      - "check my scholarship chances"
+    answer: |
+      I cannot decide or predict scholarship eligibility. Each scholarship has its own criteria in the Scholarship Policy, and the Scholarships team makes the decision. You can compare your situation with the published criteria, and I can raise a request so the team can review your case.
+    audience: [visitor, student]
+    tags: [eligibility, scholarship decision]
+    links:
+      - {title: "UOWD Scholarship Policy (PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf"}
+    escalation:
+      action: auto_ticket
+      reason: "Eligibility decisions by Scholarships team"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-007
+    question: "What is the status of my scholarship application?"
+    paraphrases:
+      - "scholarship status"
+      - "Have I been awarded the scholarship?"
+      - "scholarship result"
+      - "no reply about scholarship"
+      - "when will i know about scholarship"
+    answer: |
+      I cannot see individual scholarship applications. I can raise a request with the Scholarships team to check your status; please give your full name and your student number or application ID.
+    audience: [visitor, student]
+    tags: [status, scholarship application]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Needs staff to check the record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-008
+    question: "Can I lose my scholarship?"
+    paraphrases:
+      - "keep my scholarship"
+      - "What happens to my scholarship if my grades drop?"
+      - "scholarship conditions"
+      - "scholarship renewal"
+      - "will scholarship continue next year"
+    answer: |
+      Scholarships come with conditions, such as maintaining a required academic standard or study load, and the Scholarship Policy explains what happens if they are not met. Some awards are valid for one year only. If you are worried about your scholarship, I can raise this with the Scholarships team.
+    audience: [student]
+    tags: [conditions, renewal, scholarship]
+    links:
+      - {title: "UOWD Scholarship Policy (PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf"}
+    escalation:
+      action: none
+      reason: "Policy information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-009
+    question: "Can I combine two scholarships or a scholarship with a discount?"
+    paraphrases:
+      - "combine scholarships"
+      - "scholarship plus sibling discount"
+      - "two scholarships at once"
+      - "stack discount and scholarship"
+      - "use scholarship with upfront discount"
+    answer: |
+      Whether awards and discounts can be combined is set by the Scholarship Policy and the fee rules. I cannot confirm this for your case, but I can raise the question with the Scholarships team for you.
+    audience: [visitor, student]
+    tags: [combine, discount, scholarship]
+    links:
+      - {title: "UOWD Scholarship Policy (PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf"}
+    escalation:
+      action: auto_ticket
+      reason: "Case-specific policy decision"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-010
+    question: "Are there external scholarships or sponsorships I can apply for?"
+    paraphrases:
+      - "external scholarship"
+      - "government sponsorship for study"
+      - "company sponsor scholarship"
+      - "outside funding for university"
+      - "other financial aid options"
+    answer: |
+      Some students are funded by government bodies, employers or other external organisations. These have their own rules and applications. If you receive external funding, let Finance know so they can set up billing to your sponsor. I can raise a question with the Scholarships team if you need guidance.
+    audience: [visitor, student]
+    tags: [external scholarship, sponsorship]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"
+
+  - id: SCH-011
+    question: "I want to appeal a scholarship decision."
+    paraphrases:
+      - "scholarship rejected"
+      - "appeal scholarship"
+      - "my scholarship was cancelled"
+      - "unfair scholarship decision"
+      - "reconsider scholarship"
+    answer: |
+      I cannot change a scholarship decision. If you believe a decision was wrong, I can raise a request with the Scholarships team asking them to review it and explain the options under the Scholarship Policy. Include your name, student number or application ID, the decision and why you disagree, with any supporting documents.
+    audience: [visitor, student]
+    tags: [appeal, review, scholarship decision]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Decision review by staff"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Scholarships & Financial Aid"

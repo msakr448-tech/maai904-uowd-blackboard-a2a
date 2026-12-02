@@ -1,0 +1,300 @@
+department: library
+articles:
+  - id: LIB-001
+    question: "What are the library opening hours?"
+    paraphrases:
+      - "library hours"
+      - "When is the library open on weekends?"
+      - "library timing"
+      - "is the library open on sunday"
+      - "what time does library close"
+      - "el library open till kam?"
+    answer: |
+      The library is open Monday to Friday from 8:00 AM to 9:00 PM, and Saturday to Sunday from 9:00 AM to 4:00 PM.
+    audience: [student, staff, visitor]
+    tags: [hours, opening times, library]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/library"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-002
+    question: "How do I search the library catalogue?"
+    paraphrases:
+      - "library catalogue"
+      - "How do I find a book in the library?"
+      - "search for books"
+      - "is this book available"
+      - "how many books does the library have"
+    answer: |
+      You can search the library catalogue from the UOWD Library page to find books and other items. The collection includes more than 30,000 physical items.
+    audience: [student, staff, visitor]
+    tags: [catalogue, search, books]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/library"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-003
+    question: "How do I renew a library book?"
+    paraphrases:
+      - "renew book"
+      - "Can I extend my loan?"
+      - "renewal library"
+      - "need the book for longer"
+      - "how to renew online"
+      - "abgha a renew el book"
+    answer: |
+      You can renew items as long as they are not overdue and no one else has reserved them. If an item is overdue or has been reserved by someone else, it cannot be renewed, so please speak to the library desk.
+    audience: [student, staff]
+    tags: [renew, loan, borrowing]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/library"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-004
+    question: "How do I reserve or place a hold on a book?"
+    paraphrases:
+      - "place a hold"
+      - "The book I need is checked out, can I reserve it?"
+      - "reserve a book"
+      - "book on hold"
+      - "how to request a book online"
+    answer: |
+      You can place a hold on an item online through the library catalogue.
+    audience: [student, staff]
+    tags: [hold, reserve, request]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/library"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-005
+    question: "Can I borrow a laptop from the library?"
+    paraphrases:
+      - "laptop loan"
+      - "Does the library lend laptops?"
+      - "borrow laptop"
+      - "i forgot my laptop can i get one"
+      - "laptop available in library?"
+    answer: |
+      Yes, laptops are available at the library. Ask at the library desk about availability and the borrowing conditions.
+    audience: [student]
+    tags: [laptop, borrow, equipment]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/library"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-006
+    question: "How many books can I borrow and for how long?"
+    paraphrases:
+      - "borrowing limit"
+      - "What is the loan period for books?"
+      - "how long can i keep a book"
+      - "max books borrow"
+      - "loan rules library"
+    answer: |
+      Borrowing limits and loan periods depend on your user type (for example undergraduate, postgraduate or staff) and the type of item. The current rules are available from the library desk and the UOWD Library page. If you need a longer loan for your research, I can raise this with the Library for you.
+    audience: [student, staff]
+    tags: [borrowing, loan period, limits]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-007
+    question: "I have a library fine. Can it be waived?"
+    paraphrases:
+      - "library fine"
+      - "overdue fine waiver"
+      - "Why do I have a library charge?"
+      - "fine for late book"
+      - "I was sick and returned the book late"
+      - "remove library fine"
+    answer: |
+      Overdue or replacement charges are applied under the library's borrowing rules. I cannot waive a charge, but the Library can review your case if there was a genuine reason, such as illness. I can raise a request with the Library; please include your student number, the item and why it was late, with any supporting document.
+    audience: [student]
+    tags: [fine, overdue, waiver]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Waivers need a Library staff decision"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-008
+    question: "I lost or damaged a library book. What should I do?"
+    paraphrases:
+      - "lost library book"
+      - "I spilled coffee on a library book"
+      - "damaged book"
+      - "cant find the book i borrowed"
+      - "replace lost book"
+    answer: |
+      Let the Library know as soon as possible so the item can be marked correctly and overdue charges do not keep building up. The Library will explain how replacement works. I can raise this with the Library for you; please give your student number and the title of the item.
+    audience: [student, staff]
+    tags: [lost book, damaged, replacement]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Library must update the loan record"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-009
+    question: "How do I access e-books and online journal databases?"
+    paraphrases:
+      - "online databases"
+      - "How can I read journal articles from home?"
+      - "e-books access"
+      - "access library resources off campus"
+      - "cant open database article"
+      - "research papers access"
+    answer: |
+      The library provides online resources such as e-books and journal databases, which you can reach from the UOWD Library page. Off campus you will usually be asked to sign in with your university account. If a database will not let you in, I can raise this with the Library for you.
+    audience: [student, staff]
+    tags: [databases, e-books, journals, off campus]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: none
+      reason: "Self-service; ticket if access fails"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-010
+    question: "Can I get help with research or referencing from the library?"
+    paraphrases:
+      - "referencing help"
+      - "How do I cite sources in APA or Harvard?"
+      - "help finding articles for my assignment"
+      - "research help librarian"
+      - "literature review help"
+      - "referencing workshop"
+    answer: |
+      Library staff can help you search for sources, use databases and reference correctly. Ask at the library desk, or I can request a research help session with the Library for you. Please include your subject code, your topic and the referencing style your subject uses.
+    audience: [student, staff]
+    tags: [research help, referencing, citation]
+    links:
+      - {title: "UOWD Library", url: "https://www.uowdubai.ac.ae/students/library"}
+    escalation:
+      action: refer
+      reason: "Advice from a librarian"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-011
+    question: "Can I book a study room in the library?"
+    paraphrases:
+      - "book study room"
+      - "Are there group study rooms?"
+      - "quiet study space"
+      - "reserve room for group project"
+      - "where can i study silently"
+    answer: |
+      The library has study spaces for individual and group work. Ask at the library desk about booking a group study room, or I can raise a booking request with the Library. Please give the date, time, number of people and how long you need it.
+    audience: [student]
+    tags: [study room, booking, study space]
+    links: []
+    escalation:
+      action: none
+      reason: "General information; ticket on request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-012
+    question: "Can visitors or alumni use the library?"
+    paraphrases:
+      - "external library access"
+      - "Can I use the library if I am not a student?"
+      - "alumni library membership"
+      - "visitor library"
+      - "can my friend come to library"
+    answer: |
+      Access for visitors, alumni and external members is decided by the Library and may have conditions. I can raise a request with the Library to confirm what is possible for you; please give your name and say whether you are an alumnus, a visiting researcher or a member of the public.
+    audience: [visitor, staff]
+    tags: [visitor, alumni, membership, access]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Access decision by Library"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"
+
+  - id: LIB-013
+    question: "Can the library get a book it doesn't have?"
+    paraphrases:
+      - "suggest a book purchase"
+      - "interlibrary loan"
+      - "Library does not have the book I need"
+      - "request new book for library"
+      - "document delivery request"
+    answer: |
+      You can suggest a book for the library to buy or ask whether the item can be obtained from another library. The Library decides based on availability and the collection policy. I can raise the request with the Library for you; please include the title, author, edition and why you need it.
+    audience: [student, staff]
+    tags: [purchase suggestion, interlibrary loan]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Library staff must process the request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Library"

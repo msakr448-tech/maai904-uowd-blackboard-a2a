@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runtime/
+runs/
+mlruns/
+data/synthetic/
+models/face/
+*.candidate.*
+.pytest_cache/
+dist/
+
+# local databases, generated models, editor and OS files
+*.db
+*.db-wal
+*.db-shm
+/models/
+node_modules/
+.DS_Store
+Thumbs.db

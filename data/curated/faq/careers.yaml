@@ -1,0 +1,279 @@
+department: careers
+articles:
+  - id: CAR-001
+    question: "What does the Careers service offer?"
+    paraphrases:
+      - "career services"
+      - "How can the careers team help me?"
+      - "career centre uowd"
+      - "what do career advisors do"
+      - "help with job search"
+      - "careers office services?"
+    answer: |
+      Career advisors can help you evaluate your career options, learn job search techniques, write applications, CVs and cover letters, and improve your interview skills. They offer individual and group career counselling. There is also a Careers Development Platform and a dedicated careers portal for internships, part-time and full-time jobs.
+    audience: [student]
+    tags: [careers, services, advice]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/career-services"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-002
+    question: "How do I book an appointment with a career advisor?"
+    paraphrases:
+      - "career appointment"
+      - "I want to meet a career counsellor"
+      - "book career advisor"
+      - "one on one careers session"
+      - "talk to someone about my career"
+      - "abgha appointment ma3 careers"
+    answer: |
+      Career advisors offer individual career counselling. I can send a request to the Careers team to book an appointment for you; please share your student number, your program and what you would like to discuss, such as choosing a career path, your CV or interview practice.
+    audience: [student]
+    tags: [appointment, career counselling, advisor]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: refer
+      reason: "Advice session with a career advisor"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-003
+    question: "Can someone review my CV or cover letter?"
+    paraphrases:
+      - "cv review"
+      - "Can careers check my resume?"
+      - "help with cover letter"
+      - "resume feedback"
+      - "is my cv good enough"
+      - "cv chek pls"
+    answer: |
+      Yes. Career advisors help with applications, CVs and cover letters. Before your appointment, prepare your latest CV and, if you can, a job advert you are aiming for, so the feedback can be specific. I can request a CV review with the Careers team for you.
+    audience: [student]
+    tags: [cv, resume, cover letter]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: refer
+      reason: "Personal feedback from an advisor"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-004
+    question: "Where can I find internships and part-time jobs?"
+    paraphrases:
+      - "internships"
+      - "How do I find a part-time job as a student?"
+      - "job portal uowd"
+      - "internship opportunities"
+      - "graduate jobs portal"
+      - "wain alaqi internship?"
+    answer: |
+      UOWD has a dedicated careers portal where you can find internships, part-time jobs and full-time jobs. Check it regularly and keep your profile and CV up to date. Career advisors can also help you with job search techniques.
+    audience: [student]
+    tags: [internship, part-time, jobs, portal]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/career-services"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-005
+    question: "How can I prepare for a job interview?"
+    paraphrases:
+      - "interview tips"
+      - "Can I do a mock interview?"
+      - "interview preparation"
+      - "i have an interview next week help"
+      - "practice interview careers"
+    answer: |
+      Career advisors help students build interview skills. Before an interview, research the employer, prepare examples of your achievements and practise answering common questions out loud. I can ask the Careers team to arrange interview preparation for you; tell me the role and date if you have one.
+    audience: [student]
+    tags: [interview, mock interview, preparation]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: refer
+      reason: "Personal coaching by an advisor"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-006
+    question: "What is the Careers Development Platform?"
+    paraphrases:
+      - "careers development platform"
+      - "online careers platform"
+      - "career tools online"
+      - "where are career resources"
+      - "career e-learning"
+    answer: |
+      The Careers Development Platform is one of the services offered by UOWD Career Services, alongside career advising and the careers portal for jobs and internships. Details on how to access it are on the Career Services page.
+    audience: [student]
+    tags: [platform, online, career development]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/career-services"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-007
+    question: "I don't know what career to choose. Can someone help me?"
+    paraphrases:
+      - "career confused"
+      - "Which jobs can I get with my degree?"
+      - "help choosing career path"
+      - "what can i do with a marketing degree"
+      - "career options after graduation"
+      - "msh 3arif shu a3mal after uni"
+    answer: |
+      That is very common, and career advisors can help you evaluate your career options through individual or group career counselling. It helps to think about the subjects you enjoy, your strengths and the kind of work environment you want before the session. I can request an appointment with the Careers team for you.
+    audience: [student]
+    tags: [career options, career path, counselling]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: refer
+      reason: "Career counselling"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-008
+    question: "Are there career fairs or employer events?"
+    paraphrases:
+      - "career fair"
+      - "When is the next job fair?"
+      - "employer networking events"
+      - "recruitment events on campus"
+      - "companies visiting uowd"
+    answer: |
+      The Careers team runs events where you can meet employers, such as career fairs and workshops. Dates are announced through your university email, MY|UOWD and the careers portal. I cannot give dates here, but I can ask the Careers team about upcoming events for you.
+    audience: [student]
+    tags: [career fair, events, employers]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-009
+    question: "Is an internship required for my degree and can it count for credit?"
+    paraphrases:
+      - "internship credit"
+      - "Is internship mandatory?"
+      - "work placement subject"
+      - "internship for credit points"
+      - "do i need internship to graduate"
+    answer: |
+      Whether an internship is required or can count for credit depends on your program structure. Check your program handbook or ask your faculty. Approval of an internship for credit is an academic decision, so I can raise the question with your faculty and the Careers team for you.
+    audience: [student]
+    tags: [internship, credit, program requirement]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Academic approval needed"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-010
+    question: "Can I work part-time while studying on a student visa?"
+    paraphrases:
+      - "work on student visa"
+      - "Am I allowed to work while studying in the UAE?"
+      - "part time job visa rules"
+      - "work permit student"
+      - "internship with student visa"
+    answer: |
+      Work rules for students on a UAE student visa are set by UAE authorities and can change, so please do not rely on general advice. The International Students and Visa team can explain the current requirements and any permits needed. I can raise the question with them for you.
+    audience: [student]
+    tags: [visa, part-time work, work permit]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Visa-specific advice from International team"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-011
+    question: "Can I use career services after I graduate?"
+    paraphrases:
+      - "careers for alumni"
+      - "Do graduates get career support?"
+      - "alumni job help"
+      - "career advice after graduation"
+      - "recent graduate careers"
+    answer: |
+      Support for graduates may be available through Career Services and Alumni Relations. I can raise the question with the Careers team to confirm what you can still use after graduating.
+    audience: [student, visitor]
+    tags: [alumni, graduates, careers]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Eligibility to be confirmed by Careers"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"
+
+  - id: CAR-012
+    question: "I'm an employer. How do I post a job or recruit UOWD students?"
+    paraphrases:
+      - "employer post job"
+      - "How can my company hire UOWD graduates?"
+      - "advertise internship to students"
+      - "recruit interns from uowd"
+      - "partner with careers office"
+    answer: |
+      Employers can advertise internships and jobs to UOWD students through the Careers team and the careers portal. I can pass your request to the Careers team; please share your name, company, role details and a contact email.
+    audience: [visitor]
+    tags: [employer, recruitment, job posting]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: refer
+      reason: "Careers team handles employer relations"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Careers & Employability"

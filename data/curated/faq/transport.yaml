@@ -1,0 +1,255 @@
+department: transport
+# Bus availability, fees page, application, on-board Wi-Fi, metro shuttle, routes and parking come from
+# the official Transport FAQ via the ingest code. Article ids start at 101 here to avoid clashing.
+articles:
+  - id: TRN-101
+    question: "I left something on the university bus. How do I get it back?"
+    paraphrases:
+      - "lost item on bus"
+      - "I forgot my bag on the UOWD bus"
+      - "left my phone in the bus"
+      - "lost and found bus"
+      - "nseet my laptop fil bus"
+      - "Who do I contact about an item left on the shuttle?"
+    answer: |
+      I can raise a lost item report with the Transport team so they can check with the driver and the bus. Please tell me the route, the date and approximate time of the trip, your seat area if you remember it, and a description of the item. You can also check with campus Lost and Found.
+    audience: [student, staff]
+    tags: [lost item, bus, lost and found]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Transport staff must search for the item"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-102
+    question: "How do I change my bus pickup point?"
+    paraphrases:
+      - "change pickup point"
+      - "I moved house, can I change my bus stop?"
+      - "new pick up location"
+      - "change route bus"
+      - "switch from sharjah bus to dubai bus"
+      - "update my pickup area"
+    answer: |
+      Pickup changes depend on the routes and seats available, so the Transport team has to approve them. I can raise a change request for you; please give your student number, your current pickup area, the new pickup area and the date you want the change to start. Any fee difference is confirmed by Transport.
+    audience: [student]
+    tags: [pickup point, route change, bus stop]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Needs Transport to update the booking"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-103
+    question: "The bus is often late. How do I make a complaint?"
+    paraphrases:
+      - "bus late complaint"
+      - "The bus didn't come this morning"
+      - "bus timing problem"
+      - "bus left early and i missed it"
+      - "complain about the driver"
+      - "el bus dayman mit2akher"
+    answer: |
+      I am sorry about the trouble. I can log a complaint with the Transport team so they can follow it up with the bus operator. Please give the route, the dates and times, what happened (late, early, did not arrive, driver behaviour) and how it affected you, for example a missed class or exam.
+    audience: [student, staff]
+    tags: [complaint, late bus, timing, driver]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Complaint needs Transport follow-up"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-104
+    question: "What time does the Abu Dhabi bus arrive and leave campus?"
+    paraphrases:
+      - "abu dhabi bus timing"
+      - "When does the Abu Dhabi bus reach UOWD?"
+      - "return time abu dhabi bus"
+      - "abudhabi bus schedule"
+      - "does the ad bus run every day"
+    answer: |
+      The Abu Dhabi bus runs once a day on weekdays. It reaches campus before 8:30 AM and leaves UOWD for the return trip at 6:30 PM.
+    audience: [student]
+    tags: [abu dhabi, bus timing, schedule]
+    links:
+      - {title: "UOWD Transportation", url: "https://www.uowdubai.ac.ae/students/transportation"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/transportation"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-105
+    question: "Do I pay for transport per trimester or for the whole year?"
+    paraphrases:
+      - "transport payment per trimester"
+      - "Is the bus fee charged every term?"
+      - "bus fees yearly or per semester"
+      - "when do i pay bus fees"
+      - "will transport fees change"
+    answer: |
+      Transport payments are made per trimester. Transport fees can change, so always check the current amount on the UOWD Transportation page before you register.
+    audience: [student]
+    tags: [transport fees, trimester, payment]
+    links:
+      - {title: "UOWD Transportation", url: "https://www.uowdubai.ac.ae/students/transportation"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/students/transportation"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-106
+    question: "How do I cancel my bus subscription and can I get a refund?"
+    paraphrases:
+      - "cancel transport"
+      - "I don't need the bus anymore"
+      - "transport refund"
+      - "stop bus service mid trimester"
+      - "got a car, cancel bus"
+    answer: |
+      I can raise a cancellation request with the Transport team. Whether any part of the transport fee is refunded depends on UOWD policy and when you cancel, and that decision is made by Transport and Finance, not by me. Please give your student number, route and the date you want to stop using the bus.
+    audience: [student]
+    tags: [cancel, refund, transport]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Cancellation and refund decisions need staff"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-107
+    question: "Can I use the university bus for just one day?"
+    paraphrases:
+      - "one day bus"
+      - "Can I ride the bus occasionally without registering?"
+      - "temporary transport"
+      - "bus only for exam week"
+      - "my car broke down, can i take uni bus today"
+    answer: |
+      University buses are for students who have registered for the service, and seats depend on availability. If you need temporary or one-off transport, I can ask the Transport team whether it is possible on your route.
+    audience: [student]
+    tags: [one day, temporary, bus]
+    links:
+      - {title: "UOWD Transportation", url: "https://www.uowdubai.ac.ae/students/transportation"}
+    escalation:
+      action: auto_ticket
+      reason: "Seat availability must be checked by Transport"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-108
+    question: "Do buses run during exams, holidays or on weekends?"
+    paraphrases:
+      - "bus during exams"
+      - "Is there a bus on Saturday?"
+      - "transport during break"
+      - "holiday bus schedule"
+      - "bus timing in ramadan"
+    answer: |
+      Bus schedules can change during exam periods, public holidays, Ramadan and breaks. Transport announces changes to registered students. If you have not received an update for your route, I can raise the question with the Transport team.
+    audience: [student]
+    tags: [schedule, exams, holidays, weekend]
+    links:
+      - {title: "UOWD Transportation", url: "https://www.uowdubai.ac.ae/students/transportation"}
+    escalation:
+      action: none
+      reason: "General information; ticket on request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-109
+    question: "I have a disability or injury. Is accessible transport available?"
+    paraphrases:
+      - "accessible bus"
+      - "I use a wheelchair, can I take the bus?"
+      - "transport for injured student"
+      - "need help boarding bus"
+      - "special needs transport"
+    answer: |
+      Please let us know what support you need, and I will pass your request to the Transport team so they can check what is possible on your route. You may also want to contact the Wellbeing and Accessibility team, who can help arrange other support on campus.
+    audience: [student]
+    tags: [accessibility, disability, transport]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Individual arrangements needed"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-110
+    question: "Where can I watch how to book transportation?"
+    paraphrases:
+      - "how to book transport video"
+      - "bus booking tutorial"
+      - "video on transport registration"
+      - "steps to book bus on myuowd"
+      - "show me how to book a bus"
+    answer: |
+      MY|UOWD has a short video that shows you how to book transportation step by step. You will need to log in to MY|UOWD to watch it.
+    audience: [student]
+    tags: [booking, video, tutorial, transport]
+    links:
+      - {title: "How to Book Transportation (video)", url: "https://my.uowdubai.ac.ae/student-video-tutorials/student-life/how-to-book-transportation"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"
+
+  - id: TRN-111
+    question: "How do visitors get to the UOWD campus?"
+    paraphrases:
+      - "directions to uowd"
+      - "Where is UOWD located?"
+      - "how to reach campus by taxi"
+      - "address of university of wollongong dubai"
+      - "visitor directions"
+      - "wain el jam3a?"
+    answer: |
+      UOWD is in Dubai Knowledge Park, Dubai. Visitors can come by taxi, by car or by Dubai Metro and then a short onward trip. Use 'University of Wollongong in Dubai' in your map app for directions. If you are visiting for a meeting, the person you are meeting can give you directions to the right entrance.
+    audience: [visitor]
+    tags: [directions, location, visitors]
+    links:
+      - {title: "UOWD home page", url: "https://www.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Transport & Parking"

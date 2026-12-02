@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, pad=0.20, nodesep=0.38, ranksep=0.48, bgcolor="white", fontname="Arial", splines=ortho, dpi=120];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=13, margin="0.19,0.12", color="#9AB1C5", penwidth=1.3, fillcolor="#F5F9FC", fontcolor="#183149"];
+  edge [color="#59758C", penwidth=1.4, arrowsize=0.65, fontname="Arial", fontsize=10, fontcolor="#324C63"];
+  title [label="UOWD SMARTASSIST | REQUEST ROUTING (MAAI904 DEMO)", style=filled, color="#123451", fillcolor="#123451", fontcolor="white", fontsize=19, width=12.7];
+  personas [label="STUDENT (demo login)      STAFF (demo login)      VISITOR (public guest)", fillcolor="#E8EFF8", width=11];
+  gateway [label="Identity / Role Gateway\nServer-side persona checks · Public vs student vs staff knowledge", width=8.5];
+  classify [label="Request Classification\nExplicit human request?  ·  Approved exact FAQ?  ·  Multi-department?", fillcolor="#E8EFF8", width=9];
+  title->personas->gateway->classify;
+  faq [label="PATH A  |  Direct FAQ\nApproved exact Q&A + audience filter\nSource citation · No LLM needed", fillcolor="#E7F4EC", color="#73A88C", width=3.8];
+  supervise [label="PATH B  |  Supervisor\nDecompose user question into TWO\nparallel, independently scoped tasks", fillcolor="#E6EFF9", color="#7FA4CF", width=4.0];
+  live [label="PATH C  |  Live Human Handoff\nDepartment live operator queue\nNo operator → internal case", fillcolor="#FFF2E2", color="#D6A666", width=4.1];
+  {rank=same; faq; supervise; live}
+  classify->faq [label="Exact verified FAQ"];
+  classify->supervise [label="Two-topic request"];
+  classify->live [label="Human requested"];
+  a [label="A2A Agent A\n(e.g. Registry)",fillcolor="#F5F9FC"];
+  b [label="A2A Agent B\n(e.g. Finance or Web)",fillcolor="#F5F9FC"];
+  {rank=same; a; b}
+  supervise->a; supervise->b;
+  bb [label="Managed Blackboard A2A Service\nPlan + findings + provenance + versions + audit", fillcolor="#F2EDFA", color="#9682BE", width=7.7];
+  a->bb; b->bb;
+  verifier [label="Supervisor Merge + Evidence Gate\nWait for both · Check approved sources, permissions, freshness\nMissing evidence → handoff offer", fillcolor="#EBF1F9", width=7.7];
+  bb->verifier;
+  final [label="ONE CHAT INTERFACE\nCited answer  ·  Two-task trace  ·  Live conversation / case reference", fillcolor="#E7F4EC",color="#73A88C",width=10.7];
+  faq->final; verifier->final; live->final;
+}

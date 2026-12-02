@@ -1,0 +1,1 @@
+These are **previous-version drafts**, retained as reference only. They predate the focused five-page portal, LLM task planning/evidence selection and measured model usage. Use the current README and rubric notes as the source of truth; update the presentation and 5–7-page report after local acceptance testing and before recording the final demonstration.

@@ -1,0 +1,36 @@
+id,title,url,department,audience,keywords,verified,source_note
+L001,MY|UOWD intranet portal,https://my.uowdubai.ac.ae/,it_services,student|staff,myuowd intranet portal timetable calendar forms policies staff directory,true,ITTS FAQ
+L002,MY|UOWD Documents and Forms,https://my.uowdubai.ac.ae/documents-and-forms,registry,student,forms documents download application form,true,Registry FAQ
+L003,Academic Grievance Form - Appeal to Appeals Committee,https://my.uowdubai.ac.ae/documents-and-forms?s=academic+grievance+form+-+Appeal+to+Appeals,registry,student,appeal appeals committee grievance form,true,Registry FAQ
+L004,Academic Grievance Form - Appeal to Faculty,https://my.uowdubai.ac.ae/documents-and-forms?s=academic+grievance+form+-+appeal+to+fac,registry,student,appeal faculty disciplinary committee decision,true,Registry FAQ
+L005,Academic Grievance Form - Appeal to President,https://my.uowdubai.ac.ae/documents-and-forms?s=academic+grievance+form+-+Appeal+to+president,registry,student,appeal president rejected appeal,true,Registry FAQ
+L006,MY|UOWD Student Video Tutorials,https://my.uowdubai.ac.ae/student-video-tutorials,it_services,student,video tutorials orientation how to,true,UOWD reference [2]
+L007,How to Book Transportation (video),https://my.uowdubai.ac.ae/student-video-tutorials/student-life/how-to-book-transportation,transport,student,book bus transport video,true,MY|UOWD tutorial page
+L008,UOWD Printing portal (PaperCut),https://print.uowdubai.ac.ae/user,it_services,student|staff,print printing papercut balance printer,true,ITTS FAQ
+L009,SOLS account activation (UOW),https://solss.uow.edu.au/apir/cep_entry.call_main#/login/,it_services,student,activate uow account sols activation,true,ITTS FAQ
+L010,UOWD IT Services,https://www.uowdubai.ac.ae/it-services,it_services,student|staff|visitor,it services support helpdesk,true,UOWD reference [3]
+L011,Student Service Portal (ServiceNow /ssp/),https://uowprod.service-now.com/ssp/,it_services,student,service portal ticket request student,true,UOWD reference [4]
+L012,Staff Service Portal (ServiceNow /uowd/),https://uowprod.service-now.com/uowd/,hr_staff,staff,staff service portal request ticket,true,UOWD reference [5]
+L013,UOWD Transportation,https://www.uowdubai.ac.ae/students/transportation,transport,student|visitor,bus transportation fees abu dhabi sharjah registration,true,uowdubai.ac.ae
+L014,UOWD free shuttle to Dubai Metro (news),https://www.uowdubai.ac.ae/news/uowd-offers-free-shuttle-service-connect-dubai-metro,transport,student|staff,metro shuttle free dic station,true,uowdubai.ac.ae
+L015,UOWD Library,https://www.uowdubai.ac.ae/students/library,library,student|staff|visitor,library hours catalogue borrow renew laptops,true,uowdubai.ac.ae
+L016,UOWD Career Services,https://www.uowdubai.ac.ae/students/career-services,careers,student,careers cv interview internship job portal,true,uowdubai.ac.ae
+L017,Personal Counselling,https://www.uowdubai.ac.ae/personal-counselling,wellbeing,student,counselling stress anxiety wellbeing confidential,true,uowdubai.ac.ae
+L018,Legal Services (alumni benefits),https://www.uowdubai.ac.ae/legal-services,alumni,student|visitor,legal services alumni benefits,true,uowdubai.ac.ae
+L019,Join UOWD,https://www.uowdubai.ac.ae/join-uowd,admissions,visitor,apply join admission how to apply,true,UOWD reference [1]
+L020,Master's Degree Fees,https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree,finance,visitor|student,master fees instalments payment discount visa sponsorship,true,uowdubai.ac.ae
+L021,Bachelor's Degree Fees,https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree,finance,visitor|student,bachelor fees payment procedures textbooks,true,uowdubai.ac.ae
+L022,Scholarships for Postgraduate Students,https://www.uowdubai.ac.ae/postgraduate-programs/scholarships-and-tuition-grants,scholarships,visitor|student,scholarship master merit tuition grant,true,uowdubai.ac.ae
+L023,Scholarships for Undergraduate Students,https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants,scholarships,visitor|student,scholarship bachelor merit sports tuition grant,true,UOWD Scholarship Policy
+L024,UOWD Scholarship Policy (PDF),https://www.uowdubai.ac.ae/sites/default/files/2023-02/scholarship-policy.pdf,scholarships,visitor|student,scholarship policy rules transferable,true,uowdubai.ac.ae
+L025,Master's Degrees at UOWD,https://www.uowdubai.ac.ae/degrees/masters,academic_programs,visitor,masters postgraduate degrees mba,true,uowdubai.ac.ae
+L026,Program Selection Guide (May 2026 PDF),https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf,academic_programs,visitor,program guide bachelor degrees accreditation fees,true,uowdubai.ac.ae
+L027,Study Postgraduate at UOWD,https://pages.uowdubai.ac.ae/study-postgraduate,academic_programs,visitor,postgraduate study business media it healthcare education engineering,true,pages.uowdubai.ac.ae
+L028,UOWD home page,https://www.uowdubai.ac.ae/,admissions,visitor|student|staff,home university wollongong dubai,true,uowdubai.ac.ae
+L029,UOW Password management,https://www.uow.edu.au/its/accounts-passwords/,it_services,student|staff,password reset uow account,true,uow.edu.au
+L030,UOW Key dates,https://www.uow.edu.au/student/dates/,registry,student,key dates calendar session,true,uow.edu.au
+L031,UOW Policy Directory,https://www.uow.edu.au/about/policy/,registry,student|staff,policy directory rules,true,uow.edu.au
+L032,UOW Services & facilities,https://www.uow.edu.au/about/services/,facilities,student|staff|visitor,services facilities,true,uow.edu.au
+L033,Outlook Web App (UOW email),https://outlook.office.com/,it_services,student|staff,email outlook webmail uowmail,false,Generic Microsoft 365 sign-in - confirm UOWD tenant URL
+L034,Moodle,https://moodle.uowplatform.edu.au/,it_services,student|staff,moodle subjects lectures academic integrity module,false,Confirm with ITTS
+L035,UOW Contact us,https://www.uow.edu.au/about/contacts/,admissions,visitor,contact,true,uow.edu.au

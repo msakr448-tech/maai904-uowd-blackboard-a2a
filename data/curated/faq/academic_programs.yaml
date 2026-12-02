@@ -1,0 +1,284 @@
+department: academic_programs
+articles:
+  - id: ACD-001
+    question: "Is UOWD accredited and are its degrees recognised?"
+    paraphrases:
+      - "is uowd accredited"
+      - "Are UOWD degrees recognised by the Ministry of Education?"
+      - "CAA accreditation"
+      - "is the degree valid in uae"
+      - "uowd recognised university?"
+      - "el shahada mu3tamada?"
+    answer: |
+      Yes. All UOWD degrees are accredited by the UAE Ministry of Education through the Commission for Academic Accreditation (CAA), and master's programs are also licensed by KHDA. Many undergraduate programs also hold professional accreditations, such as AACSB, ACCA, CIMA, CFA Institute, ACS, APAC and Engineers Australia, depending on the program.
+    audience: [visitor, student]
+    tags: [accreditation, caa, khda, recognition]
+    links:
+      - {title: "Master's Degrees at UOWD", url: "https://www.uowdubai.ac.ae/degrees/masters"}
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/degrees/masters; UOWD Program Selection Guide"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-002
+    question: "What subject areas does UOWD offer programs in?"
+    paraphrases:
+      - "what programs does uowd offer"
+      - "Which degrees can I study?"
+      - "list of courses"
+      - "fields of study uowd"
+      - "do you have nursing or media"
+      - "shu el majors?"
+    answer: |
+      UOWD offers programs in business, engineering and IT/computer science, humanities and social sciences, media, healthcare and nursing, and education. Offerings change from year to year, so please check the Program Selection Guide for the current list.
+    audience: [visitor]
+    tags: [programs, degrees, subject areas]
+    links:
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD Program Selection Guide"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-003
+    question: "What business majors can I study for a bachelor's degree?"
+    paraphrases:
+      - "business majors"
+      - "Do you offer accounting or finance?"
+      - "bachelor of business options"
+      - "marketing degree uowd"
+      - "HR management major"
+      - "international business bachelor"
+    answer: |
+      The Faculty of Business bachelor majors include Business Administration, Accountancy, Finance, Marketing, Management, Human Resource Management and International Business. Offerings change each year, so please confirm the current list in the Program Selection Guide.
+    audience: [visitor, student]
+    tags: [business, majors, bachelor, accounting, finance]
+    links:
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD bachelor brochure"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-004
+    question: "What engineering and IT programs are available?"
+    paraphrases:
+      - "computer science majors"
+      - "Do you have cyber security?"
+      - "engineering degrees uowd"
+      - "game development degree"
+      - "big data major"
+      - "civil or mechanical engineering?"
+    answer: |
+      The Faculty of Engineering and IT offers Computer Science (with options such as Game and Mobile Development, Cyber Security and Big Data), Business Information Systems, and Engineering (Civil, Mechanical, Computer, Electrical and Telecommunication). Offerings change each year, so please confirm the current list in the Program Selection Guide.
+    audience: [visitor, student]
+    tags: [engineering, computer science, it, cyber security]
+    links:
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "UOWD bachelor brochure"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-005
+    question: "What master's degrees does UOWD offer?"
+    paraphrases:
+      - "masters programs"
+      - "Do you offer an MBA?"
+      - "postgraduate degrees list"
+      - "master in IT or engineering"
+      - "part time masters options"
+    answer: |
+      UOWD offers master's degrees in areas including business, engineering, IT, media, healthcare and education. The full current list, with program structures and entry requirements, is on the Master's Degrees page and the Study Postgraduate page.
+    audience: [visitor]
+    tags: [masters, postgraduate, mba]
+    links:
+      - {title: "Master's Degrees at UOWD", url: "https://www.uowdubai.ac.ae/degrees/masters"}
+      - {title: "Study Postgraduate at UOWD", url: "https://pages.uowdubai.ac.ae/study-postgraduate"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-006
+    question: "How long does a degree take to complete?"
+    paraphrases:
+      - "degree duration"
+      - "How many years is a bachelor's?"
+      - "how long is the mba"
+      - "can i finish faster"
+      - "duration of engineering degree"
+    answer: |
+      The duration depends on the program, your study load (full-time or part-time) and any credit you receive for previous study. The standard duration and program structure for each degree are listed in the Program Selection Guide and on the program pages. Your academic advisor can help you plan your study load.
+    audience: [visitor, student]
+    tags: [duration, program length, study load]
+    links:
+      - {title: "Program Selection Guide (May 2026 PDF)", url: "https://www.uowdubai.ac.ae/sites/default/files/2026-05/uowd-program-selection-guide-may-2026.pdf"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-007
+    question: "Can I get credit for subjects I studied elsewhere?"
+    paraphrases:
+      - "credit transfer"
+      - "recognition of prior learning"
+      - "exemption from subjects"
+      - "advanced standing application"
+      - "will my diploma count"
+    answer: |
+      You can apply for credit (advanced standing) for previous study. The faculty compares your completed subjects with UOWD subjects using your official transcripts and subject outlines. Credit decisions are made by the faculty, not by me. I can raise a credit assessment request for you.
+    steps:
+      - "Collect your official transcripts."
+      - "Collect detailed subject outlines for each subject you want credit for."
+      - "Let me raise a credit assessment request with the faculty."
+    audience: [visitor, student]
+    tags: [credit transfer, advanced standing, exemption]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Faculty decision on credit"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-008
+    question: "Which subjects should I take next trimester?"
+    paraphrases:
+      - "subject selection help"
+      - "academic advising"
+      - "what courses should i choose"
+      - "study plan help"
+      - "which electives to take"
+      - "meet my academic advisor"
+    answer: |
+      Start with your program structure, which shows the core subjects, electives and prerequisites for your degree. Your faculty's academic advisor can help you build a study plan so you stay on track to graduate. I can ask your faculty to arrange advice; please include your student number and program.
+    audience: [student]
+    tags: [advising, study plan, subjects]
+    links: []
+    escalation:
+      action: refer
+      reason: "Academic advisor guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-009
+    question: "Is there a difference between a UOWD degree and a UOW Australia degree?"
+    paraphrases:
+      - "uowd vs uow australia"
+      - "Is my degree from Wollongong Australia?"
+      - "can i transfer to australia campus"
+      - "study abroad at uow australia"
+      - "same degree as australia?"
+    answer: |
+      UOWD is part of the University of Wollongong network, and UOWD degrees are accredited in the UAE by the Commission for Academic Accreditation. Questions about how a specific program relates to UOW Australia, and about transfer or study abroad options, are best answered by your faculty. I can raise the question for you.
+    audience: [visitor, student]
+    tags: [uow australia, transfer, study abroad]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Program-specific answer from faculty"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-010
+    question: "How do I contact my subject coordinator or lecturer?"
+    paraphrases:
+      - "contact lecturer"
+      - "email my professor"
+      - "who is my subject coordinator"
+      - "lecturer office hours"
+      - "talk to my tutor"
+    answer: |
+      Your subject coordinator's name, email and consultation times are listed in the subject outline and on the subject's Moodle site. Use your university email when you write, and include your subject code in the subject line. The staff directory on MY|UOWD can also help.
+    audience: [student]
+    tags: [lecturer, subject coordinator, consultation]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-011
+    question: "I'm on academic probation. What does it mean?"
+    paraphrases:
+      - "academic probation"
+      - "I got a letter about unsatisfactory progress"
+      - "at risk of exclusion"
+      - "poor academic performance warning"
+      - "show cause letter"
+    answer: |
+      If your results fall below the required standard, the university may contact you about your academic progress. This usually means you need to meet your faculty and follow a plan to improve. The rules are set out in the academic progress policy. I cannot change your status, but I can raise this with your faculty so an advisor can help, and the counselling service can also support you.
+    audience: [student]
+    tags: [probation, academic progress, exclusion]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: auto_ticket
+      reason: "Faculty must review the record"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"
+
+  - id: ACD-012
+    question: "Can I take a subject from another program as an elective?"
+    paraphrases:
+      - "elective from another faculty"
+      - "can i take marketing as elective in IT degree"
+      - "general elective rules"
+      - "cross faculty subject"
+      - "minor in another field"
+    answer: |
+      Many programs allow electives from other areas, but the rules depend on your program structure and the subject's prerequisites. Check your program structure first, then confirm with your faculty before enrolling. I can raise the question with your faculty for you.
+    audience: [student]
+    tags: [electives, program structure, minor]
+    links: []
+    escalation:
+      action: none
+      reason: "General guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Faculties & Degree Programs"

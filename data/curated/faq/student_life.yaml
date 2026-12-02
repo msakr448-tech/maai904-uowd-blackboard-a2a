@@ -1,0 +1,255 @@
+department: student_life
+articles:
+  - id: SLF-001
+    question: "How do I join a student club or society?"
+    paraphrases:
+      - "join a club"
+      - "What clubs are there at UOWD?"
+      - "list of societies"
+      - "how to become club member"
+      - "student clubs uowd"
+      - "abgha ashtarik fi club"
+    answer: |
+      UOWD has student clubs and societies across academic, cultural, sports and hobby interests. Clubs are promoted through MY|UOWD, your university email and events such as club fairs at the start of a trimester. To join, contact the club through Student Life or sign up at a club event. I can ask Student Life to send you the current list of clubs.
+    audience: [student]
+    tags: [clubs, societies, join]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-002
+    question: "How do I start a new club?"
+    paraphrases:
+      - "start a club"
+      - "Can I create a new society?"
+      - "register a new student club"
+      - "we want to make a gaming club"
+      - "requirements to open a club"
+    answer: |
+      Students can propose a new club to Student Life. You will usually need a short proposal describing the club's purpose and activities, a group of interested members and a committee. Student Life reviews and approves new clubs. I can raise your proposal with Student Life to get you started.
+    steps:
+      - "Write a short description of the club's purpose and planned activities."
+      - "Find a group of interested students and committee members."
+      - "Let me raise a request with Student Life to start the approval process."
+    audience: [student]
+    tags: [new club, proposal, society]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Approval by Student Life"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-003
+    question: "What events are happening on campus?"
+    paraphrases:
+      - "campus events"
+      - "What's on this week at UOWD?"
+      - "upcoming events"
+      - "any activities this weekend"
+      - "event calendar student life"
+      - "shu fi events?"
+    answer: |
+      Campus events are announced on MY|UOWD, through your university email and on UOWD's social media channels. Student Life and the clubs run events throughout the trimester. Check MY|UOWD regularly so you don't miss registration for popular events.
+    audience: [student]
+    tags: [events, activities, calendar]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-004
+    question: "What sports facilities and teams does UOWD have?"
+    paraphrases:
+      - "sports at uowd"
+      - "Is there a gym on campus?"
+      - "join football team"
+      - "sports teams tryouts"
+      - "can i play basketball at uni"
+      - "sports field timing"
+    answer: |
+      UOWD has a sporting field and offers sports teams and activities for students. Team trials, training times and facility access are arranged by the Student Life and Sports team and announced on MY|UOWD. I can ask the team about a specific sport or how to join.
+    audience: [student]
+    tags: [sports, teams, gym, facilities]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-005
+    question: "How can I join the student council?"
+    paraphrases:
+      - "student council"
+      - "When are student council elections?"
+      - "run for student representative"
+      - "student government uowd"
+      - "become class rep"
+    answer: |
+      Student council members are chosen through elections run with Student Life. Calls for nominations and election dates are announced on MY|UOWD and by email. Eligibility rules for candidates are shared with each election. I can ask Student Life when the next election is planned.
+    audience: [student]
+    tags: [student council, elections, representative]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-006
+    question: "Are there volunteering opportunities?"
+    paraphrases:
+      - "volunteering"
+      - "community service opportunities"
+      - "volunteer at university events"
+      - "charity activities uowd"
+      - "can i volunteer for open day"
+    answer: |
+      Student Life and clubs regularly look for volunteers for campus events and community activities. Opportunities are announced on MY|UOWD and by email. I can let Student Life know you are interested in volunteering.
+    audience: [student]
+    tags: [volunteering, community, events]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-007
+    question: "How does my club book a room or space for an event?"
+    paraphrases:
+      - "book venue for club event"
+      - "reserve hall for event"
+      - "club event approval"
+      - "we want to hold an event on campus"
+      - "event space booking"
+    answer: |
+      Club events need approval from Student Life before they are advertised, and venues are booked through the university. Send your event details, preferred date, expected number of guests and any equipment needs well in advance. I can raise the request with Student Life for you.
+    audience: [student]
+    tags: [event booking, venue, approval]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Event approval and booking by staff"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-008
+    question: "Can my club get funding for an activity?"
+    paraphrases:
+      - "club budget"
+      - "funding for student event"
+      - "sponsorship for club"
+      - "money for club activities"
+      - "reimbursement club expenses"
+    answer: |
+      Any funding or reimbursement for club activities follows Student Life rules and must be approved before you spend money. I cannot approve funding, but I can raise your request with Student Life. Include the activity, a cost estimate and how it benefits students.
+    audience: [student]
+    tags: [funding, budget, reimbursement]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Funding decisions by Student Life"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-009
+    question: "What happens during orientation for new students?"
+    paraphrases:
+      - "orientation week"
+      - "When is orientation?"
+      - "new student welcome"
+      - "first day at uowd what to expect"
+      - "induction for freshers"
+    answer: |
+      Orientation helps new students get to know the campus, meet staff and other students, and set up accounts and services. Dates and the program are sent to new students by email and shown on MY|UOWD. The Student Video Tutorials on MY|UOWD are also useful before your first day.
+    audience: [student]
+    tags: [orientation, new students, welcome]
+    links:
+      - {title: "MY|UOWD Student Video Tutorials", url: "https://my.uowdubai.ac.ae/student-video-tutorials"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-010
+    question: "I want to report a problem with a club or student event."
+    paraphrases:
+      - "complaint about club"
+      - "issue at a student event"
+      - "club committee problem"
+      - "unfair treatment in society"
+      - "report event incident"
+    answer: |
+      I'm sorry you had a bad experience. I can pass your concern to Student Life so a staff member can look into it. Please describe what happened, when and where, and who was involved if you are comfortable sharing that. If anyone was hurt or is at risk, please contact campus security or call 999 straight away.
+    audience: [student]
+    tags: [complaint, club, incident]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff investigation needed"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"
+
+  - id: SLF-011
+    question: "Can I represent UOWD in competitions?"
+    paraphrases:
+      - "inter university competitions"
+      - "represent uowd in sports tournament"
+      - "hackathon team uowd"
+      - "debate competition"
+      - "compete for the university"
+    answer: |
+      UOWD students take part in sports tournaments and academic or creative competitions. Selection depends on the activity and is managed by Student Life, the sports team or the relevant faculty. Sporting achievement may also be recognised through scholarships. I can ask Student Life about current opportunities.
+    audience: [student]
+    tags: [competitions, sports, represent]
+    links:
+      - {title: "Scholarships for Undergraduate Students", url: "https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Student Life, Clubs & Sports"

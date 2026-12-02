@@ -1,0 +1,257 @@
+department: exams
+articles:
+  - id: EXM-001
+    question: "When is my exam timetable released?"
+    paraphrases:
+      - "exam timetable"
+      - "When are final exams?"
+      - "exam schedule"
+      - "where to see my exam dates"
+      - "final exam date for my subject"
+      - "emta el exams?"
+    answer: |
+      The exam period is shown in the academic calendar, and your personal exam timetable is published closer to the exams through university channels such as MY|UOWD and SOLS. Always check the latest version shortly before your exam, because times and rooms can change.
+    audience: [student]
+    tags: [exam timetable, schedule, finals]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-002
+    question: "I have two exams at the same time. What do I do?"
+    paraphrases:
+      - "exam clash"
+      - "two exams same day same time"
+      - "timetable conflict exams"
+      - "overlapping exams"
+      - "exam clash help"
+    answer: |
+      Report an exam clash as soon as you notice it so the exams team can make another arrangement. I can raise this for you now; please give your student number and both subject codes, dates and times.
+    audience: [student]
+    tags: [exam clash, conflict]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Exams team must rearrange"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-003
+    question: "How do I apply for special consideration?"
+    paraphrases:
+      - "special consideration"
+      - "I was sick during my exam"
+      - "missed assessment due to illness"
+      - "extension for assignment medical"
+      - "family emergency during exams"
+      - "kunt marid on exam day"
+    answer: |
+      If illness or another serious circumstance outside your control affected an assessment or exam, you can apply for special consideration. Apply as soon as possible, within the published timeframe, and attach supporting documents such as a medical certificate. Decisions are made by academic staff under the policy, not by me. I can raise the application with the exams team for you.
+    steps:
+      - "Get supporting documents (for example a medical certificate covering the date)."
+      - "Note the subject code and the assessment or exam affected."
+      - "Submit your special consideration request within the published timeframe."
+      - "Check your university email for the outcome."
+    audience: [student]
+    tags: [special consideration, illness, extension]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: auto_ticket
+      reason: "Academic decision required"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-004
+    question: "I missed my exam. Can I take a deferred exam?"
+    paraphrases:
+      - "missed exam"
+      - "deferred exam"
+      - "make up exam"
+      - "overslept and missed final"
+      - "can i resit the exam"
+      - "fatni el exam"
+    answer: |
+      A deferred exam is usually only granted through an approved special consideration application, for example for illness supported by a medical certificate. Apply as soon as you can. I cannot approve a deferred exam, but I can raise your request with the exams team straight away.
+    audience: [student]
+    tags: [deferred exam, missed exam, make up]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Requires academic approval"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-005
+    question: "When are results released?"
+    paraphrases:
+      - "results release date"
+      - "When can I see my final grades?"
+      - "grades out when"
+      - "check results sols"
+      - "results not showing"
+    answer: |
+      Final results are released after the exam period on the date set in the academic calendar, and you can view them in SOLS. If your results are not showing, check whether you have a financial hold on your record. I cannot share or look up grades, but I can raise a request if something looks wrong.
+    audience: [student]
+    tags: [results, grades, release]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-006
+    question: "I think my grade is wrong. Can it be reviewed?"
+    paraphrases:
+      - "grade review"
+      - "remark my exam"
+      - "I disagree with my mark"
+      - "grade dispute"
+      - "recheck my paper"
+      - "change my grade"
+    answer: |
+      Start by talking to your subject coordinator, who can explain how your work was marked. If you still believe there is an error, you can request a formal review of your grade within the published timeframe. Grade changes are decided by academic staff, not by me. I can raise a grade review request for you; include your student number, subject code and the reason.
+    audience: [student]
+    tags: [grade review, remark, dispute]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: auto_ticket
+      reason: "Grade disputes need academic review"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-007
+    question: "What is the Academic Integrity Module and do I have to complete it?"
+    paraphrases:
+      - "academic integrity module"
+      - "AI module moodle"
+      - "is the integrity module compulsory"
+      - "where to do academic integrity test"
+      - "plagiarism module"
+    answer: |
+      The Academic Integrity Module teaches you how to use sources properly and avoid plagiarism and other misconduct. It is a compulsory requirement, and you complete it online in Moodle. If you cannot find it in Moodle, I can raise this for you.
+    audience: [student]
+    tags: [academic integrity, module, plagiarism]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-008
+    question: "I received an academic misconduct allegation. What happens now?"
+    paraphrases:
+      - "plagiarism allegation"
+      - "academic misconduct email"
+      - "accused of cheating"
+      - "turnitin similarity high"
+      - "integrity breach letter"
+    answer: |
+      I know this can be worrying. Read the letter carefully and note any deadline to respond. You will normally have the chance to give your side and supporting evidence. The decision is made by the university under the academic integrity policy, not by me. If you disagree with an outcome, there is a formal appeal process through Registry. The counselling service can support you if you feel stressed.
+    audience: [student]
+    tags: [misconduct, plagiarism, allegation]
+    links:
+      - {title: "UOW Policy Directory", url: "https://www.uow.edu.au/about/policy/"}
+    escalation:
+      action: auto_ticket
+      reason: "Case handled by academic integrity staff"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-009
+    question: "What can I bring into the exam room?"
+    paraphrases:
+      - "exam rules"
+      - "can i bring my phone to the exam"
+      - "calculator allowed?"
+      - "what id do i need for exam"
+      - "exam hall rules"
+    answer: |
+      Bring your student ID card to every exam. Phones and smart devices are generally not allowed at your desk. Which materials and calculators are permitted depends on the subject and is stated in the exam instructions or subject outline. If you are unsure, ask your subject coordinator before the exam day.
+    audience: [student]
+    tags: [exam rules, id card, calculator]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-010
+    question: "Can I get exam adjustments for a disability or medical condition?"
+    paraphrases:
+      - "extra time in exams"
+      - "separate exam room"
+      - "exam arrangements disability"
+      - "need rest breaks in exam"
+      - "alternative exam arrangement"
+    answer: |
+      Students with a documented disability or medical condition can request exam adjustments, such as extra time or a separate room. Requests should be made well before the exam period with supporting documents, through the Wellbeing and Accessibility team. I can raise a confidential request for you.
+    audience: [student]
+    tags: [exam adjustments, disability, extra time]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Assessment by accessibility team"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"
+
+  - id: EXM-011
+    question: "I'm going to be late for my exam. What should I do?"
+    paraphrases:
+      - "late for exam"
+      - "stuck in traffic exam"
+      - "running late to final"
+      - "can i enter exam late"
+      - "bus late on exam day"
+    answer: |
+      Go to the exam room as quickly and safely as you can. Late entry rules are explained in the exam instructions, and the exam supervisor will tell you what is possible when you arrive. If you cannot sit the exam at all because of something outside your control, apply for special consideration as soon as possible.
+    audience: [student]
+    tags: [late, exam day]
+    links: []
+    escalation:
+      action: none
+      reason: "Immediate guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Exams, Assessment & Academic Integrity"

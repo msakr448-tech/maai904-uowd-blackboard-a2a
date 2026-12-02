@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run SmartAssist",
+      "type": "shell",
+      "command": "python run.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run split deployment (broker + blackboard + Node agent + app)",
+      "type": "shell",
+      "command": "python scripts/run_split.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "External A2A client demo",
+      "type": "shell",
+      "command": "python scripts/a2a_client_demo.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": "python -m pytest -q",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Import public website pages",
+      "type": "shell",
+      "command": "python scripts/ingest_uowd_pages.py",
+      "problemMatcher": []
+    }
+  ]
+}

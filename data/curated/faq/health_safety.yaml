@@ -1,0 +1,228 @@
+department: health_safety
+articles:
+  - id: HSE-001
+    question: "There is a medical emergency on campus. What do I do?"
+    paraphrases:
+      - "medical emergency"
+      - "Someone collapsed on campus"
+      - "call ambulance"
+      - "student fainted in class"
+      - "emergency help now"
+      - "7ala tari2a"
+    answer: |
+      If someone is seriously hurt or unwell, call 998 for an ambulance straight away (or 999 for police). Then tell the nearest staff member or security so they can bring first aid and guide the ambulance to the right place. Do not move an injured person unless they are in danger. I am alerting the Health and Safety team now.
+    steps:
+      - "Call 998 (ambulance) or 999 (police) immediately."
+      - "Tell the nearest staff member or security."
+      - "Stay with the person and follow the operator's instructions."
+    audience: [student, staff, visitor]
+    tags: [emergency, ambulance, first aid]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Urgent alert to Health and Safety"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-002
+    question: "Is there a clinic or nurse on campus?"
+    paraphrases:
+      - "campus clinic"
+      - "Where can I see a nurse?"
+      - "first aid room"
+      - "i feel sick in class"
+      - "medical room uowd"
+      - "fi clinic?"
+    answer: |
+      The Health, Safety and Clinic team provides first aid and basic health support on campus. Ask any staff member or security to direct you to the clinic or a first aider. For anything serious, call 998 for an ambulance.
+    audience: [student, staff, visitor]
+    tags: [clinic, nurse, first aid]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-003
+    question: "What should I do if the fire alarm goes off?"
+    paraphrases:
+      - "fire alarm"
+      - "evacuation procedure"
+      - "fire on campus"
+      - "where is the assembly point"
+      - "emergency evacuation"
+    answer: |
+      Leave the building calmly by the nearest safe exit, use the stairs not the lifts, and go to the assembly point. Follow instructions from fire wardens and staff, and do not go back inside until you are told it is safe. If you see a fire, raise the alarm and call 999.
+    audience: [student, staff, visitor]
+    tags: [fire, evacuation, alarm]
+    links: []
+    escalation:
+      action: none
+      reason: "Safety guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-004
+    question: "How do I report a safety hazard?"
+    paraphrases:
+      - "report hazard"
+      - "wet floor no sign"
+      - "exposed wires in lab"
+      - "unsafe equipment"
+      - "safety concern report"
+    answer: |
+      Thank you for reporting it. If the hazard is an immediate danger, warn people nearby and tell the nearest staff member or security straight away. I can log a safety report with the Health and Safety team now; please give the exact location, what the hazard is and a photo if it is safe to take one.
+    audience: [student, staff, visitor]
+    tags: [hazard, safety report]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Safety team must act"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-005
+    question: "I was injured on campus. How do I report it?"
+    paraphrases:
+      - "injury report"
+      - "I slipped and hurt my ankle"
+      - "accident on campus"
+      - "hurt in the lab"
+      - "incident report injury"
+    answer: |
+      I'm sorry you were hurt. If you need medical help, go to the campus clinic or call 998. All injuries on campus should be reported so the cause can be checked and fixed. I can raise an incident report for you; include when and where it happened, what happened and any treatment you received.
+    audience: [student, staff, visitor]
+    tags: [injury, accident, incident report]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Incident must be recorded and investigated"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-006
+    question: "What does my health insurance cover?"
+    paraphrases:
+      - "health insurance cover"
+      - "student medical insurance"
+      - "does insurance cover dental"
+      - "insurance card where"
+      - "claim insurance"
+    answer: |
+      Coverage depends on your specific insurance plan. If your insurance is arranged through the university, the Health and Safety or International team can tell you what it covers and how to use it. I can raise a request for you; please give your student number and your question.
+    audience: [student]
+    tags: [health insurance, coverage]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Plan-specific information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-007
+    question: "I have an infectious illness. Should I come to campus?"
+    paraphrases:
+      - "sick should i come to class"
+      - "I have flu, can I attend?"
+      - "contagious illness"
+      - "chickenpox stay home"
+      - "fever attend class?"
+    answer: |
+      If you have an infectious illness, stay home, follow your doctor's advice and get a medical certificate. Let your subject coordinators know you are absent. If you miss an assessment or exam, you can apply for special consideration with your certificate.
+    audience: [student, staff]
+    tags: [illness, infectious, absence]
+    links: []
+    escalation:
+      action: none
+      reason: "General guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-008
+    question: "What safety rules apply in labs and workshops?"
+    paraphrases:
+      - "lab safety"
+      - "safety induction engineering lab"
+      - "do i need safety shoes"
+      - "ppe for workshop"
+      - "lab rules"
+    answer: |
+      Labs and workshops have their own safety rules, which may include a safety induction and personal protective equipment such as safety glasses or closed shoes. Your lab supervisor will explain the rules before you start. Never use equipment you have not been trained on, and report any hazard straight away.
+    audience: [student, staff]
+    tags: [lab safety, ppe, induction]
+    links: []
+    escalation:
+      action: none
+      reason: "General guidance"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-009
+    question: "I want to report harassment or someone making me feel unsafe."
+    paraphrases:
+      - "report harassment"
+      - "someone is bullying me"
+      - "inappropriate behaviour"
+      - "stalking on campus"
+      - "feel unsafe because of a person"
+    answer: |
+      I'm sorry this is happening, and it is right to report it. If you are in immediate danger, call 999. Otherwise, I can pass your report confidentially to the right team so a staff member can contact you and explain your options. The counselling service can also support you. You only need to share what you are comfortable with.
+    audience: [student, staff, visitor]
+    tags: [harassment, bullying, safety]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: auto_ticket
+      reason: "Confidential staff follow-up"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"
+
+  - id: HSE-010
+    question: "What are the emergency numbers in the UAE?"
+    paraphrases:
+      - "emergency numbers"
+      - "uae ambulance number"
+      - "police number dubai"
+      - "fire department number"
+      - "raqam el isaaf"
+    answer: |
+      In the UAE, call 999 for police and 998 for an ambulance. In a fire, raise the alarm, leave the building and call 999. On campus, also tell the nearest staff member or security so they can help.
+    audience: [student, staff, visitor]
+    tags: [emergency numbers, police, ambulance, fire]
+    links: []
+    escalation:
+      action: none
+      reason: "Safety information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Health, Safety & Clinic"

@@ -1,0 +1,31 @@
+digraph G {
+ graph [rankdir=LR, pad=0.22, nodesep=0.36, ranksep=0.53, bgcolor="white", fontname="Arial", splines=ortho, dpi=120];
+ node [shape=box, style="rounded,filled", fontname="Arial",fontsize=13,margin="0.18,0.12",color="#9AB1C5",penwidth=1.2,fillcolor="#F6F9FC",fontcolor="#183149"];
+ edge [color="#59758C",penwidth=1.4,arrowsize=0.65,fontname="Arial",fontsize=10,fontcolor="#324C63"];
+ subgraph cluster_sources {label="KNOWLEDGE SOURCES"; color="#C6D5E3"; style=rounded;
+   it [label="ITTS FAQ DOCX\nUploaded source",fillcolor="#E7F4EC"];
+   reg [label="Registry FAQ XLSX/DOCX\nUploaded source",fillcolor="#E7F4EC"];
+   others [label="Curated Finance and\nOther Department FAQs",fillcolor="#E7F4EC"];
+   web [label="Approved public UOWD URL allowlist\nFetched page excerpts only",fillcolor="#E7F4EC"];
+ }
+ subgraph cluster_ingest {label="INGESTION + SECURITY"; color="#C6D5E3"; style=rounded;
+   curate [label="FAQ validation\nVerified flag · Audience · Review date\nImport + Reindex",fillcolor="#EDF3F9"];
+   crawl [label="HTTPS allowlist crawler\nCaptured URL · Text chunk · Fetch date\nNo intranet pages",fillcolor="#EDF3F9"];
+ }
+ subgraph cluster_retrieve {label="KNOWLEDGE ACCESS / TOOLS"; color="#C6D5E3"; style=rounded;
+   faq [label="Approved FAQs\nHybrid BM25 / TF-IDF",fillcolor="#F3EDFA"];
+   pages [label="Website RAG index\nURL + source snippets",fillcolor="#F3EDFA"];
+   policy [label="Backend RBAC + evidence gate\nVisitor / Student / Staff",fillcolor="#FFF3E5"];
+ }
+ subgraph cluster_flow {label="AGENTS + HUMAN"; color="#C6D5E3";style=rounded;
+   d_agents [label="18 specialist agents\nA2A research actions",fillcolor="#EEF5FA"];
+   w_agent [label="Website Knowledge Agent\nA2A research action",fillcolor="#EEF5FA"];
+   bb [label="Independent Blackboard (optional)\nStored evidence · Versions · Provenance",fillcolor="#F3EDFA"];
+   staff [label="Staff live chat dashboard\nWebSocket · Dept authorisation",fillcolor="#FFF3E5"];
+   cases [label="Offline ticket queue\nLocal cases; not ServiceNow production",fillcolor="#FFF3E5"];
+ }
+ it->curate;reg->curate;others->curate;web->crawl;
+ curate->faq; crawl->pages;faq->policy;pages->policy;
+ policy->d_agents;policy->w_agent;d_agents->bb;w_agent->bb;
+ staff->cases [label="when offline",style=dashed];
+}

@@ -1,0 +1,23 @@
+# Optional: generate .env with scripts/init_demo_env.py first.
+# docker compose up --build (not verified in the packaging environment)
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      SECRET_KEY: ${SECRET_KEY:?Run scripts/init_demo_env.py first}
+      A2A_SHARED_KEY: ${A2A_SHARED_KEY:?Run scripts/init_demo_env.py first}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+      LLM_FAST_MODEL: ${LLM_FAST_MODEL:-qwen2.5:3b-instruct}
+      LEGACY_FEATURES: "false"
+    volumes: [smartassist_runtime:/app/runtime]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: [ollama:/root/.ollama]
+volumes:
+  ollama: {}
+  smartassist_runtime: {}

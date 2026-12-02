@@ -1,0 +1,21 @@
+INFO:     Started server process [12164]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:41577 (Press CTRL+C to quit)
+INFO:     Started server process [12179]
+INFO:     Waiting for application startup.
+2026-11-29 10:27:39,469 INFO    app: UOWD agent society ready: 32 agents. Open http://localhost:43521
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:43521 (Press CTRL+C to quit)
+2026-11-29 10:27:41,083 INFO    retrieval: knowledge base loaded: 238 articles, 35 links
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12179]
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12164]
+HTTP split-service result: solved
+Blackboard contributions: [('user_message', 'gateway_agent'), ('supervisor_plan', 'supervisor_agent'), ('task_B_result', 'registry_department_agent'), ('task_A_result', 'finance_department_agent'), ('supervisor_verification', 'verifier_agent'), ('final', 'escalation_agent')]
+PASS: Main chatbot -> Supervisor -> Registry + Finance -> standalone Blackboard -> final answer

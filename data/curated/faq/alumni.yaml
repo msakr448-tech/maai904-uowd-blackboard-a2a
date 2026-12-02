@@ -1,0 +1,224 @@
+department: alumni
+articles:
+  - id: ALU-001
+    question: "What benefits do UOWD alumni get?"
+    paraphrases:
+      - "alumni benefits"
+      - "What do I get as a graduate of UOWD?"
+      - "perks for alumni"
+      - "alumni discounts"
+      - "graduate benefits uowd"
+    answer: |
+      UOWD alumni can access benefits and services through Alumni Relations, including networking events. Legal services are listed among the alumni benefits on the UOWD website. I can ask Alumni Relations to send you the current list of benefits.
+    audience: [visitor, student]
+    tags: [alumni benefits, graduates]
+    links:
+      - {title: "Legal Services (alumni benefits)", url: "https://www.uowdubai.ac.ae/legal-services"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-002
+    question: "How do I join the alumni network?"
+    paraphrases:
+      - "join alumni"
+      - "register as alumni"
+      - "alumni membership"
+      - "stay connected after graduation"
+      - "alumni association sign up"
+    answer: |
+      Graduates can join the UOWD alumni network through Alumni Relations. I can pass your details to Alumni Relations so they can add you; please share your full name, graduation year, degree and a personal email that you will keep using.
+    audience: [visitor, student]
+    tags: [alumni network, register]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff must register the graduate"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-003
+    question: "How do I update my contact details as an alumnus?"
+    paraphrases:
+      - "update alumni details"
+      - "change my email alumni"
+      - "new job update alumni"
+      - "alumni contact change"
+      - "update phone number graduate"
+    answer: |
+      I can send your updated details to Alumni Relations so you keep receiving news and event invitations. Please give your full name, graduation year and the details you want to update.
+    audience: [visitor]
+    tags: [update details, alumni]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Record update by staff"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-004
+    question: "Are there alumni events?"
+    paraphrases:
+      - "alumni events"
+      - "alumni reunion"
+      - "networking events for graduates"
+      - "alumni gathering dubai"
+      - "next alumni meetup"
+    answer: |
+      Alumni Relations organises events for graduates, such as networking and reunion events. Invitations are sent to alumni on the mailing list, so make sure your contact details are up to date. I can ask Alumni Relations about upcoming events.
+    audience: [visitor]
+    tags: [events, networking, reunion]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-005
+    question: "How can an employer verify a UOWD graduate's degree?"
+    paraphrases:
+      - "verify degree"
+      - "graduate verification request"
+      - "background check uowd degree"
+      - "confirm someone graduated from uowd"
+      - "degree verification hr"
+    answer: |
+      Degree verification requests are processed by the university, and records are only confirmed with the graduate's written consent. I cannot confirm whether a person studied or graduated at UOWD. I can raise a verification request for you; please include the graduate's full name, graduation year, degree, a signed consent form and your organisation's details.
+    audience: [visitor]
+    tags: [verification, employer, degree]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Disclosure of records needs staff and consent"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-006
+    question: "I need a copy of my transcript or certificate after graduating."
+    paraphrases:
+      - "alumni transcript"
+      - "graduated years ago need transcript"
+      - "replacement degree certificate alumni"
+      - "copy of degree for job abroad"
+      - "lost my certificate graduated"
+    answer: |
+      Registry issues transcripts and replacement certificates for graduates. Fees and processing times may apply. I can raise the request with Registry for you; please include your full name, student number if you know it, graduation year and the documents you need.
+    audience: [visitor]
+    tags: [transcript, certificate, graduates]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Registry must issue official records"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-007
+    question: "Can alumni get a discount on further study at UOWD?"
+    paraphrases:
+      - "alumni discount masters"
+      - "graduate discount for postgraduate"
+      - "return to uowd for mba discount"
+      - "alumni tuition reduction"
+      - "study again at uowd discount"
+    answer: |
+      Any alumni discounts or scholarships for further study are set out on the fees and scholarships pages or confirmed by Admissions. I cannot confirm an amount, but I can raise the question with Alumni Relations and Admissions for you.
+    audience: [visitor]
+    tags: [alumni discount, further study]
+    links:
+      - {title: "Scholarships for Postgraduate Students", url: "https://www.uowdubai.ac.ae/postgraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: none
+      reason: "Published information; ticket on request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-008
+    question: "How can I give back as an alumnus, for example mentoring or guest talks?"
+    paraphrases:
+      - "alumni mentoring"
+      - "volunteer as alumni"
+      - "give a guest lecture"
+      - "mentor current students"
+      - "alumni speaker"
+    answer: |
+      Alumni Relations welcomes graduates who want to mentor students, speak at events or support the university. I can pass your interest to them; please share your name, graduation year, current role and how you would like to help.
+    audience: [visitor]
+    tags: [mentoring, give back, volunteer]
+    links: []
+    escalation:
+      action: refer
+      reason: "Alumni Relations to follow up"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-009
+    question: "Can I still use my university email after I graduate?"
+    paraphrases:
+      - "email after graduation"
+      - "uowmail access alumni"
+      - "will my account be deleted"
+      - "keep student email"
+      - "lost access to email after graduating"
+    answer: |
+      Access to student accounts may change after you graduate. Save any important emails and files before you finish, and give Alumni Relations a personal email so you stay in touch. ITTS can confirm what happens to your account. I can raise the question with them for you.
+    audience: [student, visitor]
+    tags: [email, account, graduates]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "ITTS to confirm account policy"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"
+
+  - id: ALU-010
+    question: "Can alumni use the careers service?"
+    paraphrases:
+      - "alumni careers"
+      - "job help for graduates"
+      - "career advice after uni"
+      - "alumni job portal"
+      - "career support graduate"
+    answer: |
+      Some career support may be available to graduates. Check with Career Services, or I can ask them to confirm what you can use as an alumnus.
+    audience: [visitor]
+    tags: [careers, alumni, jobs]
+    links:
+      - {title: "UOWD Career Services", url: "https://www.uowdubai.ac.ae/students/career-services"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Alumni Relations"

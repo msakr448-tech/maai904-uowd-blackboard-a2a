@@ -1,0 +1,316 @@
+department: it_services
+# Accounts, activation, passwords, Wi-Fi, labs, email and IT support contact come from the official
+# ITTS FAQ via the ingest code. Article ids start at 101 here to avoid clashing with those.
+articles:
+  - id: ITS-101
+    question: "My subject is not showing in Moodle. What should I do?"
+    paraphrases:
+      - "subject missing in moodle"
+      - "I enrolled but cannot see the course on Moodle"
+      - "moodle not showing my classes"
+      - "cant access moodle subject"
+      - "Moodle shows no courses"
+      - "moodle mafi subjects"
+    answer: |
+      Moodle uses your UOW account (your abc123-style username). New enrolments can take a little time to appear in Moodle, so first check that your enrolment is confirmed in SOLS. If a subject is still missing after that, I can raise a request with ITTS. Please include your student number, university email, the subject code and a screenshot.
+    steps:
+      - "Log in with your UOW account username and password."
+      - "Check in SOLS that you are enrolled in the subject."
+      - "Log out, clear your browser cache and try again."
+      - "If it is still missing, let me raise a ticket with ITTS."
+    audience: [student]
+    tags: [moodle, subject, enrolment, lms]
+    links:
+      - {title: "UOWD IT Services", url: "https://www.uowdubai.ac.ae/it-services"}
+    escalation:
+      action: auto_ticket
+      reason: "Course access may need a manual fix"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-102
+    question: "What is SOLS and what do I use it for?"
+    paraphrases:
+      - "what is sols"
+      - "What does SOLS stand for?"
+      - "where do i see my enrolment online"
+      - "sols login which account"
+      - "student online services meaning"
+    answer: |
+      SOLS stands for Student Online Services. You log in with your UOW account (your abc123-style username), the same account you use for UOW email and Moodle. Students use SOLS for things like subject enrolment and checking their study details.
+    audience: [student]
+    tags: [sols, student online services, uow account]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-103
+    question: "How do I check my print balance or top up printing?"
+    paraphrases:
+      - "printing balance"
+      - "How do I add credit for printing?"
+      - "papercut top up"
+      - "printer not printing my job"
+      - "print from my laptop"
+      - "how much print credit do i have"
+    answer: |
+      Printing uses your UOWD account (your student number). You can log in to the PaperCut printing portal to check your balance and print history. To print from your own device you must be connected to the UOWD network. If a job is stuck or your balance looks wrong, I can raise this with ITTS for you.
+    audience: [student, staff]
+    tags: [printing, papercut, balance]
+    links:
+      - {title: "UOWD Printing portal (PaperCut)", url: "https://print.uowdubai.ac.ae/user"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-104
+    question: "What software can I get as a student?"
+    paraphrases:
+      - "free software for students"
+      - "Can I get Microsoft Office for free?"
+      - "where to download matlab"
+      - "software for my course"
+      - "Is there a student licence for Office 365?"
+      - "software available in labs"
+    answer: |
+      Software that your subjects need is normally installed on the campus lab computers. Some software may also be available for students to install on their own devices, depending on the licence. ITTS can confirm what is available and how to get it. I can raise a request with ITTS for you; please name the software and the subject you need it for.
+    audience: [student]
+    tags: [software, licence, office, labs]
+    links:
+      - {title: "UOWD IT Services", url: "https://www.uowdubai.ac.ae/it-services"}
+    escalation:
+      action: none
+      reason: "Information; ticket on request"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-105
+    question: "I changed my phone and cannot complete multi-factor authentication (MFA)."
+    paraphrases:
+      - "mfa new phone"
+      - "I lost my authenticator app"
+      - "2fa not working"
+      - "cant approve sign in request"
+      - "multi factor authentication reset"
+      - "authenticator code wrong"
+    answer: |
+      If you have a new phone or lost access to your authenticator app, your MFA registration has to be reset before you can sign in. For security reasons ITTS must verify who you are before they reset it. I can raise this with ITTS for you; please include your student number, university email and a photo of your student ID card.
+    audience: [student, staff]
+    tags: [mfa, 2fa, authenticator, sign in]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Identity check and manual reset by ITTS"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-106
+    question: "My laptop or phone with my university accounts was lost or stolen."
+    paraphrases:
+      - "lost laptop"
+      - "My phone was stolen and it has my uni email"
+      - "stolen device"
+      - "someone might access my account"
+      - "lost device security"
+    answer: |
+      Change your UOW account password as soon as you can from another device, and if possible sign out of other sessions. Then report it to ITTS so they can secure your accounts and reset MFA if needed. If the device was lost on campus, also report it to Lost and Found. I can raise this with ITTS for you now.
+    steps:
+      - "Change your UOW account password from a safe device."
+      - "Let me raise an urgent ticket with ITTS."
+      - "Report a theft to the police if needed and keep the reference number."
+    audience: [student, staff]
+    tags: [lost device, stolen, security]
+    links:
+      - {title: "UOW Password management", url: "https://www.uow.edu.au/its/accounts-passwords/"}
+    escalation:
+      action: auto_ticket
+      reason: "Security incident needing ITTS action"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-107
+    question: "Can I use eduroam or my UOWD login at other universities?"
+    paraphrases:
+      - "eduroam"
+      - "Does UOWD support eduroam?"
+      - "wifi at other campus with uowd account"
+      - "roaming wifi for students"
+      - "eduroam setup"
+    answer: |
+      I cannot confirm whether UOWD accounts work with eduroam or similar roaming Wi-Fi services. ITTS can tell you if it is available and how to set it up. I can raise the question with ITTS for you.
+    audience: [student, staff]
+    tags: [eduroam, roaming, wifi]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Unconfirmed service; ITTS to answer"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-108
+    question: "How do I raise an IT support ticket online?"
+    paraphrases:
+      - "it ticket"
+      - "Where do I log an IT request?"
+      - "service portal"
+      - "servicenow student portal"
+      - "report it problem online"
+    answer: |
+      Students can raise IT requests through the Student Service Portal, and staff use the Staff Service Portal. Describe the problem clearly, include screenshots of any error and give your student or staff number. I can also raise the ticket with ITTS for you from this chat.
+    audience: [student, staff]
+    tags: [ticket, service portal, servicenow]
+    links:
+      - {title: "Student Service Portal (ServiceNow /ssp/)", url: "https://uowprod.service-now.com/ssp/"}
+      - {title: "Staff Service Portal (ServiceNow /uowd/)", url: "https://uowprod.service-now.com/uowd/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-109
+    question: "I received a suspicious email. How do I report phishing?"
+    paraphrases:
+      - "phishing email"
+      - "I clicked a strange link in an email"
+      - "scam email to my uowmail"
+      - "report spam"
+      - "email asking for my password"
+    answer: |
+      Do not click links, open attachments or reply to an email you do not trust, and never share your password. A genuine university service should not ask you to send your password by email. If you already clicked a link or entered your password, change your password immediately. I can report the email to ITTS for you; please include a screenshot or forward details.
+    audience: [student, staff]
+    tags: [phishing, scam, security, email]
+    links:
+      - {title: "UOW Password management", url: "https://www.uow.edu.au/its/accounts-passwords/"}
+    escalation:
+      action: auto_ticket
+      reason: "Security report for ITTS"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-110
+    question: "My assignment upload failed on Moodle before the deadline. What do I do?"
+    paraphrases:
+      - "moodle submission failed"
+      - "Turnitin upload error"
+      - "could not submit assignment system error"
+      - "moodle crashed during submission"
+      - "assignment not uploading"
+      - "submit button not working moodle"
+    answer: |
+      Take screenshots of the error showing the time, and email your file to your subject coordinator straight away so there is a record that you tried before the deadline. Then report the technical problem to ITTS. I can raise a ticket with ITTS for you; ITTS can confirm the technical issue, but any decision about late penalties is made by your subject coordinator.
+    steps:
+      - "Screenshot the error message, including the date and time."
+      - "Email the file to your subject coordinator immediately."
+      - "Let me raise a ticket with ITTS with your screenshots."
+    audience: [student]
+    tags: [moodle, submission, turnitin, deadline]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Technical evidence needed for academic staff"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-111
+    question: "I cannot join my online class on Teams or Zoom."
+    paraphrases:
+      - "cant join online lecture"
+      - "Teams meeting link not working"
+      - "zoom class audio problem"
+      - "online class wont open"
+      - "microphone not working in online class"
+    answer: |
+      Make sure you are signed in with your UOW account, update the app, and try the browser version if the desktop app fails. Check your microphone and camera permissions in your device settings. If the link itself does not work, ask your lecturer to resend it. If the problem continues, I can raise this with ITTS for you.
+    audience: [student, staff]
+    tags: [teams, zoom, online class]
+    links: []
+    escalation:
+      action: none
+      reason: "Basic troubleshooting first"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-112
+    question: "Where can I find video tutorials for MY|UOWD and IT services?"
+    paraphrases:
+      - "video tutorials"
+      - "how to use myuowd video"
+      - "IT help videos"
+      - "orientation videos for students"
+      - "tutorial for printing and wifi"
+    answer: |
+      MY|UOWD has a Student Video Tutorials page with short how-to videos on common tasks. It is a good place to start before you raise a ticket.
+    audience: [student]
+    tags: [tutorials, video, how to]
+    links:
+      - {title: "MY|UOWD Student Video Tutorials", url: "https://my.uowdubai.ac.ae/student-video-tutorials"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"
+
+  - id: ITS-113
+    question: "As a new staff member, how do I get my IT account and equipment?"
+    paraphrases:
+      - "new staff it account"
+      - "I joined UOWD, how do I get a laptop"
+      - "staff email setup"
+      - "request equipment it staff"
+      - "access to systems for new employee"
+    answer: |
+      Staff IT accounts are normally set up as part of onboarding once HR confirms your start. For equipment, software or system access, raise a request through the Staff Service Portal or ask your line manager to do so. I can also raise a request with ITTS for you; please include your staff ID and what you need.
+    audience: [staff]
+    tags: [staff, onboarding, equipment, account]
+    links:
+      - {title: "Staff Service Portal (ServiceNow /uowd/)", url: "https://uowprod.service-now.com/uowd/"}
+    escalation:
+      action: auto_ticket
+      reason: "Provisioning needs ITTS action"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "IT & Technical Support (ITTS)"

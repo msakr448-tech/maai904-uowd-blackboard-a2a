@@ -1,0 +1,91 @@
+# Educational summaries used by the MedicalKnowledgeAgent in the SIMULATED reference scenario of Project idea 2.
+# They paraphrase widely published guidance for demonstration purposes only. They are NOT clinical guidance and
+# the system never makes a diagnosis: every output is decision support for review by a qualified clinician.
+- id: BP-CAT-ACCAHA
+  title: Blood pressure categories (ACC/AHA 2017)
+  source: 2017 ACC/AHA High Blood Pressure Guideline (summary)
+  text: >
+    Adult office blood pressure is categorised as normal (<120/<80 mmHg), elevated (120-129/<80), stage 1 hypertension
+    (130-139 or 80-89) and stage 2 hypertension (systolic >=140 or diastolic >=90). Readings above 180/120 mmHg are a
+    hypertensive crisis requiring prompt clinical evaluation.
+  criteria: [{measure: systolic_bp, op: ">=", value: 140, label: "stage 2 hypertension range (systolic)"},
+             {measure: diastolic_bp, op: ">=", value: 90, label: "stage 2 hypertension range (diastolic)"},
+             {measure: systolic_bp, op: ">", value: 180, label: "hypertensive crisis range"}]
+  tags: [blood pressure, hypertension, stage 2, crisis]
+- id: BP-MEASURE
+  title: Confirming an elevated blood pressure reading
+  source: AHA/ESC recommendations on blood pressure measurement (summary)
+  text: >
+    A single elevated reading is not sufficient. Blood pressure should be re-measured after at least five minutes of
+    seated rest and decisions should rely on the average of repeated readings, ideally on more than one occasion.
+  criteria: []
+  tags: [blood pressure, repeat measurement, rest, confirmation, single reading]
+- id: HR-TACHY
+  title: Resting tachycardia
+  source: Standard adult resting heart-rate reference (summary)
+  text: >
+    A resting adult heart rate above 100 beats per minute is tachycardia. Sinus tachycardia is often physiological
+    (exercise, fever, pain, anxiety, dehydration); persistent tachycardia at rest, or tachycardia with an abnormal ECG,
+    needs clinical assessment including a 12-lead ECG.
+  criteria: [{measure: heart_rate, op: ">", value: 100, label: "tachycardia (>100 bpm)"},
+             {measure: heart_rate, op: ">=", value: 131, label: "marked tachycardia (>=131 bpm)"}]
+  tags: [heart rate, tachycardia, ECG, persistent]
+- id: HR-BRADY
+  title: Bradycardia
+  source: Standard adult resting heart-rate reference (summary)
+  text: >
+    A resting heart rate below 50 beats per minute may be normal in trained individuals but, with symptoms such as
+    dizziness or syncope, requires clinical assessment.
+  criteria: [{measure: heart_rate, op: "<", value: 50, label: "bradycardia (<50 bpm)"}]
+  tags: [heart rate, bradycardia, syncope]
+- id: ECG-WEARABLE
+  title: Abnormal wearable ECG
+  source: ESC guidance on device-detected rhythm abnormalities (summary)
+  text: >
+    An abnormal single-lead ECG from a consumer or wearable device should be confirmed with a 12-lead ECG or a
+    clinician-reviewed tracing before any diagnosis is made. Device findings are screening information, not a diagnosis.
+  criteria: [{measure: ecg_abnormal, op: "==", value: true, label: "abnormal device ECG"}]
+  tags: [ECG, wearable, arrhythmia, confirmation, 12-lead]
+- id: NEWS2
+  title: Early-warning scoring (NEWS2)
+  source: Royal College of Physicians, National Early Warning Score 2 (summary)
+  text: >
+    NEWS2 scores physiological parameters. Heart rate 91-110 scores 1, 111-130 scores 2, >=131 or <=40 scores 3.
+    Systolic pressure 101-110 scores 1, 91-100 scores 2, <=90 or >=220 scores 3. SpO2 94-95% scores 1, 92-93% scores 2,
+    <=91% scores 3. An aggregate of 5-6 or any single parameter scoring 3 calls for an urgent clinical review; 7 or more
+    calls for an emergency response.
+  criteria: [{measure: news2, op: ">=", value: 5, label: "NEWS2 >= 5 (urgent review)"},
+             {measure: news2, op: ">=", value: 7, label: "NEWS2 >= 7 (emergency response)"}]
+  tags: [early warning, deterioration, urgency, score]
+- id: EXERTION
+  title: Measurements taken during physical activity
+  source: General physiology (summary)
+  text: >
+    Heart rate and systolic pressure rise physiologically during and shortly after exercise. Readings captured while
+    the wearer is active should be repeated at rest before they are interpreted as abnormal.
+  criteria: [{measure: active, op: "==", value: true, label: "reading taken during activity"}]
+  tags: [exercise, activity, running, physiological, repeat at rest]
+- id: RED-FLAGS
+  title: Red-flag symptoms
+  source: Emergency triage practice (summary)
+  text: >
+    Chest pain or pressure, shortness of breath, fainting, or new confusion together with abnormal vital signs require
+    immediate escalation to emergency medical services rather than routine follow-up.
+  criteria: [{measure: red_flag_symptoms, op: "==", value: true, label: "red-flag symptom reported"}]
+  tags: [chest pain, syncope, dyspnoea, emergency, symptoms]
+- id: RISK-FACTORS
+  title: Contributing cardiovascular risk factors
+  source: General cardiovascular prevention guidance (summary)
+  text: >
+    Age, known hypertension, diabetes, smoking, raised cholesterol, obesity and family history of premature
+    cardiovascular disease increase cardiovascular risk and should be considered alongside current measurements.
+  criteria: [{measure: risk_factor_count, op: ">=", value: 1, label: "known contributing risk factor(s)"}]
+  tags: [risk factors, hypertension history, diabetes, smoking, age]
+- id: SPO2
+  title: Oxygen saturation
+  source: Pulse oximetry reference (summary)
+  text: >
+    In most adults SpO2 of 96% or more is expected at rest. Values of 92-95% merit attention in context, and values
+    at or below 91% call for prompt clinical assessment.
+  criteria: [{measure: spo2, op: "<=", value: 95, label: "reduced SpO2 (<=95%)"}]
+  tags: [oxygen, saturation, spo2, hypoxia]

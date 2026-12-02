@@ -1,0 +1,49 @@
+# Hand-written held-out test questions (never used for training). Used by evaluate + release gate.
+# expected_article only where the target article comes from an official department file.
+- {q: "who do I contact when my laptop can't connect to the uni network", department: it_services}
+- {q: "where is the IT helpdesk room", department: it_services, expected_article: ITS-001}
+- {q: "what's the difference between my UOWD and UOW logins", department: it_services, expected_article: ITS-002}
+- {q: "how do I get into the computers in the labs", department: it_services, expected_article: ITS-011}
+- {q: "i need to activate my sols account for the first time", department: it_services, expected_article: ITS-007}
+- {q: "forgot my uow email password and it's already activated", department: it_services, expected_article: ITS-008}
+- {q: "how do i change the password for wifi on campus", department: it_services, expected_article: ITS-010}
+- {q: "what format is my student email address", department: it_services, expected_article: ITS-012}
+- {q: "how long does the appeals committee take to decide", department: registry, expected_article: REG-002}
+- {q: "the disciplinary committee decided against me, how many days do I have to appeal", department: registry, expected_article: REG-003}
+- {q: "can I go straight to the president about my appeal", department: registry, expected_article: REG-004}
+- {q: "my appeal got rejected what now", department: registry, expected_article: REG-006}
+- {q: "am I allowed to attend the appeals committee meeting", department: registry, expected_article: REG-010}
+- {q: "do I still have to do the academic integrity module after a successful appeal", department: registry, expected_article: REG-009}
+- {q: "I need an official transcript for a job", department: registry}
+- {q: "how do I get an enrolment letter for my visa", department: registry}
+- {q: "is there a free shuttle from the metro", department: transport, expected_article: TRN-005}
+- {q: "does the bus go to sharjah", department: transport, expected_article: TRN-007}
+- {q: "is parking free on campus", department: transport, expected_article: TRN-009}
+- {q: "do the buses have wifi", department: transport, expected_article: TRN-004}
+- {q: "how do I sign up for the university bus", department: transport, expected_article: TRN-003}
+- {q: "what time does the library close on saturday", department: library}
+- {q: "can I renew a book online", department: library}
+- {q: "can I borrow a laptop from the library", department: library}
+- {q: "how do I pay my tuition in instalments", department: finance}
+- {q: "I paid twice and want my money back", department: finance}
+- {q: "are textbooks included in bachelor fees", department: finance}
+- {q: "what scholarships are there for new undergraduate students", department: scholarships}
+- {q: "is the merit scholarship transferable to UOW Australia", department: scholarships}
+- {q: "can someone review my CV before I apply for jobs", department: careers}
+- {q: "where can I find internships", department: careers}
+- {q: "I feel stressed and want to talk to a counsellor", department: wellbeing}
+- {q: "I have a disability and need exam adjustments", department: wellbeing}
+- {q: "how do I join a student club", department: student_life}
+- {q: "what are the entry requirements for the bachelor of computer science", department: admissions}
+- {q: "what documents do I need to apply", department: admissions}
+- {q: "is the MBA accredited", department: academic_programs}
+- {q: "which majors are in the bachelor of business", department: academic_programs}
+- {q: "does uowd sponsor student visas", department: international}
+- {q: "I lost my water bottle in a classroom", department: facilities}
+- {q: "can I book a room for a group study session", department: facilities}
+- {q: "I was sick during my exam, can I apply for special consideration", department: exams}
+- {q: "when are final exam timetables released", department: exams}
+- {q: "someone fainted in the corridor what do I do", department: health_safety}
+- {q: "what benefits do alumni get", department: alumni}
+- {q: "how do I apply for annual leave as staff", department: hr_staff}
+- {q: "how do I get ethics approval for my research project", department: research}

@@ -1,0 +1,271 @@
+department: facilities
+articles:
+  - id: FAC-001
+    question: "I lost something on campus. How do I report it?"
+    paraphrases:
+      - "lost and found"
+      - "I lost my wallet on campus"
+      - "where is lost and found"
+      - "left my bag in a classroom"
+      - "found someone's phone"
+      - "deya3t my keys"
+    answer: |
+      I can raise a lost item report with Campus Facilities so they can check Lost and Found. Please describe the item, where and when you last had it, and how they can contact you. If you found something, hand it to the nearest staff member or security desk and I can log it for you.
+    audience: [student, staff, visitor]
+    tags: [lost and found, lost item]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Staff must search Lost and Found"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-002
+    question: "How do I report a maintenance problem?"
+    paraphrases:
+      - "report maintenance"
+      - "The air conditioning is not working in my classroom"
+      - "broken chair"
+      - "light not working in lab"
+      - "water leak in bathroom"
+      - "AC kharban"
+    answer: |
+      I can raise a maintenance request with Campus Facilities for you. Please tell me the exact location (building, floor and room), what the problem is and how urgent it is. If there is a safety risk, such as a water leak near electrics or a broken glass panel, tell the nearest staff member or security straight away.
+    audience: [student, staff, visitor]
+    tags: [maintenance, repair, ac, facilities]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Facilities must fix the issue"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-003
+    question: "How do I book a room on campus?"
+    paraphrases:
+      - "room booking"
+      - "book a classroom for a meeting"
+      - "reserve meeting room"
+      - "need a room for presentation practice"
+      - "how to book auditorium"
+    answer: |
+      Rooms are booked through the university's booking process and depend on availability. Students usually book study rooms through the library, and clubs book event spaces through Student Life. For other bookings, I can raise a request with Campus Facilities; include the date, time, number of people and any equipment you need.
+    audience: [student, staff]
+    tags: [room booking, meeting room, venue]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Booking must be confirmed by staff"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-004
+    question: "Are there lockers on campus?"
+    paraphrases:
+      - "lockers"
+      - "can i rent a locker"
+      - "where to keep my stuff"
+      - "locker for students"
+      - "lost my locker key"
+    answer: |
+      Locker availability and how they are allocated are managed by Campus Facilities. I can raise a request to check availability or help with a lost locker key; please give your student number.
+    audience: [student]
+    tags: [lockers, storage]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Allocation by Facilities"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-005
+    question: "Where are the prayer rooms?"
+    paraphrases:
+      - "prayer room"
+      - "Where can I pray on campus?"
+      - "musalla location"
+      - "wain el musalla?"
+      - "wudu area"
+    answer: |
+      UOWD provides prayer rooms on campus. Ask at reception or any staff member for directions to the nearest one, or check the campus map on MY|UOWD.
+    audience: [student, staff, visitor]
+    tags: [prayer room, musalla]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-006
+    question: "Where can I get food or coffee on campus?"
+    paraphrases:
+      - "cafeteria"
+      - "food on campus"
+      - "is there a canteen"
+      - "coffee shop uowd"
+      - "cafeteria timings"
+      - "wain akil?"
+    answer: |
+      There are food and drink outlets on campus. Opening times can change during breaks, exams and Ramadan, so check notices on MY|UOWD or at the outlets. If you have feedback about food services, I can pass it to Campus Facilities.
+    audience: [student, staff, visitor]
+    tags: [food, cafeteria, coffee]
+    links: []
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-007
+    question: "Is there a campus map?"
+    paraphrases:
+      - "campus map"
+      - "how do i find room 2.10"
+      - "where is the auditorium"
+      - "building directions"
+      - "lost on campus"
+    answer: |
+      Room numbers usually show the floor first, for example a room starting with 3 is on the third floor. A campus map is available on MY|UOWD, and reception staff can give you directions.
+    audience: [student, staff, visitor]
+    tags: [campus map, directions, rooms]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "Self-service"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-008
+    question: "I lost my student ID card. How do I get a new one?"
+    paraphrases:
+      - "lost student id"
+      - "replace id card"
+      - "student card damaged"
+      - "new uowd id"
+      - "id card not working at gate"
+    answer: |
+      Your student ID card is used for campus services, including the free metro shuttle, so replace it as soon as possible. A replacement fee may apply. I can raise a replacement request for you; please give your student number and say whether the card was lost, stolen or damaged.
+    audience: [student]
+    tags: [id card, replacement, lost card]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Card must be reissued by staff"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-009
+    question: "How do I report a security concern on campus?"
+    paraphrases:
+      - "security issue"
+      - "suspicious person on campus"
+      - "report theft"
+      - "someone stole my laptop"
+      - "feel unsafe on campus"
+    answer: |
+      If anyone is in immediate danger, call 999 straight away. For other security concerns, tell the nearest security staff member or reception, and I can also log a report with Campus Facilities. Include what happened, where and when, and a description of anyone involved.
+    audience: [student, staff, visitor]
+    tags: [security, theft, safety]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Security must follow up"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-010
+    question: "What are the campus opening hours?"
+    paraphrases:
+      - "campus hours"
+      - "When does the university open?"
+      - "is campus open on weekends"
+      - "building closing time"
+      - "campus open during holidays?"
+    answer: |
+      Campus and building hours can change during holidays, exams and Ramadan. Specific services have their own hours. For example, the library is open Monday to Friday 8:00 AM to 9:00 PM and Saturday to Sunday 9:00 AM to 4:00 PM, and the Registry counter is open Monday to Friday 8:30 AM to 6:30 PM and Saturday to Sunday 8:30 AM to 4:30 PM. Check MY|UOWD for any changes.
+    audience: [student, staff, visitor]
+    tags: [hours, campus, opening]
+    links:
+      - {title: "MY|UOWD intranet portal", url: "https://my.uowdubai.ac.ae/"}
+    escalation:
+      action: none
+      reason: "General information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-011
+    question: "Is the campus accessible for wheelchair users?"
+    paraphrases:
+      - "wheelchair access"
+      - "accessible entrance"
+      - "lift for disabled"
+      - "accessible toilets"
+      - "mobility support campus"
+    answer: |
+      If you need accessible routes, lifts or other arrangements, I can raise a request so Campus Facilities and the accessibility team can help plan your access. Please tell me what support you need and where you need it.
+    audience: [student, staff, visitor]
+    tags: [accessibility, wheelchair, lift]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Individual arrangements"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"
+
+  - id: FAC-012
+    question: "I want to give feedback or make a complaint about a campus facility."
+    paraphrases:
+      - "facilities complaint"
+      - "bathrooms are dirty"
+      - "feedback on campus services"
+      - "classroom too cold"
+      - "suggestion for campus"
+    answer: |
+      Thank you for letting us know. I can log your feedback or complaint with Campus Facilities. Please include the location, what the problem is and when you noticed it, and add a photo if it helps.
+    audience: [student, staff, visitor]
+    tags: [feedback, complaint, cleaning]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Facilities follow-up"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Campus Facilities & Services"

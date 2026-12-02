@@ -1,0 +1,291 @@
+department: wellbeing
+articles:
+  - id: WEL-001
+    question: "I am in crisis and need help right now."
+    paraphrases:
+      - "I need urgent help"
+      - "I don't feel safe right now"
+      - "I'm not okay and I don't know what to do"
+      - "emergency i need someone now"
+      - "I'm scared I might hurt myself"
+      - "my friend is in danger"
+      - "ana ta3ban jiddan, I need help now"
+    answer: |
+      I'm really glad you reached out, and you don't have to go through this alone. If you or someone else is in immediate danger, please call emergency services now: 999 for police or 998 for an ambulance in the UAE. If you are on campus, you can also go to the nearest staff member or security desk straight away. I am alerting the UOWD wellbeing team now so that a counsellor can contact you as soon as possible. If you can, stay with someone you trust until help arrives.
+    steps:
+      - "If anyone is in immediate danger, call 999 (police) or 998 (ambulance)."
+      - "On campus, go to the nearest staff member or security desk."
+      - "Stay with someone you trust if you can."
+      - "A member of the wellbeing team will be alerted to contact you."
+    audience: [student]
+    tags: [crisis, urgent, emergency, distress, safety]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Urgent wellbeing concern; alert counselling team immediately"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-002
+    question: "Does UOWD have a counselling service?"
+    paraphrases:
+      - "counselling service"
+      - "Is there a counsellor I can talk to?"
+      - "therapist at uowd"
+      - "mental health support"
+      - "someone to talk to about my problems"
+      - "fi counselling hon?"
+    answer: |
+      Yes. UOWD has a dedicated student counselling service that offers a safe, confidential environment. You can talk to a counsellor about things like personal development, relationship difficulties, family conflicts, stress, and grief and bereavement.
+    audience: [student]
+    tags: [counselling, mental health, support, confidential]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/personal-counselling"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-003
+    question: "How do I book an appointment with a counsellor?"
+    paraphrases:
+      - "book counselling"
+      - "I'd like to see a counsellor"
+      - "make appointment with counselor"
+      - "how to get counselling session"
+      - "can i talk to someone this week"
+      - "abgha appointment ma3 counsellor"
+    answer: |
+      I'm glad you're thinking about talking to someone. I can pass a private request to the counselling team so they can contact you to arrange a session. Just let me know your student number and how you would like to be contacted. You don't need to share any details about what's on your mind unless you want to.
+    audience: [student]
+    tags: [appointment, counselling, booking]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Counsellor to contact the student"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-004
+    question: "Is counselling confidential?"
+    paraphrases:
+      - "is counselling private"
+      - "Will my parents or lecturers find out if I see a counsellor?"
+      - "confidential counselling"
+      - "does counselling go on my record"
+      - "who will know i went to counselling"
+    answer: |
+      Yes. The UOWD counselling service provides a safe and confidential environment. If you have questions about how your information is handled, you can ask the counsellor at the start of your first session.
+    audience: [student]
+    tags: [confidential, privacy, counselling]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/personal-counselling"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-005
+    question: "I'm really stressed about my studies. What can I do?"
+    paraphrases:
+      - "stressed about exams"
+      - "I feel overwhelmed with assignments"
+      - "too much pressure uni"
+      - "exam anxiety"
+      - "cant cope with workload"
+      - "stress kteer"
+    answer: |
+      Feeling stressed at busy times is very common, and you don't have to handle it alone. The counselling service supports students with stress and runs workshops on coping with stress and balancing work, family and study. Small steps can help too, such as breaking tasks into smaller pieces, keeping regular sleep and taking short breaks. If you'd like, I can ask the counselling team to get in touch with you.
+    audience: [student]
+    tags: [stress, anxiety, workload, exams]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Offer counselling contact"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-006
+    question: "Are there wellbeing workshops I can attend?"
+    paraphrases:
+      - "wellbeing workshops"
+      - "stress management workshop"
+      - "workshops on work life balance"
+      - "any wellness sessions"
+      - "group sessions counselling"
+    answer: |
+      Yes. The counselling service runs workshops on topics such as coping with stress and balancing work, family and study. Workshop dates are shared by the counselling team.
+    audience: [student]
+    tags: [workshops, stress, balance, wellbeing]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/personal-counselling"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-007
+    question: "Someone close to me passed away and I'm struggling."
+    paraphrases:
+      - "grief support"
+      - "My father died and I can't focus on studies"
+      - "bereavement"
+      - "lost a family member"
+      - "i am grieving"
+    answer: |
+      I'm so sorry for your loss. Grief can affect sleep, concentration and motivation, and it's okay to ask for support. The counselling service supports students with grief and bereavement, and I can ask a counsellor to contact you. If the loss is affecting your assessments or exams, you can also apply for special consideration, and I can help you with that when you're ready.
+    audience: [student]
+    tags: [grief, bereavement, loss]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Counselling support"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-008
+    question: "I'm having problems with my family or relationship. Can someone help?"
+    paraphrases:
+      - "family problems"
+      - "relationship issues"
+      - "conflict at home affecting studies"
+      - "fighting with parents"
+      - "breakup and cant focus"
+      - "mashakel fil bait"
+    answer: |
+      That sounds hard, and thank you for sharing it. The counselling service provides a safe, confidential space to talk about relationship difficulties and family conflicts. I can ask a counsellor to contact you privately. If you ever feel unsafe at home, please call 999.
+    audience: [student]
+    tags: [family, relationship, conflict]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Counselling support"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-009
+    question: "I have a disability or medical condition. What support is available?"
+    paraphrases:
+      - "disability support"
+      - "accessibility services"
+      - "I have ADHD, can I get extra exam time?"
+      - "learning disability support"
+      - "reasonable adjustments"
+      - "dyslexia support uowd"
+    answer: |
+      Students with a disability, learning difference or ongoing medical condition can ask for support such as adjustments to learning or exam arrangements. You will usually need recent supporting documents from a qualified professional. Adjustments are agreed with the accessibility team and your faculty, not by me. I can raise a confidential request so the team can contact you.
+    steps:
+      - "Gather recent medical or professional documents about your condition."
+      - "Let me raise a confidential request with the accessibility team."
+      - "Meet the team to agree on the support you need."
+    audience: [student]
+    tags: [disability, accessibility, adjustments, exams]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Adjustments require staff assessment"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-010
+    question: "I'm worried about a friend. What should I do?"
+    paraphrases:
+      - "worried about my friend"
+      - "My classmate seems really down"
+      - "friend needs help"
+      - "how to help a friend who is struggling"
+      - "someone in my class is not okay"
+    answer: |
+      It's kind of you to look out for them. Listen without judging, and gently encourage them to talk to the counselling service. If you believe they are in immediate danger, call 999 or 998 right away and stay with them if it is safe. You can also tell me, and I will let the wellbeing team know so they can follow up.
+    audience: [student, staff]
+    tags: [friend, concern, support]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Wellbeing team follow-up"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-011
+    question: "I feel lonely and homesick. Is that normal?"
+    paraphrases:
+      - "homesick"
+      - "I don't have friends at uni"
+      - "feeling lonely"
+      - "new to dubai and alone"
+      - "hard to fit in"
+    answer: |
+      Yes, many students feel lonely or homesick, especially in their first trimesters or after moving to a new country. Joining a club or society can help you meet people, and the counselling service is there if you'd like to talk it through. I can ask the counselling team to contact you, or point you to Student Life clubs.
+    audience: [student]
+    tags: [lonely, homesick, belonging]
+    links:
+      - {title: "Personal Counselling", url: "https://www.uowdubai.ac.ae/personal-counselling"}
+    escalation:
+      action: refer
+      reason: "Optional counselling contact"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"
+
+  - id: WEL-012
+    question: "I need a letter from counselling to support my special consideration."
+    paraphrases:
+      - "counselling letter"
+      - "support letter for special consideration"
+      - "proof i saw a counsellor"
+      - "letter for extension wellbeing"
+      - "documentation from counsellor"
+    answer: |
+      If you have been seeing a counsellor, you can ask them whether they can provide supporting documentation for a special consideration application. Whether a letter can be given, and what it says, is up to the counsellor. I can pass your request to the counselling team privately.
+    audience: [student]
+    tags: [support letter, special consideration, documentation]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Counsellor must decide and issue documentation"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Counselling, Wellbeing & Accessibility"

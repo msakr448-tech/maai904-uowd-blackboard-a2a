@@ -1,0 +1,196 @@
+# Department registry used by the router, the department agents, the escalation agent and the UI.
+# "verified: true" fields were checked against public UOWD pages or the FAQ files supplied by the
+# departments (ITTS, Registry, Transport). Everything else is a placeholder the owning department
+# must confirm before go-live. The assistant never invents a phone number or email: when a contact
+# is not verified it raises an in-app ticket to the department queue instead.
+university:
+  name: University of Wollongong in Dubai
+  short: UOWD
+  main_phone: "800-UOWD (8693) inside the UAE / +971 4 278 1800"
+  main_email: info@uowdubai.ac.ae
+  website: https://www.uowdubai.ac.ae
+  intranet: https://my.uowdubai.ac.ae
+  address: "Dubai Knowledge Park, Dubai, UAE"
+
+departments:
+  - id: admissions
+    name: Admissions & Future Students
+    icon: graduation
+    audience: [visitor, student]
+    summary: Entry requirements, how to apply, intakes, required documents, English requirements, open days.
+    location: Ground floor (confirm)
+    email: admissions@uowdubai.ac.ae
+    email_verified: true
+    queue: ADM
+    sla_hours: 24
+    required_fields: [full_name, personal_email, program_of_interest, description]
+
+  - id: registry
+    name: Registry & Student Services (FRED)
+    icon: clipboard
+    audience: [student]
+    summary: Enrolment, transcripts, letters, appeals and grievances, graduation, academic calendar, withdrawals and deferrals.
+    location: UOWD Campus - 1st Floor (Registry Counter)
+    hours: "Mon-Fri 8:30 AM - 6:30 PM; Sat-Sun 8:30 AM - 4:30 PM"
+    hours_verified: true
+    email: Registry@uowdubai.ac.ae
+    email_verified: true
+    queue: REG
+    sla_hours: 48
+    required_fields: [student_number, university_email, description]
+
+  - id: finance
+    name: Finance & Student Fees
+    icon: wallet
+    audience: [student, visitor]
+    summary: Tuition fees, instalments, payment methods, refunds, fee holds, receipts.
+    queue: FIN
+    sla_hours: 48
+    required_fields: [student_number, university_email, description]
+
+  - id: it_services
+    name: IT & Technical Support (ITTS)
+    icon: laptop
+    audience: [student, staff, visitor]
+    summary: UOWD and UOW accounts, passwords, Wi-Fi, printing, computer labs, email, Moodle, SOLS, software.
+    location: Room 3.55, third floor
+    hours: "Mon-Fri 8:00 AM - 8:00 PM; Sat-Sun 8:00 AM - 4:00 PM"
+    hours_verified: true
+    email: TechnicalSupport@uowdubai.ac.ae
+    email_verified: true
+    phone: "04 278 1880"
+    phone_verified: true
+    queue: ITS
+    sla_hours: 8
+    # From the ITTS FAQ "Comments Reply: UOWD" column: what the bot must collect before sending to IT
+    required_fields: [student_number, university_email, student_id_photo, subject, description]
+
+  - id: transport
+    name: Transport & Parking
+    icon: bus
+    audience: [student, staff, visitor]
+    summary: University buses (Dubai, Sharjah, Abu Dhabi), free metro shuttle, fees and registration, parking.
+    queue: TRN
+    sla_hours: 48
+    required_fields: [student_number, pickup_area, description]
+
+  - id: library
+    name: Library
+    icon: book
+    audience: [student, staff, visitor]
+    summary: Opening hours, catalogue, borrowing and renewals, holds, study spaces, laptops, research help.
+    hours: "Mon-Fri 8:00 AM - 9:00 PM; Sat-Sun 9:00 AM - 4:00 PM"
+    hours_verified: true
+    queue: LIB
+    sla_hours: 24
+    required_fields: [student_number, description]
+
+  - id: careers
+    name: Careers & Employability
+    icon: briefcase
+    audience: [student, visitor]
+    summary: Career advising, CV and cover letters, interview skills, internships, careers portal, job fairs.
+    queue: CAR
+    sla_hours: 72
+    required_fields: [student_number, description]
+
+  - id: wellbeing
+    name: Counselling, Wellbeing & Accessibility
+    icon: heart
+    audience: [student]
+    summary: Confidential personal counselling, stress and wellbeing workshops, disability and accessibility support.
+    queue: WEL
+    sla_hours: 24
+    sensitive: true
+    required_fields: [student_number, preferred_contact]
+
+  - id: student_life
+    name: Student Life, Clubs & Sports
+    icon: users
+    audience: [student, visitor]
+    summary: Clubs and societies, events, sports facilities, student council, volunteering.
+    queue: SLF
+    sla_hours: 72
+    required_fields: [student_number, description]
+
+  - id: academic_programs
+    name: Faculties & Degree Programs
+    icon: layers
+    audience: [visitor, student]
+    summary: Bachelor, master and PhD programs, majors, subjects, program structure, credit transfer.
+    queue: ACD
+    sla_hours: 72
+    required_fields: [full_name, program_of_interest, description]
+
+  - id: scholarships
+    name: Scholarships & Financial Aid
+    icon: award
+    audience: [visitor, student]
+    summary: Merit, sports and targeted scholarships, tuition grants, financial aid and eligibility.
+    queue: SCH
+    sla_hours: 72
+    required_fields: [full_name, student_number_or_application_id, description]
+
+  - id: international
+    name: International Students & Visa
+    icon: globe
+    audience: [visitor, student]
+    summary: Student visa sponsorship, Emirates ID, medical tests, housing guidance, arrival support.
+    queue: INT
+    sla_hours: 48
+    required_fields: [full_name, passport_country, description]
+
+  - id: facilities
+    name: Campus Facilities & Services
+    icon: building
+    audience: [student, staff, visitor]
+    summary: Lost and found, maintenance, room booking, lockers, prayer rooms, food outlets, campus map, security.
+    queue: FAC
+    sla_hours: 24
+    required_fields: [student_number_or_staff_id, location, description]
+
+  - id: exams
+    name: Exams, Assessment & Academic Integrity
+    icon: edit
+    audience: [student]
+    summary: Exam timetables, special consideration, deferred exams, results release, academic integrity module.
+    queue: EXM
+    sla_hours: 48
+    required_fields: [student_number, subject_code, description]
+
+  - id: health_safety
+    name: Health, Safety & Clinic
+    icon: shield
+    audience: [student, staff, visitor]
+    summary: Campus clinic and first aid, emergencies, health insurance guidance, safety reporting.
+    queue: HSE
+    sla_hours: 4
+    required_fields: [student_number_or_staff_id, location, description]
+
+  - id: alumni
+    name: Alumni Relations
+    icon: star
+    audience: [visitor, student]
+    summary: Alumni benefits, network, events, graduate verification requests.
+    queue: ALU
+    sla_hours: 72
+    required_fields: [full_name, graduation_year, description]
+
+  - id: hr_staff
+    name: Human Resources & Staff Services
+    icon: id
+    audience: [staff]
+    summary: Staff onboarding, leave, payroll queries, staff ID cards, staff IT requests, policies.
+    queue: HRS
+    sla_hours: 48
+    restricted: true
+    required_fields: [staff_id, description]
+
+  - id: research
+    name: Research & Graduate Studies
+    icon: flask
+    audience: [student, staff, visitor]
+    summary: PhD and research degrees, ethics approval, research centres, grants, publications support.
+    queue: RES
+    sla_hours: 72
+    required_fields: [full_name, description]

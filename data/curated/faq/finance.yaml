@@ -1,0 +1,283 @@
+department: finance
+articles:
+  - id: FIN-001
+    question: "How much are the tuition fees?"
+    paraphrases:
+      - "tuition fees"
+      - "What does a bachelor's degree cost at UOWD?"
+      - "how much is the mba"
+      - "fees per subject?"
+      - "cost of studying at uowd"
+      - "kam el fees?"
+    answer: |
+      Tuition fees depend on your program and the number of subjects you take. The current fees are published on the official Bachelor's Degree Fees and Master's Degree Fees pages, which are updated when fees change. I cannot quote a figure here, but if you cannot find your program, I can raise this with Finance for you.
+    audience: [visitor, student]
+    tags: [fees, tuition, cost]
+    links:
+      - {title: "Bachelor's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree"}
+      - {title: "Master's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-002
+    question: "How can I pay my master's fees and can I pay in instalments?"
+    paraphrases:
+      - "master fees instalments"
+      - "Can I pay my postgraduate fees in parts?"
+      - "payment methods for masters"
+      - "can i pay by credit card"
+      - "mba installment plan"
+      - "abgha adfa3 el fees on instalments"
+    answer: |
+      Master's fees can be paid by cash, cheque or credit card. You can pay in three instalments: the first is 50% and the second is 25%, with the remaining balance in the third. The Master's Degree Fees page has the full details.
+    audience: [visitor, student]
+    tags: [payment, instalments, master, credit card]
+    links:
+      - {title: "Master's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/join-uowd/fees/masters-degree"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-003
+    question: "Is there a discount if I pay my master's fees upfront?"
+    paraphrases:
+      - "upfront payment discount"
+      - "Do I get a discount for paying the whole degree at once?"
+      - "early payment discount masters"
+      - "10% discount fees"
+      - "full payment discount credit card?"
+    answer: |
+      Yes. If you pay for your entire master's degree upfront, you get a 10% discount. This discount applies to payment by cash or cheque only. The Master's Degree Fees page has the details.
+    audience: [visitor, student]
+    tags: [discount, upfront, master, payment]
+    links:
+      - {title: "Master's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/masters-degree"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/join-uowd/fees/masters-degree"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-004
+    question: "Are textbooks included in my bachelor's tuition fees?"
+    paraphrases:
+      - "are books included in fees"
+      - "Do tuition fees cover textbooks and printing?"
+      - "extra costs bachelor"
+      - "what is not included in tuition"
+      - "do i pay for stationery separately"
+    answer: |
+      No. For bachelor's degrees, textbooks, photocopying, stationery and other incidental costs are not included in tuition fees, so plan for these separately.
+    audience: [visitor, student]
+    tags: [textbooks, extra costs, bachelor, fees]
+    links:
+      - {title: "Bachelor's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree"}
+    escalation:
+      action: none
+      reason: "Verified published information"
+    restricted: false
+    verified: true
+    source: "uowdubai.ac.ae/join-uowd/fees/bachelors-degree"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-005
+    question: "How do I pay my bachelor's fees?"
+    paraphrases:
+      - "bachelor payment methods"
+      - "How can I pay undergraduate fees?"
+      - "payment procedure undergrad"
+      - "can i pay fees online"
+      - "bachelor fees installment?"
+      - "wain adfa3 el fees"
+    answer: |
+      The payment procedures for bachelor's programs, including accepted payment methods and any instalment options, are described on the Bachelor's Degree Fees page. Pay before the deadline shown on your invoice to avoid a hold on your record. If you have questions about your invoice, I can raise this with Finance for you.
+    audience: [visitor, student]
+    tags: [payment, bachelor, instalments]
+    links:
+      - {title: "Bachelor's Degree Fees", url: "https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree"}
+    escalation:
+      action: none
+      reason: "Published information"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-006
+    question: "How do I request a refund?"
+    paraphrases:
+      - "refund"
+      - "I withdrew, can I get my money back?"
+      - "refund of tuition fees"
+      - "overpaid fees refund"
+      - "how long does a refund take"
+      - "abgha refund"
+    answer: |
+      Refunds follow UOWD's published refund policy and depend on when and why you withdrew or overpaid. I cannot approve or promise a refund. Finance reviews each request against the policy. I can raise a refund request with Finance for you; please include your student number, university email, the reason and any proof of payment.
+    steps:
+      - "Make sure any withdrawal has been formally processed by Registry."
+      - "Gather your proof of payment and bank details as requested by Finance."
+      - "Let me raise the refund request so Finance can review it."
+    audience: [student]
+    tags: [refund, withdrawal, overpayment]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Refund decisions require Finance"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-007
+    question: "Why is there a financial hold on my account?"
+    paraphrases:
+      - "fee hold"
+      - "I cannot enrol because of outstanding fees"
+      - "financial block on sols"
+      - "results withheld due to fees"
+      - "account blocked finance"
+      - "remove hold please"
+    answer: |
+      A financial hold is usually placed when there is an unpaid balance, and it can stop you from enrolling, seeing results or graduating. Once the balance is paid and Finance has processed the payment, the hold is lifted. I cannot see or remove holds myself, but I can raise this with Finance so they can confirm what is outstanding.
+    audience: [student]
+    tags: [hold, outstanding fees, block]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Needs Finance to review and update the student account"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-008
+    question: "I paid but my payment is not showing. What should I do?"
+    paraphrases:
+      - "payment not reflected"
+      - "I made a bank transfer but my balance did not change"
+      - "paid fees still showing due"
+      - "payment missing"
+      - "card charged but not updated"
+    answer: |
+      Payments, especially bank transfers, can take some time to show on your account. If it still does not appear after a few working days, Finance can trace it for you. I can raise a request with Finance; please attach your payment receipt or bank confirmation and include your student number.
+    audience: [student]
+    tags: [payment, missing payment, receipt]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Finance must check and reconcile the account"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-009
+    question: "How do I get a fee receipt or statement of account?"
+    paraphrases:
+      - "fee receipt"
+      - "I need a statement of my fees"
+      - "invoice copy please"
+      - "proof of payment for my sponsor"
+      - "account statement finance"
+    answer: |
+      Finance can provide a payment receipt, invoice or statement of account, for example for your sponsor or for your own records. I can raise this request with Finance for you; please say which document you need, the period it should cover and who it is addressed to, if anyone.
+    audience: [student]
+    tags: [receipt, statement, invoice]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Finance must issue the document"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-010
+    question: "My employer or sponsor is paying my fees. What do I need to do?"
+    paraphrases:
+      - "company sponsor fees"
+      - "My company will pay my tuition"
+      - "sponsor letter finance"
+      - "third party payment"
+      - "government sponsorship payment"
+      - "invoice addressed to employer"
+    answer: |
+      If an employer, government body or other sponsor is paying your fees, Finance usually needs a sponsorship letter or financial guarantee from them. Finance can then send invoices to the sponsor. Until the sponsor pays, you are still responsible for the balance. I can raise this with Finance so they can tell you exactly what is needed.
+    audience: [student, visitor]
+    tags: [sponsor, employer, third party, invoice]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "Finance must set up sponsor billing"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-011
+    question: "I am having financial difficulty. Can I get more time to pay?"
+    paraphrases:
+      - "payment extension"
+      - "I cannot afford this instalment"
+      - "can i pay later"
+      - "financial hardship"
+      - "extend due date fees"
+      - "can a late fee be waived"
+    answer: |
+      If you are struggling to pay, contact Finance before the due date. They can explain the options that exist under UOWD policy, such as a payment arrangement. Extensions and waivers are decided by Finance, not by me. You may also want to look at scholarships and talk to the counselling service if money worries are affecting you. I can raise this with Finance for you.
+    audience: [student]
+    tags: [hardship, extension, late fee, payment plan]
+    links:
+      - {title: "Scholarships for Undergraduate Students", url: "https://www.uowdubai.ac.ae/undergraduate-programs/scholarships-and-tuition-grants"}
+    escalation:
+      action: auto_ticket
+      reason: "Extensions and waivers need a Finance decision"
+    restricted: true
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
+
+  - id: FIN-012
+    question: "How do I contact the Finance office?"
+    paraphrases:
+      - "finance contact"
+      - "Who do I talk to about my fees?"
+      - "finance office email"
+      - "accounts department uowd"
+      - "fees query contact"
+    answer: |
+      I can raise your question with Finance directly, and they will reply to your university email. Please include your student number and a short description. For general enquiries you can also call UOWD on 800-UOWD (8693) inside the UAE or +971 4 278 1800, or email info@uowdubai.ac.ae.
+    audience: [student, visitor]
+    tags: [contact, finance]
+    links: []
+    escalation:
+      action: auto_ticket
+      reason: "No verified direct Finance contact; route through the queue"
+    restricted: false
+    verified: false
+    source: "SAMPLE - replace with department-approved content"
+    review_date: 2027-06-30
+    owner: "Finance & Student Fees"
