@@ -35,6 +35,7 @@ hypotheses and the final solution - live.
 * Optional: [Ollama](https://ollama.com/download) for the local language model. Every agent has a deterministic
   fallback, so the system runs completely without it.
 * Optional: [Node.js](https://nodejs.org) 18+ for the Node.js agent in the split deployment.
+* Optional: LangGraph and CrewAI (`requirements-frameworks.txt`) - see "Agent frameworks" below.
 
 ## 2. Install (Windows PowerShell)
 
@@ -96,6 +97,27 @@ $env:A2A_REMOTE_AGENTS="PatientHistoryAgent=http://127.0.0.1:8010"; .\.venv\Scri
 ```
 
 Open a fresh terminal afterwards to return to single-process mode (or remove those environment variables).
+
+### Optional: agent frameworks (LangGraph and CrewAI)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-frameworks.txt
+```
+
+Agents in this society are built with different frameworks - the Blackboard only sees their A2A messages:
+
+| Agent | Built with |
+|---|---|
+| DiagnosisAgent | **LangGraph** - its reasoning is a state graph: load -> delegate (A2A) -> assess -> request more observations, or conclude |
+| ClinicalBriefCrew | **CrewAI** - a crew of a *clinical data analyst* and a *handover writer* that writes an SBAR brief for the clinician |
+| PatientHistoryAgent | **Node.js** |
+| all other agents | native Python knowledge sources |
+
+Without these packages the two agents run on built-in equivalents and say so (`reasoning_graph.framework`,
+`clinician_brief.framework`), so nothing breaks. The CrewAI crew needs a language model: local Ollama by default
+(`LLM_ENABLED=true`), or set `CREWAI_LLM=groq/llama-3.1-8b-instant` with `GROQ_API_KEY`, or
+`CREWAI_LLM=gemini/gemini-1.5-flash` with `GEMINI_API_KEY`. Numbers in the generated brief that are not in the source
+findings are flagged. The console's **Agents** page shows what each agent is built with.
 
 ### Optional: local language model
 
@@ -176,7 +198,8 @@ From a terminal you can also run the brief's section-3 exchange as an external A
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Expected: `70 passed, 3 skipped` (the skipped tests cover the archived biometric features). The suite includes a
+Expected: `75 passed, 5 skipped` (three skipped tests cover the archived biometric features; two check the real LangGraph
+and CrewAI libraries and run when `requirements-frameworks.txt` is installed - GitHub Actions runs them in a separate job). The suite includes a
 full distributed test that starts the broker, the Blackboard server, the Node.js agent (if installed) and the agents
 host as separate processes. Stop any running servers first only if they use the same ports as your `.env` (the tests
 pick free ports themselves). Details: [docs/TESTING.md](docs/TESTING.md).
@@ -188,7 +211,8 @@ app/
   a2a/            A2A protocol: JSON-RPC binding, registry/server, client, per-agent auth, agent directory
   blackboard/     Blackboard server: operations (agent.py), schemas, store, access policy, controller, domains
   pubsub/         Pub/Sub broker: embedded broker, remote client, standalone service
-  agents/         knowledge sources: inquiry.py (UOWD), cardio.py (reference scenario), supervisor, website,
+  agents/         knowledge sources: inquiry.py (UOWD), cardio.py (reference scenario, LangGraph diagnosis),
+                  frameworks/ (LangGraph graph runner, CrewAI ClinicalBriefCrew), supervisor, website,
                   governance (risk review), observers, workflows; registry.py assembles the society
   services/       SmartAssist services: flows (problem intake), evidence helpers, tickets, live support,
                   governance, cardio_cases, sensors (simulated wearable feed)
@@ -198,7 +222,7 @@ app/
 agents_node/      PatientHistoryAgent - an A2A agent written in Node.js
 data/curated/     department FAQs, departments, links, cardio_guidelines.yaml
 scripts/          init_demo_env.py, run_split.py, a2a_client_demo.py, ingest_uowd_pages.py, Ollama setup
-tests/            70 tests (unit, integration, multi-process)
+tests/            75 tests (unit, integration, multi-process)
 docs/             documentation listed above; docs/archive/v1-before-upgrade holds the previous docs
 ```
 

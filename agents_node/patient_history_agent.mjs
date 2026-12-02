@@ -51,7 +51,7 @@ const card = base => ({
   securitySchemes: {agentToken: {type: 'apiKey', in: 'header', name: 'X-A2A-Token'}}, security: [{agentToken: []}],
   defaultInputModes: ['application/json'], defaultOutputModes: ['application/json'],
   skills: [{id: 'patient_history', name: 'Patient history', description: 'Recorded conditions, medications and prior ECG', tags: ['ehr', 'nodejs'], examples: []}],
-  'x-blackboard': {role: 'knowledge', domains: ['cardio'], provides: ['patient_history'], subscribes: [], arbiter_for: [],
+  'x-blackboard': {role: 'knowledge', framework: 'Node.js', domains: ['cardio'], provides: ['patient_history'], subscribes: [], arbiter_for: [],
                    models: ['Node.js lookup over a synthetic health-record extract'], implementation: `Node.js ${process.version}`,
                    trigger: {kinds: ['cardio'], requires: ['patient_context'], absent: ['patient_history'], epoch_scoped: false, priority: 15}},
 });

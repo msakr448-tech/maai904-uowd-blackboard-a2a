@@ -55,7 +55,7 @@ verified; **Met (adapted)** = implemented with a documented technical decision.
 
 | Requirement | Implementation | Verified by | Status |
 |---|---|---|---|
-| Independent AI agents (Python + CrewAI or LangGraph suggested) | Python agents on a small in-house knowledge-source framework; optional local LLM (Ollama) | all controller tests | Met (adapted) - CrewAI/LangGraph were not added: the agents need deterministic, testable control under the Blackboard controller, and the A2A boundary already lets an agent built with any framework join (shown with Node.js). |
+| Independent AI agents (Python + CrewAI or LangGraph suggested) | Python knowledge sources; **DiagnosisAgent's reasoning is a LangGraph state graph** (`cardio.py`, `frameworks/graph.py`); **ClinicalBriefCrew is a CrewAI crew** of two agents (`frameworks/crew.py`); a Node.js agent; optional local LLM (Ollama) | `test_frameworks.py` (real libraries checked in the CI job that installs them) | Met |
 | Agent communication: A2A protocol | JSON-RPC `message/send` (blocking / non-blocking), `tasks/get`, `tasks/cancel`, Agent Cards with security schemes | `test_pubsub_and_a2a.py::test_non_blocking_task_lifecycle_and_events`, `::test_cancel_and_protocol_errors` | Met |
 | Blackboard server: A2A-compatible Python server | `app/blackboard/standalone.py` | `test_split_deployment.py` | Met |
 | Shared knowledge storage: PostgreSQL or MongoDB | SQLite (WAL, `BEGIN IMMEDIATE`), separate DB per service in split mode | concurrency tests | Met (adapted) - see ARCHITECTURE.md section 7 for the decision and migration path |
@@ -103,7 +103,7 @@ verified; **Met (adapted)** = implemented with a documented technical decision.
 | Publish/Subscribe integration where appropriate | broker, observers, event-driven agents, live console | Met |
 | Professional frontend visualising the architecture | `/console.html` (see README) | Met |
 | Logging and debugging | Python logging (`LOG_LEVEL`), audit log, task log, event log, console | Met |
-| Meaningful tests for critical components | 70 tests (see TESTING.md) | Met |
+| Meaningful tests for critical components | 75 tests (see TESTING.md) | Met |
 | Graceful handling when external services are missing | Ollama optional; remote agents optional; broker outage tolerated | Met |
 | `.env.example`, no secrets committed | `.env.example`, `scripts/init_demo_env.py` | Met |
 | Existing functionality preserved | see GAP_ANALYSIS.md "What was preserved" and the updated original tests | Met |

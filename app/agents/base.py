@@ -50,6 +50,7 @@ class KnowledgeSource(A2AAgent):
     subscribes: list[str] = []        # Pub/Sub topic patterns that activate this KS directly
     arbiter_for: list[str] = []       # claim-key prefixes of conflicts this KS can arbitrate
     uses_models: list[str] = []
+    framework: str = "native Python"  # LangGraph / CrewAI agents override this (app/agents/frameworks)
 
     def __init__(self) -> None:
         self.client = A2AClient(sender=self.name)
@@ -63,7 +64,7 @@ class KnowledgeSource(A2AAgent):
         if trig:
             trig.setdefault("priority", self.priority)
             trig.setdefault("kinds", list(self.domains))
-        return {"x-blackboard": {"role": self.role, "domains": list(self.domains), "trigger": trig,
+        return {"x-blackboard": {"role": self.role, "framework": self.framework, "domains": list(self.domains), "trigger": trig,
                                  "provides": list(self.provides), "subscribes": list(self.subscribes),
                                  "arbiter_for": list(self.arbiter_for), "models": self.uses_models,
                                  "access": acl.policy(self.name).to_dict()}}

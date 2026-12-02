@@ -24,6 +24,13 @@ tests/test_controller_reference_scenario.py::test_patient_1003_no_iteration_need
 tests/test_controller_reference_scenario.py::test_controller_closes_unresolvable_problem_safely PASSED
 tests/test_controller_reference_scenario.py::test_rerun_opens_exactly_one_new_epoch_per_new_request PASSED
 tests/test_controller_reference_scenario.py::test_human_operator_can_trigger_another_iteration PASSED
+tests/test_frameworks.py::test_backend_matches_installed_packages PASSED
+tests/test_frameworks.py::test_diagnosis_reasoning_runs_as_a_state_graph PASSED
+tests/test_frameworks.py::test_crew_agent_contributes_a_clinician_brief PASSED
+tests/test_frameworks.py::test_agent_cards_name_their_framework PASSED
+tests/test_frameworks.py::test_real_langgraph_compiles_and_routes SKIPPED
+tests/test_frameworks.py::test_real_crewai_crew_is_built_correctly SKIPPED
+tests/test_frameworks.py::test_builtin_graph_semantics_match_langgraph_contract PASSED
 tests/test_governance_and_iterations.py::test_risk_agent_independent_a2a_blackboard_audit PASSED
 tests/test_governance_and_iterations.py::test_risk_review_gate_does_not_invent_personal_decisions PASSED
 tests/test_governance_and_iterations.py::test_human_review_never_leaks_unapproved_draft_and_staff_permissions PASSED
@@ -73,4 +80,4 @@ tests/test_versioning_concurrency_conflicts.py::test_audit_log_records_every_act
 tests/test_vision_and_docs.py::test_signed_qr_roundtrip_on_id_card SKIPPED
 tests/test_vision_and_docs.py::test_document_verdicts_on_samples SKIPPED
 tests/test_vision_and_docs.py::test_otp_flow SKIPPED (Archived biome...)
-======================== 70 passed, 3 skipped in 21.63s ========================
+======================== 75 passed, 5 skipped in 21.69s ========================

@@ -17,12 +17,15 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
+from typing import TypedDict
 
 import yaml
 
 from ..config import settings
 from ..services import sensors
 from .base import KnowledgeSource, skill
+from .frameworks.graph import BACKEND as GRAPH_BACKEND
+from .frameworks.graph import END, new_graph
 
 log = logging.getLogger("agents.cardio")
 DISCLAIMER = "Simulated decision support for review by a qualified clinician - not a diagnosis or medical advice."
@@ -55,6 +58,22 @@ def measures(readings: list[dict], patient: dict) -> dict:
             "red_flag_symptoms": any(k in s.lower() for s in symptoms for k in RED_FLAGS),
             "risk_factor_count": len(patient.get("risk_factors") or []), "symptoms": symptoms,
             "readings": len(readings)}
+
+
+class DiagnosisState(TypedDict, total=False):
+    """State carried through the DiagnosisAgent's LangGraph workflow (every key must be declared for LangGraph)."""
+    pid: str
+    epoch: int
+    readings: list
+    ids: list
+    patient: dict
+    findings: dict
+    derived: list
+    first_flags: list
+    last_flags: list
+    decision: str
+    note: str
+    path: list
 
 
 class _CardioKS(KnowledgeSource):
@@ -228,50 +247,96 @@ class DiagnosisAgent(_CardioKS):
                "epoch_scoped": True}
     subscribes = ["cardio.vitals.abnormal"]
     skills = [skill("diagnose", "Diagnostic assessment", "Combine observations, hypotheses and knowledge", ["diagnosis"])]
-    uses_models = ["structured reasoning rules", "A2A delegation to MedicalKnowledgeAgent", "llm narrative (optional)"]
+    uses_models = ["LangGraph state graph: load -> delegate -> assess -> request_more | conclude",
+                   "A2A delegation to MedicalKnowledgeAgent", "llm narrative (optional)"]
 
     def on_event(self, topic: str, payload: dict) -> dict | None:
         return {"epoch": payload.get("epoch", 0)} if topic == "cardio.vitals.abnormal" else None
 
+    framework = "LangGraph"
+
+    # ---- the reasoning workflow is a LangGraph state graph:
+    #      load -> delegate -> assess -> (insufficient) request_more | (sufficient) conclude
+    def _graph(self):
+        if getattr(self, "_compiled", None) is None:
+            g = new_graph(DiagnosisState)
+            g.add_node("load", self._n_load)
+            g.add_node("delegate", self._n_delegate)
+            g.add_node("assess", self._n_assess)
+            g.add_node("request_more", self._n_request_more)
+            g.add_node("conclude", self._n_conclude)
+            g.set_entry_point("load")
+            g.add_conditional_edges("load", lambda s: "stop" if not s.get("readings") else "go",
+                                    {"stop": END, "go": "delegate"})
+            g.add_edge("delegate", "assess")
+            g.add_conditional_edges("assess", lambda s: s["decision"],
+                                    {"insufficient": "request_more", "sufficient": "conclude"})
+            g.add_edge("request_more", END)
+            g.add_edge("conclude", END)
+            self._compiled = g.compile()
+        return self._compiled
+
     def activate(self, pid: str, epoch: int) -> dict:
-        readings, ids = self.readings(pid)
-        if not readings:
-            return {"note": "no observations yet"}
-        patient = self.patient(pid)
+        out = self._graph().invoke({"pid": pid, "epoch": epoch, "path": []})
+        return {"note": out.get("note") or "no observations yet", "reasoning_graph": {"framework": GRAPH_BACKEND,
+                                                                                        "path": out.get("path", [])}}
+
+    @staticmethod
+    def _step(state: dict, name: str) -> list:
+        return list(state.get("path") or []) + [name]
+
+    def _n_load(self, s: dict) -> dict:
+        readings, ids = self.readings(s["pid"])
+        return {"readings": readings, "ids": ids, "patient": self.patient(s["pid"]) if readings else {},
+                "path": self._step(s, "load")}
+
+    def _n_delegate(self, s: dict) -> dict:
+        pid = s["pid"]
         # hybrid design, step 3: delegate a specific analysis task to the Medical Knowledge agent over direct A2A
-        findings = self.delegate("MedicalKnowledgeAgent", {"action": "analyze", "problem_id": pid, "readings": readings,
-                                                           "patient": patient, "focus": "diagnostic assessment"}, pid)
-        kb = self.latest(pid, "clinical_knowledge")
-        risk = self.latest(pid, "risk_hypothesis")
-        m = findings["measures"]
-        first_flags = sensors.abnormal_flags(readings[0])
-        last_flags = sensors.abnormal_flags(readings[-1])
-        derived = ids + [e["entry_id"] for e in (kb, risk) if e]
-        criteria = findings["assessment_criteria"]
+        findings = self.delegate("MedicalKnowledgeAgent", {"action": "analyze", "problem_id": pid, "readings": s["readings"],
+                                                           "patient": s["patient"], "focus": "diagnostic assessment"}, pid)
+        kb, risk = self.latest(pid, "clinical_knowledge"), self.latest(pid, "risk_hypothesis")
+        return {"findings": findings, "derived": s["ids"] + [e["entry_id"] for e in (kb, risk) if e],
+                "path": self._step(s, "delegate")}
+
+    def _n_assess(self, s: dict) -> dict:
+        readings = s["readings"]
+        first, last = sensors.abnormal_flags(readings[0]), sensors.abnormal_flags(readings[-1])
+        decision = "insufficient" if first and len(readings) == 1 else "sufficient"
+        return {"first_flags": first, "last_flags": last, "decision": decision, "path": self._step(s, "assess")}
+
+    def _trace(self, s: dict, name: str) -> dict:
+        return {"framework": GRAPH_BACKEND, "path": self._step(s, name)}
+
+    def _n_request_more(self, s: dict) -> dict:
+        # insufficient: one abnormal reading cannot be interpreted - ask the society for more observations
+        pid, findings, derived = s["pid"], s["findings"], s["derived"]
+        exertional = findings["measures"]["active"]
+        hyp = {"summary": ("Exertional (physiological) tachycardia is a plausible explanation" if exertional
+                           else "Possible cardiovascular abnormality - awaiting confirmation"),
+               "reasoning": "reading captured during activity" if exertional else "abnormal values at rest",
+               "claim": {"key": "cardio.cardiovascular_risk", "value": "not raised" if exertional else "raised"}}
+        self.revise(pid, "hypothesis", "diagnostic_hypothesis", hyp, 0.5, derived_from=derived)
+        assessment = {"sufficient": False, "status": "provisional", "headline": "Provisional - insufficient information",
+                      "statements": ["A single abnormal reading is not sufficient for an assessment",
+                                     "Repeat measurement after rest requested"],
+                      "findings": s["first_flags"], "criteria_met": findings["assessment_criteria"],
+                      "missing": ["repeat measurement at rest"],
+                      "guidance_used": [g["id"] for g in findings["guidelines"]], "disclaimer": DISCLAIMER,
+                      "reasoning_graph": self._trace(s, "request_more")}
+        self.revise(pid, "analysis", "diagnostic_assessment", assessment, 0.4, derived_from=derived)
         open_req = [r for r in self.read(pid, "request:vitals_repeat", "request") if r["status"] in ("open", "in_progress")]
+        if not open_req:
+            self.request(pid, "vitals_repeat", "single abnormal reading - a repeat measurement after rest is needed to "
+                         "confirm or exclude a persistent abnormality", target="MonitoringAgent", derived_from=derived)
+        return {"path": self._step(s, "request_more"),
+                "note": "insufficient information -> requested repeat observations"
+                        + (" (exertional alternative hypothesis proposed)" if exertional else "")}
 
-        if first_flags and len(readings) == 1:
-            # insufficient: one abnormal reading cannot be interpreted - ask the society for more observations
-            exertional = m["active"]
-            hyp = {"summary": ("Exertional (physiological) tachycardia is a plausible explanation" if exertional
-                               else "Possible cardiovascular abnormality - awaiting confirmation"),
-                   "reasoning": "reading captured during activity" if exertional else "abnormal values at rest",
-                   "claim": {"key": "cardio.cardiovascular_risk", "value": "not raised" if exertional else "raised"}}
-            self.revise(pid, "hypothesis", "diagnostic_hypothesis", hyp, 0.5, derived_from=derived)
-            assessment = {"sufficient": False, "status": "provisional", "headline": "Provisional - insufficient information",
-                          "statements": ["A single abnormal reading is not sufficient for an assessment",
-                                         "Repeat measurement after rest requested"],
-                          "findings": first_flags, "criteria_met": criteria, "missing": ["repeat measurement at rest"],
-                          "guidance_used": [g["id"] for g in findings["guidelines"]], "disclaimer": DISCLAIMER}
-            self.revise(pid, "analysis", "diagnostic_assessment", assessment, 0.4, derived_from=derived)
-            if not open_req:
-                self.request(pid, "vitals_repeat", "single abnormal reading - a repeat measurement after rest is needed to "
-                             "confirm or exclude a persistent abnormality", target="MonitoringAgent", derived_from=derived)
-            return {"note": "insufficient information -> requested repeat observations"
-                            + (" (exertional alternative hypothesis proposed)" if exertional else "")}
-
-        persistent = bool(first_flags) and bool(last_flags)
-        if persistent:
+    def _n_conclude(self, s: dict) -> dict:
+        pid, findings, derived, readings = s["pid"], s["findings"], s["derived"], s["readings"]
+        m, first_flags, last_flags = findings["measures"], s["first_flags"], s["last_flags"]
+        if first_flags and last_flags:
             assessment = {"sufficient": True, "status": "confirmed", "risk": "raised",
                           "headline": "Potential cardiovascular risk identified",
                           "statements": ["Abnormal findings persist on repeat measurement",
@@ -290,11 +355,12 @@ class DiagnosisAgent(_CardioKS):
                           "headline": "No abnormality detected in current observations",
                           "statements": ["Observations within expected ranges"], "findings": []}
             claim = "not raised"
-        if patient.get("history"):
-            assessment["history_considered"] = patient["history"]
-        assessment.update({"criteria_met": criteria, "guidance_used": [g["id"] for g in findings["guidelines"]],
+        if s["patient"].get("history"):
+            assessment["history_considered"] = s["patient"]["history"]
+        assessment.update({"criteria_met": findings["assessment_criteria"],
+                           "guidance_used": [g["id"] for g in findings["guidelines"]],
                            "readings_considered": len(readings), "news2_partial": m["news2"], "disclaimer": DISCLAIMER,
-                           "delegated_to": "MedicalKnowledgeAgent (A2A analyze)"})
+                           "delegated_to": "MedicalKnowledgeAgent (A2A analyze)", "reasoning_graph": self._trace(s, "conclude")})
         narrative = self.think("You write a two-sentence clinical decision-support summary for a clinician. Use only the "
                                "facts given. Do not diagnose; say the findings require clinician review if risk is raised.",
                                str({k: assessment[k] for k in ("headline", "statements", "findings", "criteria_met")}),
@@ -307,7 +373,7 @@ class DiagnosisAgent(_CardioKS):
                     rationale="reconsidered after repeat observations" if len(readings) > 1 else None)
         self.revise(pid, "analysis", "diagnostic_assessment", assessment, 0.85, derived_from=derived,
                     rationale="reconsidered with repeat observations" if len(readings) > 1 else None)
-        return {"note": f"{assessment['status']}: {assessment['headline']}"}
+        return {"path": self._step(s, "conclude"), "note": f"{assessment['status']}: {assessment['headline']}"}
 
 
 # =============================================================================================== recommendation

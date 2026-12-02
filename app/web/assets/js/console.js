@@ -412,7 +412,7 @@ async function showAgents() {
   const cardH = a => { const c = a.card, xb = c['x-blackboard'] || {}, act = a.activity || {};
     return `<div class="agent"><h3><span>${esc(c.name)}</span><span class="state ${act.state === 'working' ? 'working' : ''}">${act.state || (c['x-location'] === 'remote' ? 'remote' : 'idle')}</span></h3>
       <div class="desc">${esc(c.description)}</div><dl>
-      <dt>Role</dt><dd>${esc(xb.role || '-')}</dd><dt>Trigger</dt><dd>${esc(trig(xb.trigger))}</dd>
+      <dt>Role</dt><dd>${esc(xb.role || '-')}</dd><dt>Built with</dt><dd>${esc(xb.framework || xb.implementation || (c.name === 'blackboard' ? 'native Python' : '-'))}</dd><dt>Trigger</dt><dd>${esc(trig(xb.trigger))}</dd>
       ${(xb.provides || []).length ? `<dt>Provides</dt><dd>${esc(xb.provides.join(', '))}</dd>` : ''}${(xb.subscribes || []).length ? `<dt>Subscribes</dt><dd>${esc(xb.subscribes.join(', '))}</dd>` : ''}
       ${(xb.arbiter_for || []).length ? `<dt>Arbitrates</dt><dd>${esc(xb.arbiter_for.join(', '))}</dd>` : ''}
       <dt>May write</dt><dd>${esc((a.access.write || []).join(', ') || 'nothing')}${a.access.arbiter ? '; arbiter' : ''}${a.access.read_restricted ? '; reads restricted data' : ''}</dd>

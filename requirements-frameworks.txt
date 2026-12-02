@@ -1,0 +1,5 @@
+# Optional agent frameworks (the system runs without them; agents fall back to built-in equivalents).
+#   pip install -r requirements-frameworks.txt
+# LangGraph: DiagnosisAgent's reasoning graph. CrewAI: ClinicalBriefCrew (needs an LLM: Ollama, or a Groq/Gemini key).
+langgraph>=0.2.50
+crewai>=0.100

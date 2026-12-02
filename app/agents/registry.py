@@ -11,6 +11,7 @@ from ..blackboard.agent import BlackboardAgent
 from ..config import settings
 from ..services.departments import all_departments
 from . import cardio, governance, inquiry, observers, supervisor, website, workflows
+from .frameworks.crew import ClinicalBriefCrew
 
 _built = False
 
@@ -31,7 +32,7 @@ def build() -> None:
         REGISTRY.register(inquiry.DepartmentAgent(dep))
     # ---- Reference scenario from the brief (patient cardiovascular risk assessment)
     for cls in (cardio.MonitoringAgent, cardio.RiskAssessmentAgent, cardio.MedicalKnowledgeAgent,
-                cardio.DiagnosisAgent, cardio.RecommendationAgent):
+                cardio.DiagnosisAgent, cardio.RecommendationAgent, ClinicalBriefCrew):
         REGISTRY.register(cls())
     # ---- Pub/Sub observers
     for cls in (workflows.TicketStatusAgent, observers.KnowledgeGapAgent, observers.TelemetryAgent):

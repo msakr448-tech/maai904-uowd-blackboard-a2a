@@ -68,6 +68,7 @@ POLICIES: dict[str, Policy] = {
     "MedicalKnowledgeAgent": P(CARDIO, {"knowledge"}),
     "DiagnosisAgent": P(CARDIO, {"hypothesis", "analysis", "request"}),
     "RecommendationAgent": P(CARDIO, {"solution"}),
+    "ClinicalBriefCrew": P(CARDIO, {"analysis"}),       # CrewAI crew (app/agents/frameworks/crew.py)
     "PatientHistoryAgent": P(CARDIO, {"knowledge"}),   # remote agent written in Node.js (agents_node/)
 }
 

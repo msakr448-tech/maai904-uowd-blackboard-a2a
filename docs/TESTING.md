@@ -7,7 +7,7 @@
 python -m pytest -q                                # macOS / Linux
 ```
 
-Result in the packaging environment (Linux, Python 3.13, no Ollama): **70 passed, 3 skipped** in about 23 s, three
+Result in the packaging environment (Linux, Python 3.13, no Ollama): **75 passed, 5 skipped** in about 23 s, three
 consecutive runs. Full list: [TEST_OUTPUT.txt](TEST_OUTPUT.txt). The 3 skipped tests belong to the archived biometric
 and document features (`LEGACY_FEATURES=false`), exactly as in the original project.
 
@@ -22,6 +22,7 @@ and document features (`LEGACY_FEATURES=false`), exactly as in the original proj
 | `test_new_routing_live.py`, `test_society.py`, `test_governance_and_iterations.py` (21) | The original SmartAssist behaviours, now produced by the controller-driven society: direct FAQ, two-department delegation with provenance, live hand-off, risk review hand-off, urgent P1 ticket, injection refusal without retrieval, referral with form, restricted-record case, account-recovery hand-off, iteration with query rewrite and reconsidered supervisor plan, staff review permissions, four-eyes FAQ approval |
 | `test_api_904_security.py`, `test_governance_http_api.py`, `test_simplified_portal.py` (10) | HTTP boundaries: A2A endpoint 401 without / with forged credentials, console limited to staff/admin, staff department isolation, guest case tokens, review and approval APIs, model-usage accounting, evidence-selection guard |
 | `test_case_categories.py` (4) | The reviewer's scenario: a student's Registry complaint is visible to Registry staff and to the administrator, not to IT staff; category classification, filtering and correction; admin-only transfer; automatic department routing; private case link for visitors |
+| `test_frameworks.py` (7) | DiagnosisAgent runs as a state graph and records its path (`load, delegate, assess, request_more` then `load, delegate, assess, conclude`); ClinicalBriefCrew writes an SBAR brief with provenance; Agent Cards name their framework; with the optional packages installed (CI job "frameworks") the real LangGraph graph compiles and routes and the real CrewAI crew is built with two agents and a sequential process |
 | `test_pipeline_rules.py` (2) | Text normalisation and personal-data redaction |
 
 ### Changes to the original tests
@@ -46,6 +47,8 @@ all digits and correctly trip the personal-data filter); the token now never con
 
 | Item | Why | What to do |
 |---|---|---|
+| LangGraph / CrewAI at runtime | the packaging environment cannot install packages | GitHub Actions job "frameworks" installs both and runs the whole suite; locally `pip install -r requirements-frameworks.txt` |
+| CrewAI with a real model | needs Ollama or an API key | set `LLM_ENABLED=true` (Ollama) or `CREWAI_LLM` + key, run PATIENT-1001, open the `clinician brief` card |
 | Real Ollama model | no Ollama in the packaging environment; the LLM path was verified with a fake model | `ollama pull qwen2.5:3b-instruct`, set `LLM_ENABLED=true`, ask a question, check *Local LLM: Ollama online* in the console rail |
 | Windows / PowerShell commands | packaged on Linux | the README commands follow your original Windows instructions; `scripts/run_split.py` uses only portable Python |
 | Docker Compose | Docker not available | `docker-compose.a2a.yml` mirrors the verified split topology but was not run |
