@@ -31,7 +31,7 @@ except Exception:  # CrewAI not installed
     CREWAI = False
 
 _POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="crewai")
-KEYS = {"groq/": "GROQ_API_KEY", "gemini/": "GEMINI_API_KEY", "openai/": "OPENAI_API_KEY", "anthropic/": "ANTHROPIC_API_KEY"}
+KEYS = {"groq/": "GROQ_API_KEY", "gemini/": "GEMINI_API_KEY", "openai/": "OPENAI_API_KEY"}
 
 
 def model_name() -> str:
