@@ -20,6 +20,10 @@ The **Blackboard console** (`/console.html`) shows what happens inside: the boar
 provenance and version history, the controller's decisions cycle by cycle, A2A tasks, Pub/Sub events, competing
 hypotheses and the final solution - live.
 
+![System architecture](docs/diagrams/architecture.png)
+
+![Problem-solving pipeline](docs/diagrams/pipeline.png)
+
 | Document | Contents |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | components, how A2A, Pub/Sub and the Blackboard interact, data model, design decisions |
@@ -29,6 +33,7 @@ hypotheses and the final solution - live.
 | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) | what the previous version lacked and how it was addressed |
 | [docs/COMPLIANCE_CHECKLIST.md](docs/COMPLIANCE_CHECKLIST.md) | every requirement of the brief mapped to code and tests |
 | [docs/TESTING.md](docs/TESTING.md) | tests, results, manual checks, limitations |
+| [docs/diagrams/](docs/diagrams) | architecture and pipeline diagrams (SVG and PNG) |
 | [docs/screenshots/](docs/screenshots) | the console: problem view, problem list, architecture, agents, operations |
 
 ## 1. Prerequisites

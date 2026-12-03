@@ -1,0 +1,105 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1420 800' width='1420' height='800'><defs>
+<marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1f2a24'/></marker>
+<marker id='a1s' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#1f2a24'/></marker>
+<marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#7a55a8'/></marker>
+<marker id='a2s' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#7a55a8'/></marker></defs><rect width='1420' height='800' fill='#ffffff'/><title>System architecture</title><text x='40' y='46' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='22' text-anchor='start' fill='#1f2a24' font-weight='700'>UOWD SmartAssist - Blackboard on A2A: system architecture</text>
+<text x='40' y='72' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' fill='#5b6a61' font-weight='400'>In the distributed deployment (scripts/run_split.py) the agents host, Blackboard server, broker and Node.js agent are separate processes, each with its own database.</text>
+<rect x='40' y='100' width='300' height='78' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='54' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Students, staff, visitors</text>
+<text x='54' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>chat, request / complaint form,</text>
+<text x='54' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>my support cases</text>
+<rect x='370' y='100' width='300' height='78' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='384' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Staff desk and admin</text>
+<text x='384' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>case queue by category and department,</text>
+<text x='384' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>replies to students (human in the loop)</text>
+<rect x='700' y='100' width='300' height='78' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='714' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Blackboard console</text>
+<text x='714' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>live board, versions, conflicts,</text>
+<text x='714' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>events, agents, 14 operations</text>
+<rect x='1030' y='100' width='330' height='78' rx='10' fill='#f3f4f3' stroke='#7d8a82' stroke-width='1.6'/>
+<text x='1044' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>External A2A clients</text>
+<text x='1044' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>scripts/a2a_client_demo.py, requests.http</text>
+<text x='1044' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>(authenticated JSON-RPC)</text>
+<path d='M190,178 L190,226' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<path d='M520,178 L520,226' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<path d='M850,178 L850,226' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<text x='205' y='208' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11' text-anchor='start' fill='#5b6a61' font-weight='400'>HTTPS</text>
+<rect x='40' y='226' width='960' height='392' rx='14' fill='#fafcfa' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='60' y='254' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='16' text-anchor='start' fill='#1f2a24' font-weight='650'>Agents host and web app  (app/main.py, port 8000)</text>
+<rect x='60' y='270' width='290' height='98' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='74' y='294' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Web UI and APIs</text>
+<text x='74' y='314' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>SmartAssist pages, /api/chat,</text>
+<text x='74' y='331' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>/api/requests, staff queue,</text>
+<text x='74' y='348' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>console API (reads via A2A only)</text>
+<rect x='370' y='270' width='300' height='98' rx='10' fill='#e9f3f3' stroke='#2f7a7a' stroke-width='1.6'/>
+<text x='384' y='294' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Blackboard Controller</text>
+<text x='384' y='314' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>event-driven cycles and epochs;</text>
+<text x='384' y='331' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>picks agents from Agent Cards:</text>
+<text x='384' y='348' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>triggers, requests, conflicts</text>
+<rect x='690' y='270' width='290' height='98' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='704' y='294' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>A2A registry and client</text>
+<text x='704' y='314' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>JSON-RPC message/send, tasks/get,</text>
+<text x='704' y='331' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>tasks/cancel; per-agent HMAC</text>
+<text x='704' y='348' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>credentials; a2a_tasks log</text>
+<rect x='60' y='388' width='445' height='212' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='74' y='412' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>UOWD SmartAssist agents  (domain: inquiry)</text>
+<text x='74' y='432' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>context_agent, safety_agent - who is asking; injection, PII, risk</text>
+<text x='74' y='449' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>faq_agent - exact match on approved FAQs</text>
+<text x='74' y='466' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>intent_router_agent - competing department hypotheses</text>
+<text x='74' y='483' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>supervisor_agent - splits multi-part questions, delegates in parallel</text>
+<text x='74' y='500' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>18 department agents, website, link agents - retrieval</text>
+<text x='74' y='517' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>composer_agent - grounded, cited answer draft</text>
+<text x='74' y='534' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>verifier_agent (arbiter) - checks sources, asks for rewrites</text>
+<text x='74' y='551' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>escalation_agent - answer, raise a case or hand off to staff</text>
+<rect x='520' y='388' width='460' height='212' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='534' y='412' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Academic early-warning agents  (domain: academic)</text>
+<text x='534' y='432' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>EngagementMonitorAgent - attendance, marks, missing work, LMS</text>
+<text x='534' y='449' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicRiskAgent - at-risk hypothesis (early-warning score)</text>
+<text x='534' y='466' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicPolicyAgent - academic-progress guidance; A2A &#x27;analyze&#x27;</text>
+<text x='534' y='483' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicStandingAgent - LangGraph: load &gt; delegate &gt; assess</text>
+<text x='534' y='500' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>      &gt; request more information, or conclude</text>
+<text x='534' y='517' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>InterventionAgent - recommendation for the academic advisor</text>
+<text x='534' y='534' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AdvisorBriefCrew - CrewAI: analyst + writer &gt; SBAR brief</text>
+<text x='534' y='551' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>observers: knowledge_gap, telemetry, ticket_status</text>
+<rect x='1030' y='226' width='330' height='150' rx='10' fill='#fdf3e3' stroke='#b07a1f' stroke-width='1.6'/>
+<text x='1044' y='250' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Blackboard server  (A2A, port 8001)</text>
+<text x='1044' y='270' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>independent A2A agent &#x27;blackboard&#x27;</text>
+<text x='1044' y='287' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>14 operations incl. the 6 of the brief</text>
+<text x='1044' y='304' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>versions + optimistic locking,</text>
+<text x='1044' y='321' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>provenance, claims, conflicts,</text>
+<text x='1044' y='338' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>access control, audit log</text>
+<rect x='1030' y='396' width='330' height='102' rx='10' fill='#f4eefa' stroke='#7a55a8' stroke-width='1.6'/>
+<text x='1044' y='420' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Pub/Sub broker  (port 8002)</text>
+<text x='1044' y='440' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>durable event log (ps_events),</text>
+<text x='1044' y='457' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>topic wildcards, SSE stream,</text>
+<text x='1044' y='474' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>bb.*, a2a.task.*, domain events</text>
+<rect x='1030' y='518' width='330' height='100' rx='10' fill='#f6f1ee' stroke='#8a5f4a' stroke-width='1.6'/>
+<text x='1044' y='542' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>StudentRecordAgent  (Node.js, 8010)</text>
+<text x='1044' y='562' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>separate language and process;</text>
+<text x='1044' y='579' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>found through its remote Agent Card;</text>
+<text x='1044' y='596' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='#5b6a61'>writes student_record via A2A</text>
+<path d='M1000,300 L1030,300' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)' marker-start='url(#a1s)'/>
+<path d='M1000,430 L1030,430' fill='none' stroke='#7a55a8' stroke-width='1.6' stroke-dasharray='6 5' marker-end='url(#a2)' marker-start='url(#a2s)'/>
+<path d='M1360,568 L1382,568 L1382,330 L1362,330' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<text x='1388' y='455' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11' text-anchor='start' fill='#5b6a61' font-weight='400'>A2A</text>
+<path d='M1290,376 L1290,396' fill='none' stroke='#7a55a8' stroke-width='1.6' stroke-dasharray='6 5' marker-end='url(#a2)'/>
+<rect x='40' y='650' width='300' height='80' rx='10' fill='#f3f4f3' stroke='#7d8a82' stroke-width='1.6'/>
+<text x='54' y='674' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Databases (SQLite, one per service)</text>
+<text x='54' y='694' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>bb_entries, bb_conflicts, bb_audit,</text>
+<text x='54' y='711' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>a2a_tasks, ps_events, tickets, users</text>
+<rect x='370' y='650' width='300' height='80' rx='10' fill='#f3f4f3' stroke='#7d8a82' stroke-width='1.6'/>
+<text x='384' y='674' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Optional local LLM (Ollama)</text>
+<text x='384' y='694' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>qwen2.5:3b-instruct; every output is</text>
+<text x='384' y='711' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>validated; deterministic fallbacks</text>
+<rect x='700' y='650' width='300' height='80' rx='10' fill='#f3f4f3' stroke='#7d8a82' stroke-width='1.6'/>
+<text x='714' y='674' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Curated university knowledge</text>
+<text x='714' y='694' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>department FAQs, links, website pages,</text>
+<text x='714' y='711' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>academic_policies.yaml</text>
+<rect x='1030' y='650' width='330' height='80' rx='10' fill='#f3f4f3' stroke='#7d8a82' stroke-width='1.6'/>
+<text x='1044' y='674' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='15' font-weight='650' fill='#1f2a24'>Optional frameworks</text>
+<text x='1044' y='694' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>langgraph, crewai</text>
+<text x='1044' y='711' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>(requirements-frameworks.txt)</text>
+<path d='M40,770 L100,770' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)' marker-start='url(#a1s)'/>
+<text x='110' y='774' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' fill='#5b6a61' font-weight='400'>A2A JSON-RPC (authenticated): reads, writes, activations, delegation</text>
+<path d='M560,770 L620,770' fill='none' stroke='#7a55a8' stroke-width='1.6' stroke-dasharray='6 5' marker-end='url(#a2)' marker-start='url(#a2s)'/>
+<text x='630' y='774' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' fill='#5b6a61' font-weight='400'>Pub/Sub events: board changes, task lifecycle, academic.engagement.alert, safety.alert.urgent</text></svg>

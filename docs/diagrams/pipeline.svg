@@ -1,0 +1,144 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 845' width='1500' height='845'><defs>
+<marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1f2a24'/></marker>
+<marker id='a1s' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#1f2a24'/></marker>
+<marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#7a55a8'/></marker>
+<marker id='a2s' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#7a55a8'/></marker></defs><rect width='1500' height='845' fill='#ffffff'/><title>Problem-solving pipeline</title><text x='40' y='46' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='22' text-anchor='start' fill='#1f2a24' font-weight='700'>How a problem is solved: the Blackboard pipeline</text>
+<text x='40' y='72' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' fill='#5b6a61' font-weight='400'>No agent calls the next one in a fixed order. The controller reads the board after every change and activates whichever agents can contribute.</text>
+<rect x='40' y='100' width='214' height='84' rx='10' fill='#fdf3e3' stroke='#b07a1f' stroke-width='1.6'/>
+<text x='54' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>1  Problem opened</text>
+<text x='54' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>gateway writes the first</text>
+<text x='54' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>observation to the board</text>
+<path d='M254,142 L279,142' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='279' y='100' width='214' height='84' rx='10' fill='#e9f3f3' stroke='#2f7a7a' stroke-width='1.6'/>
+<text x='293' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>2  Controller reads board</text>
+<text x='293' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>live entries, open requests,</text>
+<text x='293' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>open conflicts, events</text>
+<path d='M493,142 L518,142' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='518' y='100' width='214' height='84' rx='10' fill='#e9f3f3' stroke='#2f7a7a' stroke-width='1.6'/>
+<text x='532' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>3  Picks eligible agents</text>
+<text x='532' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>Agent Card triggers, requests</text>
+<text x='532' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>they &#x27;provide&#x27;, subscriptions</text>
+<path d='M732,142 L757,142' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='757' y='100' width='214' height='84' rx='10' fill='#e9f3f3' stroke='#2f7a7a' stroke-width='1.6'/>
+<text x='771' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>4  Activates them via A2A</text>
+<text x='771' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>agents read, then write new</text>
+<text x='771' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>versioned, attributed entries</text>
+<path d='M971,142 L996,142' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='996' y='100' width='214' height='84' rx='10' fill='#e9f3f3' stroke='#2f7a7a' stroke-width='1.6'/>
+<text x='1010' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>5  Checks sufficiency</text>
+<text x='1010' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>domain completion criteria</text>
+<text x='1010' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>all met?</text>
+<path d='M1210,142 L1235,142' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='1235' y='100' width='214' height='84' rx='10' fill='#fdf3e3' stroke='#b07a1f' stroke-width='1.6'/>
+<text x='1249' y='124' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='650' fill='#1f2a24'>6  Closes the problem</text>
+<text x='1249' y='144' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>accepts the final solution,</text>
+<text x='1249' y='161' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#5b6a61'>writes &#x27;completion&#x27;</text>
+<path d='M1103.0,184 L1103.0,218 L386.0,218 L386.0,184' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<text x='744.5' y='212' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' fill='#5b6a61' font-weight='400'>not yet: new cycle; when a request is fulfilled, a new epoch and agents reconsider</text>
+<rect x='40' y='260' width='1420' height='250' rx='14' fill='#fbfcfb' stroke='#9aa79f' stroke-width='1.2'/>
+<text x='60' y='288' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='16' text-anchor='start' fill='#1f2a24' font-weight='650'>A. Chat enquiry (domain: inquiry)</text>
+<text x='60' y='308' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' text-anchor='start' fill='#5b6a61' font-weight='400'>Answers university questions from approved knowledge, or routes them to the right department.</text>
+<rect x='60.0' y='326' width='186' height='112' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='74.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Question</text>
+<text x='74.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>student / staff / visitor</text>
+<text x='74.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>asks in chat</text>
+<text x='74.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>&gt; user_message</text>
+<text x='74.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>(restricted)</text>
+<path d='M246.0,382 L259.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='259.0' y='326' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='273.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Screen</text>
+<text x='273.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>context_agent: who and</text>
+<text x='273.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>what; safety_agent:</text>
+<text x='273.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>injection, PII, risk,</text>
+<text x='273.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>urgent &gt; Pub/Sub alert</text>
+<path d='M445.0,382 L458.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='458.0' y='326' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='472.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Route</text>
+<text x='472.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>faq_agent: exact FAQ;</text>
+<text x='472.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>intent_router: department</text>
+<text x='472.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>hypotheses (competing</text>
+<text x='472.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>ones kept)</text>
+<path d='M644.0,382 L657.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='657.0' y='326' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='671.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Gather evidence</text>
+<text x='671.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>department agents search</text>
+<text x='671.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>approved knowledge;</text>
+<text x='671.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>supervisor delegates</text>
+<text x='671.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>parts in parallel (A2A)</text>
+<path d='M843.0,382 L856.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='856.0' y='326' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='870.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Draft and verify</text>
+<text x='870.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>composer drafts a cited</text>
+<text x='870.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>answer; verifier checks</text>
+<text x='870.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>sources, audience,</text>
+<text x='870.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>freshness, support</text>
+<path d='M1042.0,382 L1055.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='1055.0' y='326' width='186' height='112' rx='10' fill='#fdf3e3' stroke='#b07a1f' stroke-width='1.6'/>
+<text x='1069.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Decide</text>
+<text x='1069.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>escalation_agent: answer,</text>
+<text x='1069.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>raise a case, or hand</text>
+<text x='1069.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>off to live staff</text>
+<text x='1069.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>&gt; &#x27;final&#x27;</text>
+<path d='M1241.0,382 L1254.0,382' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='1254.0' y='326' width='186' height='112' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='1268.0' y='350' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Staff loop</text>
+<text x='1268.0' y='370' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>case lands in the right</text>
+<text x='1268.0' y='387' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>department queue with</text>
+<text x='1268.0' y='404' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>its category; staff reply</text>
+<text x='1268.0' y='421' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>reaches the student</text>
+<path d='M949.0,438 L949.0,482 L750.0,482 L750.0,438' fill='none' stroke='#1f2a24' stroke-width='1.6' stroke-dasharray='6 5' marker-end='url(#a1)'/>
+<text x='849.5' y='500' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' fill='#5b6a61' font-weight='400'>weak evidence: verifier requests a query rewrite &gt; query_rewriter_agent &gt; new epoch</text>
+<rect x='40' y='540' width='1420' height='250' rx='14' fill='#fbfcfb' stroke='#9aa79f' stroke-width='1.2'/>
+<text x='60' y='568' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='16' text-anchor='start' fill='#1f2a24' font-weight='650'>B. Academic early warning (domain: academic)</text>
+<text x='60' y='588' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' text-anchor='start' fill='#5b6a61' font-weight='400'>Spots students who may not be progressing; the result is a recommendation for their academic advisor, never an automated decision.</text>
+<rect x='60.0' y='606' width='186' height='112' rx='10' fill='#eef2f7' stroke='#4a6a8f' stroke-width='1.6'/>
+<text x='74.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Student case</text>
+<text x='74.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>academic_gateway writes</text>
+<text x='74.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>student_context;</text>
+<text x='74.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>Node.js agent adds</text>
+<text x='74.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>the student record</text>
+<path d='M246.0,662 L259.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='259.0' y='606' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='273.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Observe</text>
+<text x='273.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>EngagementMonitorAgent:</text>
+<text x='273.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>attendance 58%, mark 44,</text>
+<text x='273.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>2 missing &gt; publishes</text>
+<text x='273.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>engagement alert</text>
+<path d='M445.0,662 L458.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='458.0' y='606' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='472.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Hypothesise</text>
+<text x='472.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicRiskAgent:</text>
+<text x='472.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>&#x27;possible academic risk&#x27;</text>
+<text x='472.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>(early-warning score);</text>
+<text x='472.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>claim: at risk</text>
+<path d='M644.0,662 L657.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='657.0' y='606' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='671.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Add knowledge</text>
+<text x='671.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicPolicyAgent:</text>
+<text x='671.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>matching academic-</text>
+<text x='671.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>progress guidance and</text>
+<text x='671.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>criteria met</text>
+<path d='M843.0,662 L856.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='856.0' y='606' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='870.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Assess (LangGraph)</text>
+<text x='870.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AcademicStandingAgent,</text>
+<text x='870.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>woken by the event,</text>
+<text x='870.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>delegates &#x27;analyze&#x27; over</text>
+<text x='870.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>A2A, then assesses</text>
+<path d='M1042.0,662 L1055.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='1055.0' y='606' width='186' height='112' rx='10' fill='#fdf3e3' stroke='#b07a1f' stroke-width='1.6'/>
+<text x='1069.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Recommend</text>
+<text x='1069.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>InterventionAgent:</text>
+<text x='1069.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>refer to the advisor,</text>
+<text x='1069.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>study plan, Student</text>
+<text x='1069.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>Services if needed</text>
+<path d='M1241.0,662 L1254.0,662' fill='none' stroke='#1f2a24' stroke-width='1.6' marker-end='url(#a1)'/>
+<rect x='1254.0' y='606' width='186' height='112' rx='10' fill='#eef5f0' stroke='#3d7a57' stroke-width='1.6'/>
+<text x='1268.0' y='630' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='13.5' font-weight='650' fill='#1f2a24'>Brief (CrewAI)</text>
+<text x='1268.0' y='650' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>AdvisorBriefCrew:</text>
+<text x='1268.0' y='667' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>analyst + writer produce</text>
+<text x='1268.0' y='684' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>an SBAR brief for</text>
+<text x='1268.0' y='701' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='11.5' fill='#5b6a61'>the advisor</text>
+<path d='M949.0,718 L949.0,762 L352.0,762 L352.0,718' fill='none' stroke='#1f2a24' stroke-width='1.6' stroke-dasharray='6 5' marker-end='url(#a1)'/>
+<text x='650.5' y='780' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' fill='#5b6a61' font-weight='400'>one weekly snapshot is not enough: request engagement_update &gt; monitor adds the next checkpoint &gt; epoch 2 &gt; agents reconsider (v2)</text>
+<text x='40' y='822' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' text-anchor='start' fill='#5b6a61' font-weight='400'>Every write goes through the Blackboard server over A2A with the agent&#x27;s own credential, so each entry carries its author, version, the entries it was derived from and how the agent was activated.</text></svg>
