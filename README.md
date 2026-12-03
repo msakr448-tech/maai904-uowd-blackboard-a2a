@@ -46,7 +46,14 @@ hypotheses and the final solution - live.
 
 ## 2. Install (Windows PowerShell)
 
-Extract the ZIP and open the `904 bot a2a blackboard` folder in VS Code. Open a PowerShell terminal there.
+Get the code, either by extracting the ZIP or by cloning the repository:
+
+```powershell
+git clone https://github.com/msakr448-tech/maai904-uowd-blackboard-a2a.git
+cd maai904-uowd-blackboard-a2a
+```
+
+Open the folder in VS Code and open a PowerShell terminal there.
 
 ```powershell
 py -3.11 -m venv .venv
