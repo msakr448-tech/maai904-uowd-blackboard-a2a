@@ -106,7 +106,7 @@ The brief illustrates the process with a healthcare case; this project applies t
 | Publish/Subscribe integration where appropriate | broker, observers, event-driven agents, live console | Met |
 | Professional frontend visualising the architecture | `/console.html` (see README) | Met |
 | Logging and debugging | Python logging (`LOG_LEVEL`), audit log, task log, event log, console | Met |
-| Meaningful tests for critical components | 75 tests (see TESTING.md) | Met |
+| Meaningful tests for critical components | 78 tests (see TESTING.md) | Met |
 | Graceful handling when external services are missing | Ollama optional; remote agents optional; broker outage tolerated | Met |
 | `.env.example`, no secrets committed | `.env.example`, `scripts/init_demo_env.py` | Met |
 | Existing functionality preserved | see GAP_ANALYSIS.md "What was preserved" and the updated original tests | Met |

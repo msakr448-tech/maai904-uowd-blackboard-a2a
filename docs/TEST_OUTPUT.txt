@@ -55,6 +55,9 @@ tests/test_pubsub_and_a2a.py::test_non_blocking_task_lifecycle_and_events PASSED
 tests/test_pubsub_and_a2a.py::test_cancel_and_protocol_errors PASSED
 tests/test_pubsub_and_a2a.py::test_agent_cards_publish_scheduling_metadata PASSED
 tests/test_pubsub_and_a2a.py::test_direct_delegation_to_department_agent PASSED
+tests/test_routing_and_permissions.py::test_verifier_may_record_its_evidence_route_hypothesis PASSED
+tests/test_routing_and_permissions.py::test_wellbeing_and_withdrawal_reach_the_right_departments PASSED
+tests/test_routing_and_permissions.py::test_two_part_question_names_both_departments PASSED
 tests/test_simplified_portal.py::test_simple_pages_and_disabled_identity_endpoints PASSED
 tests/test_simplified_portal.py::test_guest_case_token_is_private_and_requester_can_reply PASSED
 tests/test_simplified_portal.py::test_measured_model_usage_only_from_response PASSED
@@ -80,4 +83,4 @@ tests/test_versioning_concurrency_conflicts.py::test_audit_log_records_every_act
 tests/test_vision_and_docs.py::test_signed_qr_roundtrip_on_id_card SKIPPED
 tests/test_vision_and_docs.py::test_document_verdicts_on_samples SKIPPED
 tests/test_vision_and_docs.py::test_otp_flow SKIPPED (Archived biome...)
-======================== 75 passed, 5 skipped in 26.94s ========================
+======================== 78 passed, 5 skipped in 23.76s ========================

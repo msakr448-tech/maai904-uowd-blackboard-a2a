@@ -59,7 +59,7 @@ POLICIES: dict[str, Policy] = {
     "link_agent": P(INQ, {"knowledge"}),
     "risk_review_agent": P(INQ, {"analysis"}),
     "composer_agent": P(INQ, {"solution"}),
-    "verifier_agent": P(INQ, {"analysis", "request"}, arbiter=True),
+    "verifier_agent": P(INQ, {"analysis", "request", "hypothesis"}, arbiter=True),   # evidence_route hypothesis
     "escalation_agent": P(INQ, {"solution", "analysis"}, read_restricted=True),
     "ticket_status_agent": P(INQ, {"knowledge"}, read_restricted=True),
     # ---- Academic early warning (students at risk of not progressing)

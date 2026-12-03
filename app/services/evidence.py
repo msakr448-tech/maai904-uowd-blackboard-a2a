@@ -24,13 +24,17 @@ from . import departments as deps
 
 INTENTS = {
     "registry": ("registry", "enrol", "enroll", "subject", "semester", "academic appeal", "appeal", "transcript",
-                 "withdraw", "discontinue", "leave of absence", "graduation", "academic calendar", "grade", "grades",
+                 "withdraw", "drop out", "dropping out", "discontinue", "leave of absence", "graduation", "academic calendar", "grade", "grades",
                  "exam result"),
     "finance": ("finance", "fee", "fees", "tuition", "refund", "payment", "pay", "invoice", "instalment", "instalments", "installment", "installments", "balance"),
     "it_services": ("it", "wifi", "wi-fi", "moodle", "password", "login", "computer", "email account", "printing"),
     "admissions": ("admission", "applying", "application", "entry requirements", "eligibility", "apply", "prospective"),
     "scholarships": ("scholarship", "funding", "scholarships"),
     "transport": ("bus", "transport", "shuttle", "parking"),
+    "wellbeing": ("wellbeing", "well-being", "counselling", "counseling", "counsellor", "counselor", "overwhelmed",
+                  "stress", "stressed", "anxious", "anxiety", "mental health", "struggling", "can't cope", "cannot cope",
+                  "disability", "accessibility"),
+    "facilities": ("id card", "student id", "student card", "locker", "lost and found"),
 }
 PERSON = re.compile(r"\b(speak|talk|connect|transfer|chat|meet)\b.{0,55}\b(human|person|staff|someone|advisor|adviser|representative|agent|registry|finance|it support)\b|\blive (chat|support|agent)\b", re.I)
 SENSITIVE = re.compile(r"\b(my (payment|fee|balance|grade|result|record|account|appeal|application)|refund me|approve|change my|my case|how much do i owe)\b", re.I)

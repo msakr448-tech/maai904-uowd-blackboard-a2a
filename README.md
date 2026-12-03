@@ -213,7 +213,7 @@ From a terminal you can also run a section-3 style exchange as an external A2A c
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Expected: `75 passed, 5 skipped` (three skipped tests cover the archived biometric features; two check the real LangGraph
+Expected: `78 passed, 5 skipped` (three skipped tests cover the archived biometric features; two check the real LangGraph
 and CrewAI libraries and run when `requirements-frameworks.txt` is installed - GitHub Actions runs them in a separate job). The suite includes a
 full distributed test that starts the broker, the Blackboard server, the Node.js agent (if installed) and the agents
 host as separate processes. Stop any running servers first only if they use the same ports as your `.env` (the tests
@@ -237,7 +237,7 @@ app/
 agents_node/      StudentRecordAgent - an A2A agent written in Node.js
 data/curated/     department FAQs, departments, links, academic_policies.yaml
 scripts/          init_demo_env.py, run_split.py, a2a_client_demo.py, ingest_uowd_pages.py, Ollama setup
-tests/            75 tests (unit, integration, multi-process)
+tests/            78 tests (unit, integration, multi-process)
 docs/             documentation listed above; docs/archive/v1-before-upgrade holds the previous docs
 ```
 
