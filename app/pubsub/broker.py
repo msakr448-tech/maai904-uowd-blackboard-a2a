@@ -8,7 +8,7 @@ This is deliberately a *different mechanism* from the Blackboard and from A2A:
                do not know who (if anyone) is subscribed. Nothing here stores problem state.
 
 Features
-  * topic patterns with wildcards ("bb.entry.*", "cardio.*", "*")
+  * topic patterns with wildcards ("bb.entry.*", "academic.*", "*")
   * durable, ordered event log (`ps_events.seq`) so a subscriber can replay from a sequence number
   * asynchronous delivery on a dispatcher thread + worker pool: a slow or failing subscriber never blocks
     the publisher or other subscribers (failures are counted per subscription)

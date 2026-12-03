@@ -2,7 +2,7 @@
 
 * The Blackboard is registered locally only in single-process mode. When BLACKBOARD_A2A_BASE is set it runs as an
   independent server and every agent reaches it over HTTP.
-* Two problem domains are installed: `inquiry` (UOWD SmartAssist) and `cardio` (the reference scenario of the brief).
+* Two problem domains are installed: `inquiry` (UOWD SmartAssist) and `academic` (student academic early warning).
 """
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from ..a2a.server import REGISTRY
 from ..blackboard.agent import BlackboardAgent
 from ..config import settings
 from ..services.departments import all_departments
-from . import cardio, governance, inquiry, observers, supervisor, website, workflows
-from .frameworks.crew import ClinicalBriefCrew
+from . import academic, governance, inquiry, observers, supervisor, website, workflows
+from .frameworks.crew import AdvisorBriefCrew
 
 _built = False
 
@@ -30,9 +30,9 @@ def build() -> None:
         REGISTRY.register(cls())
     for dep in all_departments():
         REGISTRY.register(inquiry.DepartmentAgent(dep))
-    # ---- Reference scenario from the brief (patient cardiovascular risk assessment)
-    for cls in (cardio.MonitoringAgent, cardio.RiskAssessmentAgent, cardio.MedicalKnowledgeAgent,
-                cardio.DiagnosisAgent, cardio.RecommendationAgent, ClinicalBriefCrew):
+    # ---- Academic early warning (students at risk of not progressing)
+    for cls in (academic.EngagementMonitorAgent, academic.AcademicRiskAgent, academic.AcademicPolicyAgent,
+                academic.AcademicStandingAgent, academic.InterventionAgent, AdvisorBriefCrew):
         REGISTRY.register(cls())
     # ---- Pub/Sub observers
     for cls in (workflows.TicketStatusAgent, observers.KnowledgeGapAgent, observers.TelemetryAgent):

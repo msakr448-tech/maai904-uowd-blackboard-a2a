@@ -41,7 +41,7 @@ def wait(url: str, name: str, proc: subprocess.Popen, seconds: float = 60) -> No
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-node", action="store_true", help="do not start the Node.js PatientHistoryAgent")
+    ap.add_argument("--no-node", action="store_true", help="do not start the Node.js StudentRecordAgent")
     ap.add_argument("--fresh", action="store_true", help="delete the three runtime databases first")
     a = ap.parse_args()
     rt = ROOT / "runtime"
@@ -71,9 +71,9 @@ def main() -> int:
         remote = ""
         node = shutil.which("node")
         if not a.no_node and node:
-            start("Node.js agent", [node, str(ROOT / "agents_node" / "patient_history_agent.mjs")],
+            start("Node.js agent", [node, str(ROOT / "agents_node" / "student_record_agent.mjs")],
                   {"BLACKBOARD_URL": "http://127.0.0.1:8001", "NODE_AGENT_PORT": "8010"}, "http://127.0.0.1:8010/health")
-            remote = "PatientHistoryAgent=http://127.0.0.1:8010"
+            remote = "StudentRecordAgent=http://127.0.0.1:8010"
         elif not a.no_node:
             print("   (node not found - skipping the Node.js agent)")
         start("Agents host + web UI", [py, "run.py", "--port", "8000"],

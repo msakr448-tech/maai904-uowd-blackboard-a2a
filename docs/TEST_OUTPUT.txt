@@ -1,5 +1,11 @@
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
 plugins: anyio-4.15.1, platformdirs-4.13.5
+tests/test_academic_early_warning.py::test_student_1001_iterative_hybrid_problem_solving PASSED
+tests/test_academic_early_warning.py::test_student_1002_competing_hypotheses_converge_after_iteration PASSED
+tests/test_academic_early_warning.py::test_student_1003_no_iteration_needed PASSED
+tests/test_academic_early_warning.py::test_controller_closes_unresolvable_problem_safely PASSED
+tests/test_academic_early_warning.py::test_rerun_opens_exactly_one_new_epoch_per_new_request PASSED
+tests/test_academic_early_warning.py::test_human_operator_can_trigger_another_iteration PASSED
 tests/test_api_904_security.py::test_internal_a2a_endpoint_rejects_unsigned_calls PASSED
 tests/test_api_904_security.py::test_console_api_requires_staff_or_admin PASSED
 tests/test_api_904_security.py::test_bb_staff_queue_and_live_queue_are_not_public PASSED
@@ -18,15 +24,9 @@ tests/test_case_categories.py::test_classifier PASSED
 tests/test_case_categories.py::test_student_request_reaches_registry_staff_and_admin PASSED
 tests/test_case_categories.py::test_auto_routing_and_visitor_case_link PASSED
 tests/test_case_categories.py::test_chat_raised_case_is_categorised_and_visible PASSED
-tests/test_controller_reference_scenario.py::test_patient_1001_iterative_hybrid_problem_solving PASSED
-tests/test_controller_reference_scenario.py::test_patient_1002_competing_hypotheses_converge_after_iteration PASSED
-tests/test_controller_reference_scenario.py::test_patient_1003_no_iteration_needed PASSED
-tests/test_controller_reference_scenario.py::test_controller_closes_unresolvable_problem_safely PASSED
-tests/test_controller_reference_scenario.py::test_rerun_opens_exactly_one_new_epoch_per_new_request PASSED
-tests/test_controller_reference_scenario.py::test_human_operator_can_trigger_another_iteration PASSED
 tests/test_frameworks.py::test_backend_matches_installed_packages PASSED
-tests/test_frameworks.py::test_diagnosis_reasoning_runs_as_a_state_graph PASSED
-tests/test_frameworks.py::test_crew_agent_contributes_a_clinician_brief PASSED
+tests/test_frameworks.py::test_standing_reasoning_runs_as_a_state_graph PASSED
+tests/test_frameworks.py::test_crew_agent_contributes_an_advisor_brief PASSED
 tests/test_frameworks.py::test_agent_cards_name_their_framework PASSED
 tests/test_frameworks.py::test_real_langgraph_compiles_and_routes SKIPPED
 tests/test_frameworks.py::test_real_crewai_crew_is_built_correctly SKIPPED
@@ -80,4 +80,4 @@ tests/test_versioning_concurrency_conflicts.py::test_audit_log_records_every_act
 tests/test_vision_and_docs.py::test_signed_qr_roundtrip_on_id_card SKIPPED
 tests/test_vision_and_docs.py::test_document_verdicts_on_samples SKIPPED
 tests/test_vision_and_docs.py::test_otp_flow SKIPPED (Archived biome...)
-======================== 75 passed, 5 skipped in 21.69s ========================
+======================== 75 passed, 5 skipped in 26.94s ========================

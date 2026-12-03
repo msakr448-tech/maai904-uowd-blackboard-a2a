@@ -4,7 +4,7 @@ The Blackboard and the Controller are domain-agnostic. A DomainSpec only declare
 Controller checks after every cycle, which agent to call when the society stalls, and how the final status is
 derived. Two domains are registered:
   inquiry  UOWD SmartAssist - university support enquiries (the application of this project)
-  cardio   the reference scenario of the brief (patient cardiovascular risk assessment, sections 1, 4 and 7)
+  academic academic early-warning - spotting students at risk of not progressing (the brief's iterative pattern)
 """
 from __future__ import annotations
 
@@ -79,32 +79,32 @@ INQUIRY = DomainSpec(
 )
 
 
-def _diag_confirmed(state: dict) -> tuple[bool, str]:
-    rows = state["live"].get("diagnostic_assessment", [])
+def _standing_confirmed(state: dict) -> tuple[bool, str]:
+    rows = state["live"].get("standing_assessment", [])
     if not rows:
-        return False, "no diagnostic assessment yet"
+        return False, "no standing assessment yet"
     d = rows[-1]["data"]
     return (bool(d.get("sufficient")), "assessment based on sufficient, confirmed observations"
-            if d.get("sufficient") else "Diagnosis agent reports insufficient information")
+            if d.get("sufficient") else "Standing agent reports insufficient information")
 
 
-CARDIO = DomainSpec(
-    kind="cardio", title="Patient cardiovascular risk assessment",
-    description="Reference scenario of the brief: wearable observations -> risk hypothesis -> clinical knowledge -> "
-                "diagnostic assessment -> recommendation for clinician review.",
-    criteria=[Criterion("Observations from monitoring (heart rate, blood pressure, ECG)", "observation", "vitals"),
-              Criterion("Risk hypothesis proposed", "hypothesis", "risk_hypothesis"),
-              Criterion("Relevant clinical knowledge contributed", "knowledge", "clinical_knowledge"),
-              Criterion("Diagnostic assessment developed", "analysis", "diagnostic_assessment"),
-              Criterion("Diagnostic assessment is based on sufficient information", check=_diag_confirmed),
-              Criterion("Recommendation proposed for clinician review", "solution", "recommendation")],
-    final_topic="recommendation", stall_agent="RecommendationAgent",
+ACADEMIC = DomainSpec(
+    kind="academic", title="Student academic early warning",
+    description="Learning-analytics observations -> at-risk hypothesis -> academic-progress guidance -> standing "
+                "assessment -> intervention for the academic advisor.",
+    criteria=[Criterion("Engagement observations (attendance, marks, missing work, LMS)", "observation", "engagement"),
+              Criterion("At-risk hypothesis proposed", "hypothesis", "risk_hypothesis"),
+              Criterion("Relevant academic guidance contributed", "knowledge", "policy_knowledge"),
+              Criterion("Academic standing assessment developed", "analysis", "standing_assessment"),
+              Criterion("Assessment is based on sufficient information", check=_standing_confirmed),
+              Criterion("Intervention proposed for advisor review", "solution", "intervention")],
+    final_topic="intervention", stall_agent="InterventionAgent",
     final_status=lambda final, state: ("needs_human" if state["open_conflicts"] else
                                        (final or {}).get("data", {}).get("problem_status", "solved")) if final else "unresolved",
-    allow_open_conflicts_when=lambda final: bool(final) and final["data"].get("escalate_to_clinician", False),
+    allow_open_conflicts_when=lambda final: bool(final) and final["data"].get("escalate_to_advisor", False),
 )
 
-DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, CARDIO)}
+DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, ACADEMIC)}
 
 
 def spec(kind: str) -> DomainSpec:

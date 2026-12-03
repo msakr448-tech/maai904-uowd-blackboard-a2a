@@ -31,8 +31,9 @@ const ISSUES = {has_evidence: 'no verified evidence', score_ok: 'evidence too we
 const cap = s => { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 function summarize(e) {
   const d = e.data || {}, t = e.topic;
-  if (t === 'vitals' || t === 'vitals_repeat') return `HR ${d.heart_rate} bpm, BP ${d.blood_pressure}, ECG ${d.ecg_status}${d.spo2 ? `, SpO2 ${d.spo2}%` : ''} (${d.activity || 'resting'})`;
-  if (t === 'patient_context') return `${d.patient_id}: ${d.patient?.age ?? '?'} y, ${d.patient?.sex || ''}${(d.patient?.risk_factors || []).length ? ', ' + d.patient.risk_factors.join(', ') : ''}`;
+  if (t === 'engagement' || t === 'engagement_update') return `Attendance ${d.attendance_pct}%, average mark ${d.avg_mark}, ${d.missing_assessments} missing, ${d.lms_logins_week} LMS logins${d.absence_reason && d.absence_reason !== 'none' ? ` (${d.absence_reason})` : ''}`;
+  if (t === 'student_context') return `${d.student_id}: year ${d.student?.year ?? '?'} ${d.student?.programme || ''}${(d.student?.risk_factors || []).length ? ', ' + d.student.risk_factors.join(', ') : ''}`;
+  if (t === 'student_record') return `GPA ${d.cumulative_gpa ?? '?'}, ${d.credits_completed ?? '?'} credits${(d.flags || []).length ? ', ' + d.flags.join(', ') : ''}`;
   if (t === 'user_message') return d.text || (d.redacted ? 'restricted' : '');
   if (t === 'context') return `${d.audience} asking (${d.language})${d.follow_up ? ', follow-up resolved' : ''}: ${d.standalone || d.text}`;
   if (t === 'safety') return ['injection', 'urgent', 'restricted'].filter(k => d[k]).join(', ') || `clean, risk ${d.risk?.risk_level || 'low'}`;
@@ -47,11 +48,12 @@ function summarize(e) {
   if (t === 'supervisor_plan') return (d.tasks || []).map(x => `${x.id} → ${label(x.agent)}`).join('; ');
   if (t === 'supervisor_join') return (d.tasks || []).map(x => `${x.task}: ${x.verified_evidence ? 'verified' : 'missing'}`).join(', ');
   if (t === 'final') return `${label(d.decision?.kind)}: ${d.answer}`;
-  if (t === 'risk_hypothesis') return `${d.summary} (${d.risk_level}, partial NEWS2 ${d.news2_partial})`;
-  if (t === 'clinical_knowledge') return (d.guidelines || []).map(g => g.title).join('; ');
-  if (t === 'diagnostic_assessment') return `${d.headline}${d.sufficient ? '' : ' (provisional)'}`;
-  if (t === 'diagnostic_hypothesis') return d.summary;
-  if (t === 'recommendation') return `${d.headline} (${d.urgency})`;
+  if (t === 'risk_hypothesis') return `${d.summary} (${d.risk_level}, early-warning score ${d.ews})`;
+  if (t === 'policy_knowledge') return (d.guidance || []).map(g => g.title).join('; ');
+  if (t === 'standing_assessment') return `${d.headline}${d.sufficient ? '' : ' (provisional)'}`;
+  if (t === 'standing_hypothesis') return d.summary;
+  if (t === 'intervention') return `${d.headline} (${d.urgency})`;
+  if (t === 'advisor_brief') return `Advisor brief via ${d.framework}`;
   if (e.knowledge_type === 'request') return `Needs ${d.need}: ${d.reason}`;
   if (d.summary || d.headline || d.answer) return d.summary || d.headline || d.answer;
   return Object.entries(d).filter(([k]) => k !== 'claim').slice(0, 3).map(([k, v]) => `${label(k)}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('; ');
@@ -102,11 +104,11 @@ async function loadProblems() {
   S.problems = (await api('/api/console/problems?' + q)).problems;
 }
 function problemList() {
-  if (!S.problems.length) return `<div class="panel muted">No problems yet. Start one with the form - try the reference case <b>PATIENT-1001</b> from the brief.</div>`;
+  if (!S.problems.length) return `<div class="panel muted">No problems yet. Start one with the form - try a UOWD question or the early-warning case <b>STUDENT-1001</b>.</div>`;
   return `<div class="plist">${S.problems.map(p => `<a href="#/problem/${enc(p.problem_id)}" ${p.problem_id === S.pid ? 'aria-current="page" style="background:#eef3ee"' : ''}>
     <span class="t"><span class="id">${esc(p.problem_id)}</span><span class="status ${esc(p.status)}">${p.running ? 'solving' : label(p.status)}</span></span>
     <span class="title">${esc(p.title || p.summary)}</span>
-    <span class="kind">${p.kind === 'cardio' ? 'Reference scenario' : 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
+    <span class="kind">${p.kind === 'academic' ? 'Academic early warning' : 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
 }
 async function showProblems() {
   try { await loadProblems(); } catch (x) { main.innerHTML = `<div class="error">${esc(x.message)}</div>`; return; }
@@ -118,7 +120,7 @@ async function showProblems() {
 }
 function filters() {
   return `<div class="filters"><select id="fkind" aria-label="Filter by domain"><option value="">All domains</option>
-    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="cardio" ${S.kindFilter === 'cardio' ? 'selected' : ''}>Reference scenario</option></select>
+    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="academic" ${S.kindFilter === 'academic' ? 'selected' : ''}>Academic early warning</option></select>
     <select id="fstatus" aria-label="Filter by status"><option value="">Any status</option>${['solving', 'solved', 'needs_human', 'needs_input', 'escalated', 'partial', 'unresolved'].map(s => `<option value="${s}" ${S.statusFilter === s ? 'selected' : ''}>${label(s)}</option>`).join('')}</select></div>`;
 }
 function bindFilters() {
@@ -133,21 +135,22 @@ function newForm() {
   return `<div class="panel"><h2>Start a problem</h2>
     <div class="seg" role="group" aria-label="Problem domain" style="margin-top:12px">
       <button type="button" data-k="inquiry" class="${k === 'inquiry' ? 'on' : ''}">UOWD enquiry</button>
-      <button type="button" data-k="cardio" class="${k === 'cardio' ? 'on' : ''}">Reference scenario</button></div>
+      <button type="button" data-k="academic" class="${k === 'academic' ? 'on' : ''}">Academic early warning</button></div>
     <form id="nf">${k === 'inquiry' ? `
       <label for="nq">Question from a student, staff member or visitor</label><textarea id="nq" rows="3" required></textarea>
       <div class="samples">${SAMPLES.map(s => `<button type="button" data-s="${esc(s)}">${esc(short(s, 48))}</button>`).join('')}</div>
       <label for="naud">Asked by</label><select id="naud"><option value="student">a signed-in student (demo profile 1122334)</option><option value="visitor">a visitor</option><option value="staff">a staff member (demo profile S10002)</option></select>`
-    : `<p class="muted small" style="margin:10px 0 0">The cardiovascular case from sections 1, 4 and 7 of the brief, with simulated wearable data. Outputs are decision support for a clinician, never a diagnosis.</p>
-      <label for="nsc">Patient</label><select id="nsc"></select>
-      <details style="margin-top:10px"><summary>Or enter your own readings</summary>
-        <div class="grid2"><div><label for="hr">Heart rate (bpm)</label><input id="hr" type="number" min="20" max="260" placeholder="145"></div>
-        <div><label for="bp">Blood pressure</label><input id="bp" placeholder="150/95"></div>
-        <div><label for="ecg">ECG</label><select id="ecg"><option>abnormal</option><option>normal</option></select></div>
-        <div><label for="act">Activity</label><select id="act"><option>resting</option><option>running</option><option>walking</option></select></div>
-        <div><label for="hr2">Repeat heart rate (optional)</label><input id="hr2" type="number" placeholder="138"></div>
-        <div><label for="bp2">Repeat blood pressure</label><input id="bp2" placeholder="152/96"></div></div>
-        <label for="sym">Symptoms at repeat (comma separated)</label><input id="sym" placeholder="chest discomfort">
+    : `<p class="muted small" style="margin:10px 0 0">Spots students who may not be progressing, from simulated attendance, marks, missing work and online-learning activity. The result is a recommendation for the student's academic advisor, never an automated decision.</p>
+      <label for="nsc">Student</label><select id="nsc"></select>
+      <details style="margin-top:10px"><summary>Or enter your own figures</summary>
+        <div class="grid2"><div><label for="att">Attendance (%)</label><input id="att" type="number" min="0" max="100" placeholder="58"></div>
+        <div><label for="mark">Average mark</label><input id="mark" type="number" min="0" max="100" placeholder="44"></div>
+        <div><label for="miss">Missing assessments</label><input id="miss" type="number" min="0" max="20" placeholder="2"></div>
+        <div><label for="lms">LMS logins this week</label><input id="lms" type="number" min="0" max="100" placeholder="1"></div>
+        <div><label for="absr">Approved absence?</label><select id="absr"><option value="none">no</option><option value="approved internship placement week">internship placement</option><option value="approved field trip">field trip</option></select></div>
+        <div><label for="att2">Next-checkpoint attendance (optional)</label><input id="att2" type="number" min="0" max="100" placeholder="55"></div>
+        <div><label for="mark2">Next-checkpoint mark</label><input id="mark2" type="number" min="0" max="100" placeholder="42"></div></div>
+        <label for="conc">Concerns raised at the checkpoint (comma separated)</label><input id="conc" placeholder="feels overwhelmed">
       </details>`}
       <div id="nferr" class="error hidden"></div>
       <p style="margin:14px 0 0"><button class="btn primary">Start solving</button></p></form></div>`;
@@ -157,18 +160,18 @@ async function bindNewForm() {
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { $('#nq').value = b.dataset.s; $('#nq').focus(); });
   if ($('#nsc')) {
     const sc = (await api('/api/console/scenarios')).scenarios;
-    $('#nsc').innerHTML = sc.map(s => `<option value="${esc(s.patient_id)}">${esc(s.patient_id)}: ${esc(s.label)}</option>`).join('');
+    $('#nsc').innerHTML = sc.map(s => `<option value="${esc(s.student_id)}">${esc(s.student_id)}: ${esc(s.label)}</option>`).join('');
   }
   $('#nf').onsubmit = async ev => {
     ev.preventDefault();
     const err = $('#nferr'); err.classList.add('hidden');
     let body;
     if (S.newKind === 'inquiry') body = {kind: 'inquiry', question: $('#nq').value, audience: $('#naud').value};
-    else if ($('#hr').value) {
-      const r = [{heart_rate: +$('#hr').value, blood_pressure: $('#bp').value, ecg_status: $('#ecg').value, activity: $('#act').value, context: 'entered in console'}];
-      if ($('#hr2').value) r.push({heart_rate: +$('#hr2').value, blood_pressure: $('#bp2').value || $('#bp').value, ecg_status: $('#ecg').value, activity: 'resting', symptoms: $('#sym').value, context: 'repeat entered in console'});
-      body = {kind: 'cardio', custom: {patient: {}, readings: r}};
-    } else body = {kind: 'cardio', patient_id: $('#nsc').value};
+    else if ($('#att').value) {
+      const r = [{attendance_pct: +$('#att').value, avg_mark: +($('#mark').value || 0), missing_assessments: +($('#miss').value || 0), lms_logins_week: +($('#lms').value || 0), absence_reason: $('#absr').value, context: 'entered in console'}];
+      if ($('#att2').value) r.push({attendance_pct: +$('#att2').value, avg_mark: +($('#mark2').value || $('#mark').value || 0), missing_assessments: +($('#miss').value || 0), lms_logins_week: +($('#lms').value || 0), absence_reason: 'none', concerns: $('#conc').value, context: 'next checkpoint entered in console'});
+      body = {kind: 'academic', custom: {student: {}, snapshots: r}};
+    } else body = {kind: 'academic', student_id: $('#nsc').value};
     try { const r = await api('/api/console/problems', body); location.hash = '#/problem/' + enc(r.problem_id); }
     catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
   };
@@ -259,7 +262,7 @@ function controlLine(c) {
 function finalPanel(final, p, running) {
   if (!final) return `<div class="final pending"><h2>${running ? 'Working on it' : 'No final solution'}</h2><p class="muted" style="margin:4px 0 0">${running ? 'Agents are contributing to the Blackboard. This view updates as events arrive.' : 'The controller closed this problem without a final solution.'}</p></div>`;
   const d = final.data;
-  if (p.kind === 'cardio') return `<div class="final"><h2>${esc(d.headline)}</h2>
+  if (p.kind === 'academic') return `<div class="final"><h2>${esc(d.headline)}</h2>
     <ul>${(d.actions || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
     <div class="fmeta">Urgency: ${esc(d.urgency)}. Based on: ${esc(d.based_on || '-')}. ${esc(d.disclaimer || '')}<br>Proposed by ${esc(final.source_agent)}, ${label(final.status)}${final.status_by ? ' by ' + esc(final.status_by) : ''}.</div></div>`;
   const dec = d.decision || {};
@@ -272,7 +275,7 @@ function iterateForm(d, running) {
   if (!d.providers.length) return '';
   return `<form id="itf" class="panel" style="margin-top:14px;display:flex;gap:10px;align-items:end;flex-wrap:wrap">
     <div style="flex:0 0 220px"><label for="itneed" style="margin-top:0">Ask the agents for more</label><select id="itneed">${d.providers.map(n => `<option>${esc(n)}</option>`).join('')}</select></div>
-    <div style="flex:1 1 260px"><label for="itwhy" style="margin-top:0">Reason</label><input id="itwhy" placeholder="e.g. clinician wants a repeat measurement"></div>
+    <div style="flex:1 1 260px"><label for="itwhy" style="margin-top:0">Reason</label><input id="itwhy" placeholder="e.g. advisor wants the next checkpoint figures"></div>
     <button class="btn" ${running ? 'disabled' : ''}>Post request and iterate</button><span id="iterr" class="bad small"></span></form>`;
 }
 function bindIterate() {
@@ -402,9 +405,9 @@ function versionsHTML(vs) {
 /* ------------------------------------------------------------------ agents */
 async function showAgents() {
   const d = await api('/api/console/agents');
-  const groups = {cardio: [], inquiry: [], infra: []};
+  const groups = {academic: [], inquiry: [], infra: []};
   d.agents.forEach(a => { const xb = a.card['x-blackboard'] || {}; const dom = (xb.domains || [])[0];
-    (dom === 'cardio' ? groups.cardio : dom === 'inquiry' && xb.role !== 'observer' ? groups.inquiry : groups.infra).push(a); });
+    (dom === 'academic' ? groups.academic : dom === 'inquiry' && xb.role !== 'observer' ? groups.inquiry : groups.infra).push(a); });
   const trig = t => { if (!t || !Object.keys(t).length) return 'none (activated by requests, events or delegation)';
     const p = []; if (t.requires) p.push('requires ' + t.requires.join(', ')); if (t.absent) p.push('absent ' + t.absent.join(', '));
     if (t.contains) [].concat(t.contains).forEach(c => p.push(`${c.topic}.${c.path} ∈ ${JSON.stringify(c.value)}`)); if (t.no_open_requests) p.push('no open requests');
@@ -421,8 +424,8 @@ async function showAgents() {
       <dt>Card</dt><dd><a href="/a2a/${enc(c.name)}/.well-known/agent-card.json" target="_blank" rel="noopener">agent-card.json</a> (${esc(c['x-location'] || 'local')})</dd></dl></div>`; };
   main.innerHTML = `<div class="head"><div><h1>Agents</h1><p>Every agent is an independent A2A server with its own Agent Card. The controller schedules knowledge sources from the
     trigger, provides and arbitration metadata published in those cards - the same way for local agents and agents running in other processes.</p></div></div>
-    <h2 class="group-h">Reference scenario from the brief</h2><div class="agrid">${groups.cardio.map(cardH).join('')}</div>
     <h2 class="group-h">UOWD SmartAssist knowledge sources</h2><div class="agrid">${groups.inquiry.map(cardH).join('')}</div>
+    <h2 class="group-h">Academic early warning</h2><div class="agrid">${groups.academic.map(cardH).join('')}</div>
     <h2 class="group-h">Blackboard server and Pub/Sub observers</h2><div class="agrid">${groups.infra.map(cardH).join('')}</div>
     <h2 class="group-h">Pub/Sub subscriptions</h2><table><thead><tr><th>Subscriber</th><th>Pattern</th><th>Delivered</th><th>Failed</th></tr></thead><tbody>
     ${d.subscriptions.map(s => `<tr><td>${esc(s.subscriber)}</td><td class="mono">${esc(s.pattern)}</td><td>${s.delivered ?? '-'}</td><td class="${s.failed ? 'bad' : ''}">${s.failed ?? '-'}</td></tr>`).join('')}</tbody></table>`;
@@ -432,7 +435,7 @@ async function showAgents() {
 async function showEvents() {
   if (!S.live.length) { try { S.live = (await api('/api/console/events?tail=150')).events.reverse(); } catch {} }
   main.innerHTML = `<div class="head"><div><h1>Event stream</h1><p>Everything published on the Pub/Sub broker, live. Publishers only know a topic; they do not know who listens.
-    Blackboard change notifications, A2A task lifecycle events, controller cycles and domain events such as <code>cardio.vitals.abnormal</code> all flow here.</p></div>
+    Blackboard change notifications, A2A task lifecycle events, controller cycles and domain events such as <code>academic.engagement.alert</code> all flow here.</p></div>
     <div style="display:flex;gap:8px;align-items:center"><input id="evf" placeholder="Filter topic, e.g. bb.request" value="${esc(S.filter)}" style="width:230px"><button class="btn" id="evp">${S.paused ? 'Resume' : 'Pause'}</button></div></div>
     <div id="evbox"></div>`;
   $('#evf').oninput = e => { S.filter = e.target.value; drawEvents(); };
@@ -444,17 +447,17 @@ function drawEvents() { const box = $('#evbox'); if (!box) return;
 
 /* ------------------------------------------------------------------ operations playground */
 function templates() {
-  const cardio = (S.problems.find(p => p.kind === 'cardio') || {}).problem_id || 'PATIENT-1001';
-  const any = (S.problems[0] || {}).problem_id || cardio;
+  const acad = (S.problems.find(p => p.kind === 'academic') || {}).problem_id || 'STUDENT-1001';
+  const any = (S.problems[0] || {}).problem_id || acad;
   return {
-    'read_blackboard (brief, section 3)': {action: 'read_blackboard', problem_id: cardio, knowledge_type: 'observation'},
-    'write_blackboard as MonitoringAgent (brief example - rejected: you are not MonitoringAgent)': {action: 'write_blackboard', problem_id: cardio, knowledge_type: 'observation', source_agent: 'MonitoringAgent', data: {heart_rate: 145, blood_pressure: '150/95', ecg_status: 'abnormal'}},
-    'write_blackboard as yourself': {action: 'write_blackboard', problem_id: cardio, knowledge_type: 'observation', topic: 'clinician_note', data: {note: 'Patient reports feeling dizzy'}},
-    'get_hypotheses': {action: 'get_hypotheses', problem_id: cardio}, 'get_solutions': {action: 'get_solutions', problem_id: cardio},
+    'read_blackboard': {action: 'read_blackboard', problem_id: acad, knowledge_type: 'observation'},
+    'write_blackboard as EngagementMonitorAgent (rejected: you are not that agent)': {action: 'write_blackboard', problem_id: acad, knowledge_type: 'observation', source_agent: 'EngagementMonitorAgent', data: {attendance_pct: 58, avg_mark: 44, missing_assessments: 2}},
+    'write_blackboard as yourself': {action: 'write_blackboard', problem_id: acad, knowledge_type: 'observation', topic: 'advisor_note', data: {note: 'Student emailed asking for an extension'}},
+    'get_hypotheses': {action: 'get_hypotheses', problem_id: acad}, 'get_solutions': {action: 'get_solutions', problem_id: acad},
     'get_problem_status': {action: 'get_problem_status', problem_id: any},
     'update_knowledge without expected_version (rejected)': {action: 'update_knowledge', entry_id: 'E-replace-me', data: {x: 1}},
-    'get_conflicts': {action: 'get_conflicts', problem_id: cardio}, 'get_history': {action: 'get_history', entry_id: 'E-replace-me'},
-    'create_problem': {action: 'create_problem', kind: 'cardio', title: 'Problem created from the operations console'},
+    'get_conflicts': {action: 'get_conflicts', problem_id: acad}, 'get_history': {action: 'get_history', entry_id: 'E-replace-me'},
+    'create_problem': {action: 'create_problem', kind: 'academic', title: 'Problem created from the operations console'},
     'list_problems': {action: 'list_problems', limit: 5}};
 }
 async function showOperations() {
@@ -496,7 +499,7 @@ function showArchitecture() {
       ${node('blackboard', 330, 160, 300, 120, 'Shared Blackboard', 'independent A2A server', 'bb')}
       <text class="sub" x="480" y="250" text-anchor="middle" style="font-size:11.5px;fill:var(--chalk-2)">versioned, audited, access-controlled</text>
       ${node('agents', 230, 345, 330, 80, 'Knowledge-source agents', 'read and write only through A2A')}
-      ${node('delegate', 650, 360, 290, 80, 'Direct A2A delegation', 'e.g. Diagnosis asks Medical Knowledge')}
+      ${node('delegate', 650, 360, 290, 80, 'Direct A2A delegation', 'e.g. Standing asks Policy')}
       <text class="label" x="490" y="132">A2A requests and updates</text><text class="label" x="490" y="318">read / write via A2A</text>
       <text class="label" x="192" y="210">change notifications</text><text class="label" x="22" y="330">events wake agents</text>
       <text class="label" x="150" y="120">wake the controller</text><text class="label" x="712" y="190">activation tasks (A2A)</text>
@@ -508,7 +511,7 @@ function showArchitecture() {
     <tr><td>Agent awareness</td><td>Knows the destination</td><td>Knows the topic</td><td>Knows the Blackboard</td></tr>
     <tr><td>Knowledge accumulation</td><td>Not inherent</td><td>Not inherent</td><td>Central feature</td></tr>
     <tr><td>Coordination</td><td>Delegation</td><td>Event driven</td><td>Blackboard controller</td></tr>
-    <tr><td>In this system</td><td><code>message/send</code>, <code>tasks/get</code>, <code>tasks/cancel</code> between named agents</td><td><code>app/pubsub</code> broker: <code>bb.*</code>, <code>a2a.task.*</code>, <code>cardio.vitals.abnormal</code></td><td><code>app/blackboard</code> server with 14 operations</td></tr></tbody></table>
+    <tr><td>In this system</td><td><code>message/send</code>, <code>tasks/get</code>, <code>tasks/cancel</code> between named agents</td><td><code>app/pubsub</code> broker: <code>bb.*</code>, <code>a2a.task.*</code>, <code>academic.engagement.alert</code></td><td><code>app/blackboard</code> server with 14 operations</td></tr></tbody></table>
     <h2 class="group-h">Problem domains</h2><div class="agrid">${o.domains.map(d => `<div class="agent"><h3>${esc(d.title)}</h3><div class="desc">${esc(d.description)}</div><dl><dt>Complete when</dt><dd>${esc(d.criteria.join('; '))}; no open requests; conflicts resolved</dd></dl></div>`).join('')}</div>`;
 }
 function flash(id) { const n = $('#n-' + id); if (!n) return; n.classList.add('flash'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('flash'), 500); }

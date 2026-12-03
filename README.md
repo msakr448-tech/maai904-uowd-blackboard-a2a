@@ -11,8 +11,10 @@ It solves two kinds of problems on the same platform:
 
 * **UOWD SmartAssist** - student, staff and visitor questions answered from approved university knowledge, or handed
   to the right department (live chat or case) when a person is needed.
-* **The brief's reference scenario** - patient cardiovascular risk assessment from (simulated) wearable data, so every
-  step of sections 4 and 7 of the brief can be demonstrated literally.
+* **Academic early warning** - spotting students who may not be progressing, from (simulated) attendance, marks,
+  missing work and online-learning activity, and recommending an intervention for their academic advisor. It follows
+  the iterative pattern of the brief: observe, hypothesise, add knowledge, assess, ask for more information when it is
+  not enough, reconsider, recommend.
 
 The **Blackboard console** (`/console.html`) shows what happens inside: the board itself, every contribution with its
 provenance and version history, the controller's decisions cycle by cycle, A2A tasks, Pub/Sub events, competing
@@ -76,7 +78,7 @@ Starts four processes and waits for each to be healthy:
 |---|---|---|
 | Pub/Sub broker (`app.pubsub.service`) | 8002 | `runtime/pubsub.db` |
 | Blackboard server (`app.blackboard.standalone`) | 8001 | `runtime/blackboard.db` |
-| PatientHistoryAgent - Node.js (`agents_node/`), skipped if `node` is not installed | 8010 | none |
+| StudentRecordAgent - Node.js (`agents_node/`), skipped if `node` is not installed | 8010 | none |
 | Agents host + controller + web UI (`run.py`) | 8000 | `runtime/app.db` |
 
 `Ctrl+C` stops everything. `--fresh` deletes the three databases first; `--no-node` skips the Node.js agent.
@@ -90,10 +92,10 @@ $env:DB_PATH="runtime/pubsub.db"; .\.venv\Scripts\python.exe -m uvicorn app.pubs
 $env:DB_PATH="runtime/blackboard.db"; $env:PUBSUB_URL="http://127.0.0.1:8002"; $env:PUBSUB_IDENTITY="blackboard"
 .\.venv\Scripts\python.exe -m uvicorn app.blackboard.standalone:app --port 8001
 # Terminal 3 - Node.js agent (optional; reads A2A_SHARED_KEY from .env)
-$env:BLACKBOARD_URL="http://127.0.0.1:8001"; node agents_node/patient_history_agent.mjs
+$env:BLACKBOARD_URL="http://127.0.0.1:8001"; node agents_node/student_record_agent.mjs
 # Terminal 4 - agents host + web UI
 $env:DB_PATH="runtime/app.db"; $env:BLACKBOARD_A2A_BASE="http://127.0.0.1:8001"; $env:PUBSUB_URL="http://127.0.0.1:8002"
-$env:A2A_REMOTE_AGENTS="PatientHistoryAgent=http://127.0.0.1:8010"; .\.venv\Scripts\python.exe run.py
+$env:A2A_REMOTE_AGENTS="StudentRecordAgent=http://127.0.0.1:8010"; .\.venv\Scripts\python.exe run.py
 ```
 
 Open a fresh terminal afterwards to return to single-process mode (or remove those environment variables).
@@ -108,13 +110,13 @@ Agents in this society are built with different frameworks - the Blackboard only
 
 | Agent | Built with |
 |---|---|
-| DiagnosisAgent | **LangGraph** - its reasoning is a state graph: load -> delegate (A2A) -> assess -> request more observations, or conclude |
-| ClinicalBriefCrew | **CrewAI** - a crew of a *clinical data analyst* and a *handover writer* that writes an SBAR brief for the clinician |
-| PatientHistoryAgent | **Node.js** |
+| AcademicStandingAgent | **LangGraph** - its reasoning is a state graph: load -> delegate (A2A) -> assess -> ask for the next checkpoint, or conclude |
+| AdvisorBriefCrew | **CrewAI** - a crew of a *student-success analyst* and an *advisor briefing writer* that writes an SBAR brief for the academic advisor |
+| StudentRecordAgent | **Node.js** |
 | all other agents | native Python knowledge sources |
 
 Without these packages the two agents run on built-in equivalents and say so (`reasoning_graph.framework`,
-`clinician_brief.framework`), so nothing breaks. The CrewAI crew needs a language model: local Ollama by default
+`advisor_brief.framework`), so nothing breaks. The CrewAI crew needs a language model: local Ollama by default
 (`LLM_ENABLED=true`), or set `CREWAI_LLM=groq/llama-3.1-8b-instant` with `GROQ_API_KEY`, or
 `CREWAI_LLM=gemini/gemini-1.5-flash` with `GEMINI_API_KEY`. Numbers in the generated brief that are not in the source
 findings are flagged. The console's **Agents** page shows what each agent is built with.
@@ -127,7 +129,7 @@ ollama pull qwen2.5:3b-instruct
 
 In `.env` set `LLM_ENABLED=true` (models are already set to `qwen2.5:3b-instruct`). The console's left rail shows
 *Local LLM: Ollama online* when it is reachable. The model is used for follow-up rewriting, routing tie-breaks,
-grounded drafting, query rewriting, ticket summaries and clinical narrative; every generated output is validated, and
+grounded drafting, query rewriting, ticket summaries and the advisor narrative; every generated output is validated, and
 the verifier rejects text not supported by the cited evidence.
 
 ## 4. Demo accounts
@@ -168,28 +170,29 @@ top menu. On a private demo machine you can set `CONSOLE_PUBLIC=true` in `.env`.
 1. **Sign in** as `A00001` and open **Blackboard console** from the top menu. The left rail shows the topology (transport, Blackboard,
    broker, LLM) and the live-events indicator.
 2. **Architecture** - the hybrid diagram (boxes light up with live traffic) and the brief's comparison table.
-3. **Problems -> Start a problem -> Reference scenario -> PATIENT-1001 -> Start solving.** Watch contributions land on
-   the board in the brief's columns. Open the **Iteration timeline**: Monitoring publishes `cardio.vitals.abnormal`,
-   Diagnosis wakes from the event and delegates to Medical Knowledge over A2A, finds one reading insufficient and
-   requests a repeat; Monitoring fulfils it; the controller opens **epoch 2**; agents reconsider; the
-   Recommendation is accepted when every completion criterion is met.
-4. Click **diagnostic assessment** -> *Version history* shows v1 (provisional) and v2 (confirmed) and what changed;
+3. **Problems -> Start a problem -> Academic early warning -> STUDENT-1001 -> Start solving.** Watch contributions land
+   on the board in the brief's columns. Open the **Iteration timeline**: the engagement monitor publishes
+   `academic.engagement.alert`, the standing agent wakes from the event and delegates to the policy agent over A2A,
+   finds one weekly snapshot insufficient and asks for the next checkpoint; the monitor provides it; the controller
+   opens **epoch 2**; agents reconsider; the intervention is accepted when every completion criterion is met, and the
+   CrewAI crew writes the advisor brief.
+4. Click **standing assessment** -> *Version history* shows v1 (provisional) and v2 (confirmed) and what changed;
    *Provenance* shows the authenticated contributor, activation route (Pub/Sub or controller), A2A task ids and the
    entries it was derived from.
-5. Start **PATIENT-1002** -> *Competing contributions*: Risk says "raised", Diagnosis says "exertional"; both stay on
-   the board until the repeat reading makes them **converge**.
+5. Start **STUDENT-1002** -> *Competing contributions*: the risk agent says "at risk", the standing agent says the
+   absence was an approved internship week; both stay on the board until the next checkpoint makes them **converge**.
 6. Start a **UOWD enquiry**: "How do I submit an appeal and can I pay my master's fees in instalments?" - the
    supervisor delegates two tasks over A2A in parallel; then "How can I file an appeal about Martian meteorites and
    receive a tuition refund in moon coins?" - the verifier requests a query rewrite and the society iterates.
-7. **Ask the agents for more** (under the board) on a finished cardio problem: post a `vitals_repeat` request and
+7. **Ask the agents for more** (under the board) on a finished early-warning problem: post an `engagement_update` request and
    watch a new epoch run.
-8. **Blackboard operations** - send the brief's exact `write_blackboard` example as `console`: it is refused because
-   you are not `MonitoringAgent`; call as `anonymous`: refused; `get_problem_status`: allowed.
+8. **Blackboard operations** - send the `write_blackboard` example as `console`: it is refused because
+   you are not `EngagementMonitorAgent`; call as `anonymous`: refused; `get_problem_status`: allowed.
 9. **Agents** - every agent's card: trigger, provides, subscriptions, write rights, models, task counts.
 10. **SmartAssist chat** (`/chat.html`) as a student: answers carry sources; staff/admin see *See how the agents
     solved this*, which opens the problem in the console. *Request human support* still connects to the live queue.
 
-From a terminal you can also run the brief's section-3 exchange as an external A2A client:
+From a terminal you can also run a section-3 style exchange as an external A2A client:
 `.\.venv\Scripts\python.exe scripts/a2a_client_demo.py` (add `--base http://127.0.0.1:8001` in split mode).
 
 ## 7. Tests
@@ -211,16 +214,16 @@ app/
   a2a/            A2A protocol: JSON-RPC binding, registry/server, client, per-agent auth, agent directory
   blackboard/     Blackboard server: operations (agent.py), schemas, store, access policy, controller, domains
   pubsub/         Pub/Sub broker: embedded broker, remote client, standalone service
-  agents/         knowledge sources: inquiry.py (UOWD), cardio.py (reference scenario, LangGraph diagnosis),
-                  frameworks/ (LangGraph graph runner, CrewAI ClinicalBriefCrew), supervisor, website,
+  agents/         knowledge sources: inquiry.py (UOWD), academic.py (early warning, LangGraph standing agent),
+                  frameworks/ (LangGraph graph runner, CrewAI AdvisorBriefCrew), supervisor, website,
                   governance (risk review), observers, workflows; registry.py assembles the society
   services/       SmartAssist services: flows (problem intake), evidence helpers, tickets, live support,
-                  governance, cardio_cases, sensors (simulated wearable feed)
+                  governance, academic_cases, engagement (simulated learning-analytics feed)
   console_api.py  Blackboard console API (reads the Blackboard only through A2A)
   main.py         web server: SmartAssist pages and APIs, A2A endpoint, event stream
   web/            console.html + assets/js/console.js + assets/css/console.css; SmartAssist pages
-agents_node/      PatientHistoryAgent - an A2A agent written in Node.js
-data/curated/     department FAQs, departments, links, cardio_guidelines.yaml
+agents_node/      StudentRecordAgent - an A2A agent written in Node.js
+data/curated/     department FAQs, departments, links, academic_policies.yaml
 scripts/          init_demo_env.py, run_split.py, a2a_client_demo.py, ingest_uowd_pages.py, Ollama setup
 tests/            75 tests (unit, integration, multi-process)
 docs/             documentation listed above; docs/archive/v1-before-upgrade holds the previous docs
@@ -244,8 +247,8 @@ All settings come from `.env` or environment variables; see `.env.example`.
 
 ## 10. Limitations
 
-* The reference scenario uses synthetic patients and summarised guidance; outputs are decision support for a
-  clinician, never a diagnosis.
+* The academic early-warning scenario uses synthetic students and illustrative (not official) academic-progress
+  guidance; its output is a recommendation for an academic advisor, never an automated decision about a student.
 * SQLite is used instead of PostgreSQL/MongoDB so the project runs on a laptop without extra services; each service
   owns its own database file in split mode. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) section 7.
 * Per-agent credentials derive from one master secret; production would use OAuth2 client credentials or mTLS.

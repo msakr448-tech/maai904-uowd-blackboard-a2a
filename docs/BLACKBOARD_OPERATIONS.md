@@ -64,13 +64,13 @@ The examples below were produced by `tests`-style calls against the Blackboard s
           "kind": "data",
           "data": {
             "action": "create_problem",
-            "problem_id": "PATIENT-1001",
-            "kind": "cardio",
-            "title": "Cardiovascular risk"
+            "problem_id": "STUDENT-1001",
+            "kind": "academic",
+            "title": "Academic early warning"
           }
         }
       ],
-      "contextId": "PATIENT-1001",
+      "contextId": "STUDENT-1001",
       "metadata": {
         "sender": "console",
         "auth": "<HMAC credential of console>"
@@ -89,19 +89,19 @@ Result artifact of that task:
 {
   "ok": true,
   "operation": "create_problem",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.469Z",
   "caller": "console",
   "problem": {
-    "problem_id": "PATIENT-1001",
-    "kind": "cardio",
+    "problem_id": "STUDENT-1001",
+    "kind": "academic",
     "status": "open",
     "owner_user_id": null,
     "audience": "visitor",
     "session_id": null,
     "cycles": 0,
     "summary": "",
-    "title": "Cardiovascular risk",
+    "title": "Academic early warning",
     "epoch": 0,
     "created_by": "console",
     "metadata": {},
@@ -115,20 +115,20 @@ Result artifact of that task:
 
 ### 2. write_blackboard (the brief's example, verbatim)
 
-Caller (authenticated): `MonitoringAgent` - task state: **completed**
+Caller (authenticated): `EngagementMonitorAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "observation",
-  "source_agent": "MonitoringAgent",
+  "source_agent": "EngagementMonitorAgent",
   "data": {
-    "heart_rate": 145,
-    "blood_pressure": "150/95",
-    "ecg_status": "abnormal"
+    "attendance_pct": 58,
+    "avg_mark": 44,
+    "missing_assessments": 2
   }
 }
 ```
@@ -139,19 +139,19 @@ Result:
 {
   "ok": true,
   "operation": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.471Z",
-  "caller": "MonitoringAgent",
+  "caller": "EngagementMonitorAgent",
   "entry": {
     "entry_id": "E-3ed3ea9f9cce",
     "lineage_id": "E-3ed3ea9f9cce",
     "knowledge_type": "observation",
     "topic": "observation",
-    "source_agent": "MonitoringAgent",
+    "source_agent": "EngagementMonitorAgent",
     "data": {
-      "heart_rate": 145,
-      "blood_pressure": "150/95",
-      "ecg_status": "abnormal"
+      "attendance_pct": 58,
+      "avg_mark": 44,
+      "missing_assessments": 2
     },
     "status": "active",
     "version": 1,
@@ -160,7 +160,7 @@ Result:
       "a2a_task_id": "task-98ef40d4fa63",
       "a2a_message_id": "msg-c8359c185405",
       "transport": "inproc",
-      "caller": "MonitoringAgent"
+      "caller": "EngagementMonitorAgent"
     },
     "created_iso": "2026-12-01T14:30:49.470Z"
   },
@@ -172,14 +172,14 @@ Result:
 
 ### 3. read_blackboard (the brief's example, verbatim)
 
-Caller (authenticated): `DiagnosisAgent` - task state: **completed**
+Caller (authenticated): `AcademicStandingAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "read_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "observation"
 }
 ```
@@ -190,20 +190,20 @@ Result:
 {
   "ok": true,
   "operation": "read_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.472Z",
-  "caller": "DiagnosisAgent",
+  "caller": "AcademicStandingAgent",
   "entries": [
     {
       "entry_id": "E-3ed3ea9f9cce",
       "lineage_id": "E-3ed3ea9f9cce",
       "knowledge_type": "observation",
       "topic": "observation",
-      "source_agent": "MonitoringAgent",
+      "source_agent": "EngagementMonitorAgent",
       "data": {
-        "heart_rate": 145,
-        "blood_pressure": "150/95",
-        "ecg_status": "abnormal"
+        "attendance_pct": 58,
+        "avg_mark": 44,
+        "missing_assessments": 2
       },
       "status": "active",
       "version": 1,
@@ -212,7 +212,7 @@ Result:
         "a2a_task_id": "task-98ef40d4fa63",
         "a2a_message_id": "msg-c8359c185405",
         "transport": "inproc",
-        "caller": "MonitoringAgent"
+        "caller": "EngagementMonitorAgent"
       },
       "created_iso": "2026-12-01T14:30:49.470Z"
     }
@@ -224,14 +224,14 @@ Result:
 
 ### 4. write_blackboard - a hypothesis that asserts a claim
 
-Caller (authenticated): `RiskAssessmentAgent` - task state: **completed**
+Caller (authenticated): `AcademicRiskAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "hypothesis",
   "topic": "risk_hypothesis",
   "confidence": 0.6,
@@ -239,9 +239,9 @@ DataPart:
     "E-3ed3ea9f9cce"
   ],
   "data": {
-    "summary": "Possible cardiovascular abnormality",
+    "summary": "Possible academic risk",
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "raised"
     }
   }
@@ -254,19 +254,19 @@ Result:
 {
   "ok": true,
   "operation": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.474Z",
-  "caller": "RiskAssessmentAgent",
+  "caller": "AcademicRiskAgent",
   "entry": {
     "entry_id": "E-6b10ec4deead",
     "lineage_id": "E-6b10ec4deead",
     "knowledge_type": "hypothesis",
     "topic": "risk_hypothesis",
-    "source_agent": "RiskAssessmentAgent",
+    "source_agent": "AcademicRiskAgent",
     "data": {
-      "summary": "Possible cardiovascular abnormality",
+      "summary": "Possible academic risk",
       "claim": {
-        "key": "cardio.cardiovascular_risk",
+        "key": "academic.at_risk",
         "value": "raised"
       }
     },
@@ -281,10 +281,10 @@ Result:
       "a2a_task_id": "task-9e0eb5e4b5d1",
       "a2a_message_id": "msg-4623d6591e0e",
       "transport": "inproc",
-      "caller": "RiskAssessmentAgent"
+      "caller": "AcademicRiskAgent"
     },
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "raised"
     },
     "created_iso": "2026-12-01T14:30:49.472Z"
@@ -299,21 +299,21 @@ Result:
 
 A different value for the same claim key opens a conflict automatically; both entries stay live.
 
-Caller (authenticated): `DiagnosisAgent` - task state: **completed**
+Caller (authenticated): `AcademicStandingAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "hypothesis",
-  "topic": "diagnostic_hypothesis",
+  "topic": "standing_hypothesis",
   "confidence": 0.5,
   "data": {
-    "summary": "Exertional tachycardia is plausible",
+    "summary": "Approved internship absence is plausible",
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "not raised"
     }
   }
@@ -326,19 +326,19 @@ Result:
 {
   "ok": true,
   "operation": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.480Z",
-  "caller": "DiagnosisAgent",
+  "caller": "AcademicStandingAgent",
   "entry": {
     "entry_id": "E-b737c540851c",
     "lineage_id": "E-b737c540851c",
     "knowledge_type": "hypothesis",
-    "topic": "diagnostic_hypothesis",
-    "source_agent": "DiagnosisAgent",
+    "topic": "standing_hypothesis",
+    "source_agent": "AcademicStandingAgent",
     "data": {
-      "summary": "Exertional tachycardia is plausible",
+      "summary": "Approved internship absence is plausible",
       "claim": {
-        "key": "cardio.cardiovascular_risk",
+        "key": "academic.at_risk",
         "value": "not raised"
       }
     },
@@ -350,10 +350,10 @@ Result:
       "a2a_task_id": "task-a45a7b48b280",
       "a2a_message_id": "msg-9aedd55c9fbc",
       "transport": "inproc",
-      "caller": "DiagnosisAgent"
+      "caller": "AcademicStandingAgent"
     },
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "not raised"
     },
     "created_iso": "2026-12-01T14:30:49.474Z"
@@ -366,14 +366,14 @@ Result:
 
 ### 6. get_hypotheses
 
-Caller (authenticated): `DiagnosisAgent` - task state: **completed**
+Caller (authenticated): `AcademicStandingAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "get_hypotheses",
-  "problem_id": "PATIENT-1001"
+  "problem_id": "STUDENT-1001"
 }
 ```
 
@@ -383,20 +383,20 @@ Result:
 {
   "ok": true,
   "operation": "get_hypotheses",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.480Z",
-  "caller": "DiagnosisAgent",
+  "caller": "AcademicStandingAgent",
   "hypotheses": [
     {
       "entry_id": "E-6b10ec4deead",
       "lineage_id": "E-6b10ec4deead",
       "knowledge_type": "hypothesis",
       "topic": "risk_hypothesis",
-      "source_agent": "RiskAssessmentAgent",
+      "source_agent": "AcademicRiskAgent",
       "data": {
-        "summary": "Possible cardiovascular abnormality",
+        "summary": "Possible academic risk",
         "claim": {
-          "key": "cardio.cardiovascular_risk",
+          "key": "academic.at_risk",
           "value": "raised"
         }
       },
@@ -411,10 +411,10 @@ Result:
         "a2a_task_id": "task-9e0eb5e4b5d1",
         "a2a_message_id": "msg-4623d6591e0e",
         "transport": "inproc",
-        "caller": "RiskAssessmentAgent"
+        "caller": "AcademicRiskAgent"
       },
       "claim": {
-        "key": "cardio.cardiovascular_risk",
+        "key": "academic.at_risk",
         "value": "raised"
       },
       "created_iso": "2026-12-01T14:30:49.472Z"
@@ -423,12 +423,12 @@ Result:
       "entry_id": "E-b737c540851c",
       "lineage_id": "E-b737c540851c",
       "knowledge_type": "hypothesis",
-      "topic": "diagnostic_hypothesis",
-      "source_agent": "DiagnosisAgent",
+      "topic": "standing_hypothesis",
+      "source_agent": "AcademicStandingAgent",
       "data": {
-        "summary": "Exertional tachycardia is plausible",
+        "summary": "Approved internship absence is plausible",
         "claim": {
-          "key": "cardio.cardiovascular_risk",
+          "key": "academic.at_risk",
           "value": "not raised"
         }
       },
@@ -440,10 +440,10 @@ Result:
         "a2a_task_id": "task-a45a7b48b280",
         "a2a_message_id": "msg-9aedd55c9fbc",
         "transport": "inproc",
-        "caller": "DiagnosisAgent"
+        "caller": "AcademicStandingAgent"
       },
       "claim": {
-        "key": "cardio.cardiovascular_risk",
+        "key": "academic.at_risk",
         "value": "not raised"
       },
       "created_iso": "2026-12-01T14:30:49.474Z"
@@ -452,11 +452,11 @@ Result:
   "count": 2,
   "competing": [
     {
-      "claim_key": "cardio.cardiovascular_risk",
+      "claim_key": "academic.at_risk",
       "proposals": [
         {
           "entry_id": "E-6b10ec4deead",
-          "agent": "RiskAssessmentAgent",
+          "agent": "AcademicRiskAgent",
           "value": "raised",
           "status": "active",
           "confidence": 0.6,
@@ -464,7 +464,7 @@ Result:
         },
         {
           "entry_id": "E-b737c540851c",
-          "agent": "DiagnosisAgent",
+          "agent": "AcademicStandingAgent",
           "value": "not raised",
           "status": "active",
           "confidence": 0.5,
@@ -478,7 +478,7 @@ Result:
 
 ### 7. update_knowledge - new version with optimistic locking
 
-Caller (authenticated): `RiskAssessmentAgent` - task state: **completed**
+Caller (authenticated): `AcademicRiskAgent` - task state: **completed**
 
 DataPart:
 
@@ -489,10 +489,10 @@ DataPart:
   "expected_version": 1,
   "confidence": 0.8,
   "data": {
-    "summary": "Possible cardiovascular abnormality",
+    "summary": "Possible academic risk",
     "confirmed_on_repeat": true,
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "raised"
     }
   }
@@ -505,20 +505,20 @@ Result:
 {
   "ok": true,
   "operation": "update_knowledge",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.483Z",
-  "caller": "RiskAssessmentAgent",
+  "caller": "AcademicRiskAgent",
   "entry": {
     "entry_id": "E-91e0f03e3f36",
     "lineage_id": "E-6b10ec4deead",
     "knowledge_type": "hypothesis",
     "topic": "risk_hypothesis",
-    "source_agent": "RiskAssessmentAgent",
+    "source_agent": "AcademicRiskAgent",
     "data": {
-      "summary": "Possible cardiovascular abnormality",
+      "summary": "Possible academic risk",
       "confirmed_on_repeat": true,
       "claim": {
-        "key": "cardio.cardiovascular_risk",
+        "key": "academic.at_risk",
         "value": "raised"
       }
     },
@@ -534,10 +534,10 @@ Result:
       "a2a_task_id": "task-2178c018492e",
       "a2a_message_id": "msg-256f95d8ea8f",
       "transport": "inproc",
-      "caller": "RiskAssessmentAgent"
+      "caller": "AcademicRiskAgent"
     },
     "claim": {
-      "key": "cardio.cardiovascular_risk",
+      "key": "academic.at_risk",
       "value": "raised"
     },
     "created_iso": "2026-12-01T14:30:49.481Z"
@@ -551,7 +551,7 @@ Result:
 
 The caller read version 1 but the head is version 2: the write is refused, nothing is overwritten.
 
-Caller (authenticated): `RiskAssessmentAgent` - task state: **failed**
+Caller (authenticated): `AcademicRiskAgent` - task state: **failed**
 
 DataPart:
 
@@ -585,21 +585,21 @@ Result:
 
 ### 9. write_blackboard - a proposed solution
 
-Caller (authenticated): `RecommendationAgent` - task state: **completed**
+Caller (authenticated): `InterventionAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "solution",
-  "topic": "recommendation",
+  "topic": "intervention",
   "data": {
-    "headline": "Escalate to healthcare professional",
+    "headline": "Refer to the student's academic advisor",
     "actions": [
-      "Escalate to healthcare professional",
-      "Review patient measurements and symptoms"
+      "Refer to the student's academic advisor",
+      "Advisor to meet the student and agree a study plan"
     ]
   }
 }
@@ -611,20 +611,20 @@ Result:
 {
   "ok": true,
   "operation": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.485Z",
-  "caller": "RecommendationAgent",
+  "caller": "InterventionAgent",
   "entry": {
     "entry_id": "E-f16d98091982",
     "lineage_id": "E-f16d98091982",
     "knowledge_type": "solution",
-    "topic": "recommendation",
-    "source_agent": "RecommendationAgent",
+    "topic": "intervention",
+    "source_agent": "InterventionAgent",
     "data": {
-      "headline": "Escalate to healthcare professional",
+      "headline": "Refer to the student's academic advisor",
       "actions": [
-        "Escalate to healthcare professional",
-        "Review patient measurements and symptoms"
+        "Refer to the student's academic advisor",
+        "Advisor to meet the student and agree a study plan"
       ]
     },
     "status": "active",
@@ -634,7 +634,7 @@ Result:
       "a2a_task_id": "task-610fb0548dea",
       "a2a_message_id": "msg-5ef26c0fa085",
       "transport": "inproc",
-      "caller": "RecommendationAgent"
+      "caller": "InterventionAgent"
     },
     "created_iso": "2026-12-01T14:30:49.483Z"
   },
@@ -646,14 +646,14 @@ Result:
 
 ### 10. get_solutions
 
-Caller (authenticated): `DiagnosisAgent` - task state: **completed**
+Caller (authenticated): `AcademicStandingAgent` - task state: **completed**
 
 DataPart:
 
 ```json
 {
   "action": "get_solutions",
-  "problem_id": "PATIENT-1001"
+  "problem_id": "STUDENT-1001"
 }
 ```
 
@@ -663,21 +663,21 @@ Result:
 {
   "ok": true,
   "operation": "get_solutions",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.485Z",
-  "caller": "DiagnosisAgent",
+  "caller": "AcademicStandingAgent",
   "solutions": [
     {
       "entry_id": "E-f16d98091982",
       "lineage_id": "E-f16d98091982",
       "knowledge_type": "solution",
-      "topic": "recommendation",
-      "source_agent": "RecommendationAgent",
+      "topic": "intervention",
+      "source_agent": "InterventionAgent",
       "data": {
-        "headline": "Escalate to healthcare professional",
+        "headline": "Refer to the student's academic advisor",
         "actions": [
-          "Escalate to healthcare professional",
-          "Review patient measurements and symptoms"
+          "Refer to the student's academic advisor",
+          "Advisor to meet the student and agree a study plan"
         ]
       },
       "status": "active",
@@ -687,7 +687,7 @@ Result:
         "a2a_task_id": "task-610fb0548dea",
         "a2a_message_id": "msg-5ef26c0fa085",
         "transport": "inproc",
-        "caller": "RecommendationAgent"
+        "caller": "InterventionAgent"
       },
       "created_iso": "2026-12-01T14:30:49.483Z"
     }
@@ -706,7 +706,7 @@ DataPart:
 ```json
 {
   "action": "get_problem_status",
-  "problem_id": "PATIENT-1001"
+  "problem_id": "STUDENT-1001"
 }
 ```
 
@@ -716,11 +716,11 @@ Result:
 {
   "ok": true,
   "operation": "get_problem_status",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "timestamp": "2026-12-01T14:30:49.486Z",
   "caller": "controller",
-  "kind": "cardio",
-  "title": "Cardiovascular risk",
+  "kind": "academic",
+  "title": "Academic early warning",
   "status": "open",
   "epoch": 0,
   "cycles": 0,
@@ -731,7 +731,7 @@ Result:
     "solution": 1
   },
   "topics": [
-    "diagnostic_hypothesis",
+    "standing_hypothesis",
     "observation",
     "recommendation",
     "risk_hypothesis"
@@ -741,10 +741,10 @@ Result:
   "open_requests": [],
   "open_conflicts": 1,
   "contributors": [
-    "DiagnosisAgent",
-    "MonitoringAgent",
-    "RecommendationAgent",
-    "RiskAssessmentAgent"
+    "AcademicStandingAgent",
+    "EngagementMonitorAgent",
+    "InterventionAgent",
+    "AcademicRiskAgent"
   ],
   "completion": null,
   "updated_iso": "2026-12-01T14:30:49.483Z"
@@ -755,18 +755,18 @@ Result:
 
 source_agent must equal the authenticated caller.
 
-Caller (authenticated): `DiagnosisAgent` - task state: **failed**
+Caller (authenticated): `AcademicStandingAgent` - task state: **failed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "observation",
-  "source_agent": "MonitoringAgent",
+  "source_agent": "EngagementMonitorAgent",
   "data": {
-    "heart_rate": 60
+    "attendance_pct": 100
   }
 }
 ```
@@ -778,7 +778,7 @@ Result:
   "ok": false,
   "error": {
     "code": "ACCESS_DENIED",
-    "message": "source_agent 'MonitoringAgent' does not match the authenticated caller 'DiagnosisAgent' - provenance cannot be self-declared",
+    "message": "source_agent 'EngagementMonitorAgent' does not match the authenticated caller 'AcademicStandingAgent' - provenance cannot be self-declared",
     "details": null
   }
 }
@@ -786,14 +786,14 @@ Result:
 
 ### 13. Rejected - outside the agent's write rights
 
-Caller (authenticated): `MonitoringAgent` - task state: **failed**
+Caller (authenticated): `EngagementMonitorAgent` - task state: **failed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "solution",
   "data": {
     "x": 1
@@ -808,7 +808,7 @@ Result:
   "ok": false,
   "error": {
     "code": "ACCESS_DENIED",
-    "message": "MonitoringAgent may not write 'solution' entries",
+    "message": "EngagementMonitorAgent may not write 'solution' entries",
     "details": {
       "allowed": [
         "observation"
@@ -820,14 +820,14 @@ Result:
 
 ### 14. Rejected - schema validation
 
-Caller (authenticated): `MonitoringAgent` - task state: **failed**
+Caller (authenticated): `EngagementMonitorAgent` - task state: **failed**
 
 DataPart:
 
 ```json
 {
   "action": "write_blackboard",
-  "problem_id": "PATIENT-1001",
+  "problem_id": "STUDENT-1001",
   "knowledge_type": "observation",
   "data": {
     "x": 1
@@ -860,5 +860,5 @@ Result:
   raw JSON-RPC request and response.
 * **External client:** `python scripts/a2a_client_demo.py [--base http://127.0.0.1:8001]` performs the brief's exact
   interaction over HTTP with its own credentials, plus three refused requests.
-* **Any language:** `agents_node/patient_history_agent.mjs` is a Node.js agent that uses these same operations.
+* **Any language:** `agents_node/student_record_agent.mjs` is a Node.js agent that uses these same operations.
 * **REST client:** `requests.http` contains ready-made requests for VS Code's REST Client extension.

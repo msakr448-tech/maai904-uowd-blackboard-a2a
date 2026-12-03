@@ -25,7 +25,7 @@ class BlackboardAgent(A2AAgent):
     description = ("Independent shared-knowledge server. Validates, versions, access-controls and audits every "
                    "contribution, preserves competing hypotheses and notifies subscribers through Pub/Sub.")
     skills = [Skill(op, op.replace("_", " ").capitalize(), desc, ["blackboard"],
-                    ['{"action":"%s","problem_id":"PATIENT-1001"}' % op]) for op, (_, desc) in OPERATIONS.items()]
+                    ['{"action":"%s","problem_id":"STUDENT-1001"}' % op]) for op, (_, desc) in OPERATIONS.items()]
 
     def card_extra(self) -> dict:
         return {"x-blackboard": {

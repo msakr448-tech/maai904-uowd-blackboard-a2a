@@ -60,9 +60,9 @@ def cluster(tmp_path_factory):
         remote = ""
         node = shutil.which("node")
         if node:
-            start("node agent", [node, str(ROOT / "agents_node" / "patient_history_agent.mjs")],
+            start("node agent", [node, str(ROOT / "agents_node" / "student_record_agent.mjs")],
                   {"BLACKBOARD_URL": bbase, "NODE_AGENT_PORT": str(ports["node"])}, f"http://127.0.0.1:{ports['node']}/health")
-            remote = f"PatientHistoryAgent=http://127.0.0.1:{ports['node']}"
+            remote = f"StudentRecordAgent=http://127.0.0.1:{ports['node']}"
         start("agents host", [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(ports["app"]), "--log-level", "warning"],
               {"DB_PATH": str(tmp / "app.db"), "BLACKBOARD_A2A_BASE": bbase, "PUBSUB_URL": broker, "A2A_REMOTE_AGENTS": remote,
                "CONSOLE_PUBLIC": "true", "PORT": str(ports["app"])}, f"http://127.0.0.1:{ports['app']}/api/health")
@@ -88,19 +88,19 @@ def solve(base: str, body: dict) -> dict:
 
 
 def test_reference_case_across_processes(cluster):
-    d = solve(cluster["app"], {"kind": "cardio", "patient_id": "PATIENT-1001"})
+    d = solve(cluster["app"], {"kind": "academic", "student_id": "STUDENT-1001"})
     snap = d["snapshot"]
     assert snap["problem"]["status"] == "solved" and snap["problem"]["completion"]["epochs"] == 2
-    assert {"MonitoringAgent", "DiagnosisAgent", "RecommendationAgent"} <= set(snap["status"]["contributors"])
-    # Pub/Sub crossed the process boundary: the broker's event woke the Diagnosis agent in the agents host.
-    # (Across processes the controller may schedule Diagnosis first; the activation claim then lets exactly one run,
+    assert {"EngagementMonitorAgent", "AcademicStandingAgent", "InterventionAgent"} <= set(snap["status"]["contributors"])
+    # Pub/Sub crossed the process boundary: the broker's event woke the Standing agent in the agents host.
+    # (Across processes the controller may schedule Standing first; the activation claim then lets exactly one run,
     # so we check that the event-driven activation happened, not which route won the claim.)
-    assert any(e["topic"] == "cardio.vitals.abnormal" for e in d["events"])
-    assert any(t["sender"] == "DiagnosisAgent" and t["agent"] == "DiagnosisAgent" for t in d["tasks"])
-    diag_runs = [e for e in snap["entries"] if e["topic"] == "diagnostic_assessment"]
+    assert any(e["topic"] == "academic.engagement.alert" for e in d["events"])
+    assert any(t["sender"] == "AcademicStandingAgent" and t["agent"] == "AcademicStandingAgent" for t in d["tasks"])
+    diag_runs = [e for e in snap["entries"] if e["topic"] == "standing_assessment"]
     assert diag_runs and {e["context"].get("via") for e in diag_runs} <= {"pubsub", "controller"}
     if cluster["node"]:  # a Node.js agent, discovered from its Agent Card, contributed through the same Blackboard
-        assert "PatientHistoryAgent" in snap["status"]["contributors"]
+        assert "StudentRecordAgent" in snap["status"]["contributors"]
     # ownership boundaries: the agents host never stored Blackboard data, the Blackboard never stored events
     counts = {}
     for name in ("app", "blackboard", "pubsub"):

@@ -41,21 +41,21 @@ def main() -> None:
     base = ap.parse_args().base.rstrip("/")
     card = requests.get(f"{base}/a2a/blackboard/.well-known/agent-card.json", timeout=10).json()
     print("Blackboard agent card:", card["name"], "- operations:", ", ".join(s["id"] for s in card["skills"]))
-    pid = send(base, "console", {"action": "create_problem", "kind": "cardio", "title": "External A2A client demo"})["problem_id"]
+    pid = send(base, "console", {"action": "create_problem", "kind": "academic", "title": "External A2A client demo"})["problem_id"]
     print("Problem:", pid)
-    send(base, "MonitoringAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "observation",
-                                   "source_agent": "MonitoringAgent",
-                                   "data": {"heart_rate": 145, "blood_pressure": "150/95", "ecg_status": "abnormal"}})
-    read = send(base, "DiagnosisAgent", {"action": "read_blackboard", "problem_id": pid, "knowledge_type": "observation"})
-    print("  Diagnosis agent reads:", json.dumps(read["entries"][0]["data"]), "contributed by", read["entries"][0]["source_agent"])
-    print("  Status:", {k: v for k, v in send(base, "DiagnosisAgent", {"action": "get_problem_status", "problem_id": pid}).items()
+    send(base, "EngagementMonitorAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "observation",
+                                   "source_agent": "EngagementMonitorAgent",
+                                   "data": {"attendance_pct": 58, "avg_mark": 44, "missing_assessments": 2}})
+    read = send(base, "AcademicStandingAgent", {"action": "read_blackboard", "problem_id": pid, "knowledge_type": "observation"})
+    print("  Standing agent reads:", json.dumps(read["entries"][0]["data"]), "contributed by", read["entries"][0]["source_agent"])
+    print("  Status:", {k: v for k, v in send(base, "AcademicStandingAgent", {"action": "get_problem_status", "problem_id": pid}).items()
                        if k in ("status", "counts", "contributors")})
     for who, body, label in [
-        ("DiagnosisAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "observation",
-                            "source_agent": "MonitoringAgent", "data": {"heart_rate": 60}}, "impersonation"),
-        ("MonitoringAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "solution",
+        ("AcademicStandingAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "observation",
+                            "source_agent": "EngagementMonitorAgent", "data": {"attendance_pct": 100}}, "impersonation"),
+        ("EngagementMonitorAgent", {"action": "write_blackboard", "problem_id": pid, "knowledge_type": "solution",
                              "data": {"answer": "hacked"}}, "write outside the agent's rights"),
-        ("faq_agent", {"action": "read_blackboard", "problem_id": pid}, "UOWD agent reading patient data")]:
+        ("faq_agent", {"action": "read_blackboard", "problem_id": pid}, "chatbot agent reading a student risk case")]:
         try:
             send(base, who, body)
             print(f"  !! {label} was allowed")

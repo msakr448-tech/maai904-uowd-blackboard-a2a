@@ -1,0 +1,70 @@
+# Illustrative academic-progress guidance used by the AcademicPolicyAgent in the SIMULATED early-warning scenario.
+# These are generic summaries written for the demonstration, not official UOWD policy. Every output of the scenario
+# is a recommendation for review by an academic advisor; no automated decision is made about a student.
+- id: ATT-REQ
+  title: Attendance expectations
+  source: Illustrative attendance guidance (demo summary)
+  text: >
+    Students are expected to attend scheduled classes. Attendance below 75% in a subject is an early-warning sign and
+    the subject coordinator may contact the student. Attendance below 60% puts successful completion of the subject at risk.
+  criteria: [{measure: attendance_pct, op: "<", value: 75, label: "attendance below 75%"},
+             {measure: attendance_pct, op: "<", value: 60, label: "attendance below 60% (completion at risk)"}]
+  tags: [attendance, absence, low attendance, persistent]
+- id: PROG-PASS
+  title: Satisfactory academic progress
+  source: Illustrative academic-progress guidance (demo summary)
+  text: >
+    A student whose average mark falls below the pass mark of 50 is not making satisfactory progress. Students not making
+    satisfactory progress should meet an academic advisor to agree a study plan before the end of the session.
+  criteria: [{measure: avg_mark, op: "<", value: 50, label: "average mark below the pass mark (50)"},
+             {measure: avg_mark, op: "<", value: 40, label: "average mark below 40"}]
+  tags: [marks, grades, failing, academic progress, study plan]
+- id: ASSESS-MISSING
+  title: Missing and late assessments
+  source: Illustrative assessment guidance (demo summary)
+  text: >
+    Two or more missing assessment items in the same session are a strong predictor of failing a subject. The student
+    should be contacted, and options such as an extension or special consideration explained where they apply.
+  criteria: [{measure: missing_assessments, op: ">=", value: 2, label: "two or more missing assessments"}]
+  tags: [assessment, missing, late submission, extension, special consideration]
+- id: LMS-ENGAGE
+  title: Online learning engagement
+  source: Illustrative learning-analytics guidance (demo summary)
+  text: >
+    Very low activity on the learning management system (fewer than two logins a week) during teaching weeks often
+    precedes disengagement and should be read together with attendance and marks.
+  criteria: [{measure: lms_logins_week, op: "<", value: 2, label: "fewer than two LMS logins this week"}]
+  tags: [online learning, LMS, Moodle, engagement, disengagement]
+- id: ALERT-CONFIRM
+  title: Confirming an early alert
+  source: Illustrative early-alert practice (demo summary)
+  text: >
+    A single weekly snapshot is not sufficient to label a student at risk. Advisors should confirm the pattern at the next
+    checkpoint and check whether the absence has an approved reason before contacting the student.
+  criteria: []
+  tags: [single snapshot, confirmation, next checkpoint, early alert, update]
+- id: ABS-APPROVED
+  title: Approved absences
+  source: Illustrative attendance guidance (demo summary)
+  text: >
+    Absences approved in advance, such as internship placements, field trips or university representation, are not
+    treated as disengagement. Attendance should be reassessed after the approved period ends.
+  criteria: [{measure: excused, op: "==", value: true, label: "absence has an approved reason"}]
+  tags: [approved absence, internship, placement, field trip, excused]
+- id: EWS-SCORE
+  title: Combined early-warning score
+  source: Illustrative early-alert practice (demo summary)
+  text: >
+    Combining attendance, marks, missing work and online activity gives a better signal than any single measure.
+    A combined score of 5 or more warrants advisor contact; 7 or more warrants contact within 48 hours.
+  criteria: [{measure: ews, op: ">=", value: 5, label: "early-warning score 5 or more"},
+             {measure: ews, op: ">=", value: 7, label: "early-warning score 7 or more (contact within 48 hours)"}]
+  tags: [score, combined, early warning, risk]
+- id: SUPPORT-REFER
+  title: Referral to student support
+  source: Illustrative student-support guidance (demo summary)
+  text: >
+    When a student says they feel overwhelmed or are thinking of withdrawing, the advisor should make a warm referral
+    to Student Services (counselling and learning support) and explain the options before any withdrawal decision.
+  criteria: [{measure: support_concern, op: "==", value: true, label: "student expressed a concern needing support"}]
+  tags: [withdraw, overwhelmed, wellbeing, counselling, learning support, student services]

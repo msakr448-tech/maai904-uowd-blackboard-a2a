@@ -136,9 +136,9 @@ async def create_problem(request: Request):
     b = await request.json()
     kind = b.get("kind", "inquiry")
     try:
-        if kind == "cardio":
-            from .services import cardio_cases
-            pid = await run_in_threadpool(cardio_cases.open_case, b.get("patient_id"), custom=b.get("custom"),
+        if kind == "academic":
+            from .services import academic_cases
+            pid = await run_in_threadpool(academic_cases.open_case, b.get("student_id"), custom=b.get("custom"),
                                           created_by=u["username"])
         elif kind == "inquiry":
             from .services import flows
@@ -242,8 +242,8 @@ async def resolve(request: Request):
 
 
 async def scenarios(request: Request):
-    from .services import sensors
-    return JSONResponse({"scenarios": sensors.scenarios()})
+    from .services import engagement
+    return JSONResponse({"scenarios": engagement.scenarios()})
 
 
 # ============================================================================== A2A operations playground

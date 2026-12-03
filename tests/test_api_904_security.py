@@ -19,7 +19,7 @@ def test_internal_a2a_endpoint_rejects_unsigned_calls():
 def test_console_api_requires_staff_or_admin():
     with TestClient(app) as c:
         assert c.get('/api/console/overview').status_code == 403
-        assert c.post('/api/console/problems', json={'kind': 'cardio', 'patient_id': 'PATIENT-1003'}).status_code == 403
+        assert c.post('/api/console/problems', json={'kind': 'academic', 'student_id': 'STUDENT-1003'}).status_code == 403
         c.post('/api/auth/login', json={'username': '1122334', 'password': 'Student@12345'})
         assert c.get('/api/console/overview').status_code == 403  # students cannot inspect the society
 

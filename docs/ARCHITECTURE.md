@@ -9,7 +9,7 @@ The same platform solves two kinds of problems:
 | Domain (`kind`) | What it is | Why it is here |
 |---|---|---|
 | `inquiry` | UOWD SmartAssist: student / staff / visitor questions answered from approved knowledge or handed to staff | the project's application |
-| `cardio` | Patient cardiovascular risk assessment with simulated wearable data | the brief's own reference scenario (sections 1, 4, 7), reproduced so every step of the brief can be demonstrated literally |
+| `academic` | Academic early warning: students who may not be progressing, from simulated attendance, marks, missing work and LMS activity | applies the brief's iterative pattern (observe, hypothesise, add knowledge, assess, ask for more, reconsider, recommend) to a second university problem |
 
 The Blackboard, the controller, the A2A layer and the broker are domain-agnostic; a domain only adds knowledge
 sources (agents) and a completion specification (`app/blackboard/domains.py`).
@@ -20,14 +20,14 @@ sources (agents) and a completion specification (`app/blackboard/domains.py`).
 flowchart TB
     subgraph host["Agents host (app.main) - web UI, controller, Python agents"]
         UI["Web UI: SmartAssist chat, staff desk, Blackboard console"]
-        GW["gateway_agent / cardio_gateway (problem intake)"]
+        GW["gateway_agent / academic_gateway (problem intake)"]
         C["Blackboard Controller Agent"]
         KS["Knowledge sources: 13 UOWD agents + 18 department agents + 5 reference-scenario agents"]
         OBS["Pub/Sub observers: knowledge_gap_agent, telemetry_agent"]
     end
     BB[("Blackboard server (app.blackboard.standalone)\nversioned, audited, access-controlled\nSQLite: blackboard.db")]
     PS[["Pub/Sub broker (app.pubsub.service)\ndurable event log, SSE\nSQLite: pubsub.db"]]
-    NODE["PatientHistoryAgent (Node.js, agents_node/)"]
+    NODE["StudentRecordAgent (Node.js, agents_node/)"]
     UI --> GW
     GW -- "A2A create_problem / write_blackboard" --> BB
     C -- "A2A get_snapshot, set_problem_status, update_knowledge" --> BB
@@ -35,9 +35,9 @@ flowchart TB
     C -- "A2A activation (HTTP)" --> NODE
     KS -- "A2A read / write / update" --> BB
     NODE -- "A2A read / write (HTTP)" --> BB
-    KS -- "A2A delegation (e.g. Diagnosis -> Medical Knowledge)" --> KS
+    KS -- "A2A delegation (e.g. Standing -> Policy)" --> KS
     BB -- "publish bb.* change notifications" --> PS
-    KS -- "publish domain events (cardio.vitals.abnormal, safety.alert.urgent)" --> PS
+    KS -- "publish domain events (academic.engagement.alert, safety.alert.urgent)" --> PS
     PS -- "notify subscribers" --> C
     PS -- "event-driven activation" --> KS
     PS -- "notify" --> OBS
@@ -59,7 +59,7 @@ host's database contains zero Blackboard rows).
 | Addressing | the sender names the destination agent | the publisher names a topic only | agents know the Blackboard |
 | Delivery | JSON-RPC `message/send`, `tasks/get`, `tasks/cancel`; blocking or non-blocking tasks | asynchronous fan-out to every matching subscription, durable ordered log, replay by sequence number | 14 typed operations, validated and access-controlled |
 | State kept | task lifecycle (`a2a_tasks`) | event log (`ps_events`) | entries, versions, conflicts, claims, audit (`bb_*`) |
-| Used for | controller -> agent activations, supervisor -> department research, Diagnosis -> Medical Knowledge analysis, every Blackboard operation | Blackboard change notifications, task lifecycle events, `cardio.vitals.abnormal`, `safety.alert.urgent`, `gap.detected`, ticket events | observations, hypotheses, knowledge, analysis, solutions, requests, controller decisions |
+| Used for | controller -> agent activations, supervisor -> department research, Standing -> Policy analysis, every Blackboard operation | Blackboard change notifications, task lifecycle events, `academic.engagement.alert`, `safety.alert.urgent`, `gap.detected`, ticket events | observations, hypotheses, knowledge, analysis, solutions, requests, controller decisions |
 
 They interact without collapsing into one another: the Blackboard *publishes* notifications after committing a change
 (it never calls subscribers), subscribers react by *submitting A2A tasks* (so their work is tracked like any other
@@ -90,7 +90,7 @@ request/response examples.
 | Knowledge provenance | `source_agent` = authenticated A2A caller; `context` = A2A task/message ids, transport, activation route and reason, cycle, request id, Pub/Sub event sequence; `derived_from` = the entries an inference used; full audit log. |
 | Conflict resolution | contributions may assert `{"claim": {"key", "value"}}`. Two live entries with the same key and different values open a conflict automatically; both stay live. Arbiters resolve (winner `accepted`, others `rejected` with rationale, kept for audit), escalate to a human, or the conflict **converges** when revised versions agree. Only an author may revise its own entry - others must write a competing entry. |
 | Event notifications | after each committed change: `bb.problem.created/status`, `bb.entry.created/versioned/status`, `bb.request.opened/fulfilled`, `bb.conflict.opened/resolved`. |
-| Access control | per-agent credentials; domain scoping (UOWD agents cannot read patient problems); per-type write rights; arbiter rights for accept/reject/resolve; `restricted` entries readable only by authorised principals; closed problems reject late contributions. |
+| Access control | per-agent credentials; domain scoping (chatbot agents cannot read student early-warning cases); per-type write rights; arbiter rights for accept/reject/resolve; `restricted` entries readable only by authorised principals; closed problems reject late contributions. |
 
 ## 4. A2A layer
 
@@ -145,7 +145,7 @@ which already gives the separation a multi-node deployment needs.
 
 `app/main.py` (SmartAssist pages, staff desk, live support, tickets - unchanged features) and `app/console_api.py`
 (Blackboard console). The web server is not privileged: it uses A2A as the `console`, `gateway_agent`,
-`cardio_gateway` or `human_reviewer` principal like any agent. `/api/events` streams the broker live to the console.
+`academic_gateway` or `human_reviewer` principal like any agent. `/api/events` streams the broker live to the console.
 
 ## 9. Security boundaries (summary)
 

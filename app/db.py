@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS bb_entries (
   lineage_id TEXT,                -- stable id shared by every version of the same contribution
   problem_id TEXT NOT NULL,
   knowledge_type TEXT NOT NULL,   -- observation | hypothesis | knowledge | analysis | solution | request | control
-  topic TEXT,                     -- finer label, e.g. "vitals", "dept_route", "answer_draft"
+  topic TEXT,                     -- finer label, e.g. "engagement", "dept_route", "answer_draft"
   source_agent TEXT NOT NULL,     -- provenance: AUTHENTICATED A2A caller, never a self-declared field
   data TEXT NOT NULL,             -- JSON payload
   confidence REAL,

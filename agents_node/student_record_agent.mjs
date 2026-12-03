@@ -1,12 +1,12 @@
-// PatientHistoryAgent - an independent A2A agent written in Node.js (no dependencies, Node 18+).
+// StudentRecordAgent - an independent A2A agent written in Node.js (no dependencies, Node 18+).
 //
 // Demonstrates the brief's first advantage of an independent Blackboard server: "agents can be implemented using
 // different frameworks and programming languages". This agent shares no code and no database with the Python
 // system. It publishes an Agent Card, receives A2A JSON-RPC requests, authenticates callers with the same
 // per-agent credential scheme, and reads/writes the Blackboard only through the Blackboard's A2A endpoint.
 //
-//   A2A_SHARED_KEY=<same value as .env>  BLACKBOARD_URL=http://127.0.0.1:8000  PORT=8010  node agents_node/patient_history_agent.mjs
-//   then start the Python app with  A2A_REMOTE_AGENTS=PatientHistoryAgent=http://127.0.0.1:8010
+//   A2A_SHARED_KEY=<same value as .env>  BLACKBOARD_URL=http://127.0.0.1:8000  PORT=8010  node agents_node/student_record_agent.mjs
+//   then start the Python app with  A2A_REMOTE_AGENTS=StudentRecordAgent=http://127.0.0.1:8010
 import http from 'node:http';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ function loadEnv() { // read the project's .env so the shared key matches the Py
   }
 }
 loadEnv();
-const NAME = 'PatientHistoryAgent';
+const NAME = 'StudentRecordAgent';
 const PORT = Number(process.env.NODE_AGENT_PORT || process.env.PORT_NODE || 8010);
 const KEY = process.env.A2A_SHARED_KEY || process.env.SECRET_KEY || '';
 const BB = (process.env.BLACKBOARD_URL || process.env.BLACKBOARD_A2A_BASE || 'http://127.0.0.1:8000').replace(/\/$/, '');
@@ -34,26 +34,26 @@ const verify = (agent, tok) => !!agent && !!tok && tok.length === 64 &&
   crypto.timingSafeEqual(Buffer.from(token(agent)), Buffer.from(String(tok)));
 const id = p => p + crypto.randomBytes(6).toString('hex');
 
-// Synthetic electronic health record extracts (demo data only)
-const HISTORY = {
-  'PATIENT-1001': {conditions: ['hypertension (diagnosed 2019)'], medications: ['amlodipine 5 mg daily'],
-                   prior_ecg: 'sinus rhythm, 2025-03', smoking: 'former smoker', family_history: 'father: myocardial infarction at 61'},
-  'PATIENT-1002': {conditions: [], medications: [], prior_ecg: 'normal, 2024-11', smoking: 'never', family_history: 'none recorded',
-                   lifestyle: 'runs 4 times a week'},
-  'PATIENT-1003': {conditions: [], medications: [], prior_ecg: 'not available', smoking: 'never', family_history: 'none recorded'},
+// Synthetic student-record extracts (demo data only)
+const RECORDS = {
+  'STUDENT-1001': {cumulative_gpa: 2.1, credits_completed: 36, previous_terms: ['Autumn 2025: 2 subjects failed', 'Spring 2026: passed all'],
+                   flags: ['failed subjects in a previous term']},
+  'STUDENT-1002': {cumulative_gpa: 3.4, credits_completed: 84, previous_terms: ['all subjects passed'], flags: [],
+                   notes: 'internship placement approved for week 5'},
+  'STUDENT-1003': {cumulative_gpa: 3.6, credits_completed: 12, previous_terms: ['all subjects passed'], flags: []},
 };
 
 const card = base => ({
   protocolVersion: '0.3.0', name: NAME, version: '1.0.0', url: `${base}/a2a/${NAME}`, preferredTransport: 'JSONRPC',
-  description: 'Node.js agent: contributes the patient\'s recorded history (conditions, medications, prior ECG) from a synthetic health record.',
+  description: 'Node.js agent: contributes the student\'s academic record (GPA, credits, previous terms) from a synthetic student-records extract.',
   provider: {organization: 'UOWD MAAI904 Blackboard-on-A2A project'},
   capabilities: {streaming: false, pushNotifications: false, stateTransitionHistory: false},
   securitySchemes: {agentToken: {type: 'apiKey', in: 'header', name: 'X-A2A-Token'}}, security: [{agentToken: []}],
   defaultInputModes: ['application/json'], defaultOutputModes: ['application/json'],
-  skills: [{id: 'patient_history', name: 'Patient history', description: 'Recorded conditions, medications and prior ECG', tags: ['ehr', 'nodejs'], examples: []}],
-  'x-blackboard': {role: 'knowledge', framework: 'Node.js', domains: ['cardio'], provides: ['patient_history'], subscribes: [], arbiter_for: [],
-                   models: ['Node.js lookup over a synthetic health-record extract'], implementation: `Node.js ${process.version}`,
-                   trigger: {kinds: ['cardio'], requires: ['patient_context'], absent: ['patient_history'], epoch_scoped: false, priority: 15}},
+  skills: [{id: 'student_record', name: 'Student record', description: 'GPA, credits completed and previous-term results', tags: ['student records', 'nodejs'], examples: []}],
+  'x-blackboard': {role: 'knowledge', framework: 'Node.js', domains: ['academic'], provides: ['student_record'], subscribes: [], arbiter_for: [],
+                   models: ['Node.js lookup over a synthetic student-records extract'], implementation: `Node.js ${process.version}`,
+                   trigger: {kinds: ['academic'], requires: ['student_context'], absent: ['student_record'], epoch_scoped: false, priority: 15}},
 });
 
 async function bb(data) { // A2A message/send to the Blackboard server, authenticated as this agent
@@ -73,14 +73,14 @@ async function activate(data) {
   const pid = data.problem_id;
   const claim = await bb({action: 'claim_activation', problem_id: pid, key: `${NAME}:activate`});
   if (!claim.granted) return {agent: NAME, skipped: true, note: `claim held by ${claim.holder}`};
-  const ctx = (await bb({action: 'read_blackboard', problem_id: pid, topic: 'patient_context'})).entries.pop();
-  const patientId = ctx?.data?.patient_id;
-  const rec = HISTORY[patientId] || {conditions: [], medications: [], prior_ecg: 'no record found'};
-  await bb({action: 'write_blackboard', problem_id: pid, knowledge_type: 'knowledge', topic: 'patient_history',
-            data: {patient_id: patientId, ...rec, source: 'synthetic EHR extract', implementation: 'Node.js'},
-            confidence: HISTORY[patientId] ? 0.9 : 0.3, derived_from: ctx ? [ctx.entry_id] : [],
+  const ctx = (await bb({action: 'read_blackboard', problem_id: pid, topic: 'student_context'})).entries.pop();
+  const studentId = ctx?.data?.student_id;
+  const rec = RECORDS[studentId] || {flags: [], previous_terms: ['no record found']};
+  await bb({action: 'write_blackboard', problem_id: pid, knowledge_type: 'knowledge', topic: 'student_record',
+            data: {student_id: studentId, ...rec, source: 'synthetic student-records extract', implementation: 'Node.js'},
+            confidence: RECORDS[studentId] ? 0.9 : 0.3, derived_from: ctx ? [ctx.entry_id] : [],
             context: {via: data.via || 'controller', reason: data.reason, cycle: data.cycle}});
-  return {agent: NAME, problem_id: pid, note: `history for ${patientId}: ${(rec.conditions || []).join(', ') || 'no recorded conditions'} (Node.js)`};
+  return {agent: NAME, problem_id: pid, note: `record for ${studentId}: GPA ${rec.cumulative_gpa ?? '?'}, ${(rec.flags || []).join(', ') || 'no flags'} (Node.js)`};
 }
 
 const tasks = new Map();

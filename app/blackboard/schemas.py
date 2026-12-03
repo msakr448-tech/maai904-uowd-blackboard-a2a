@@ -1,8 +1,8 @@
 """Request schemas for every Blackboard operation (validated with pydantic; unknown fields are rejected).
 
 These are application-defined operations carried in an A2A DataPart, as recommended by the brief:
-    {"action": "write_blackboard", "problem_id": "PATIENT-1001", "knowledge_type": "observation",
-     "source_agent": "MonitoringAgent", "data": {"heart_rate": 145, "blood_pressure": "150/95", "ecg_status": "abnormal"}}
+    {"action": "write_blackboard", "problem_id": "STUDENT-1001", "knowledge_type": "observation",
+     "source_agent": "EngagementMonitorAgent", "data": {"attendance_pct": 58, "avg_mark": 44, "missing_assessments": 2}}
 The JSON Schema of each operation is published in the Blackboard's Agent Card (x-blackboard.operations).
 """
 from __future__ import annotations

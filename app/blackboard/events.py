@@ -8,7 +8,7 @@ Topic catalogue
     a2a.task.submitted  a2a.task.working  a2a.task.completed  a2a.task.failed  a2a.task.canceled
   Controller:  controller.started  controller.cycle  controller.completed
   Domain events (published by agents):
-    safety.alert.urgent  cardio.vitals.abnormal  gap.detected  gap.logged
+    safety.alert.urgent  academic.engagement.alert  gap.detected  gap.logged
   Application: ticket.*  live.*  review.*  kb.*  mail.sent
 """
 from ..pubsub import PUBSUB as BUS  # noqa: F401

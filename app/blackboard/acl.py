@@ -2,7 +2,7 @@
 
 Every A2A call reaches the Blackboard with an AUTHENTICATED caller (see app/a2a/auth.py). The policy decides:
 
-  domains          which problem kinds the principal may see at all  ("inquiry", "cardio", "*")
+  domains          which problem kinds the principal may see at all  ("inquiry", "academic", "*")
   write            which knowledge types it may contribute
   arbiter          may accept/reject OTHER principals' entries and resolve conflicts
   update_any       may create new versions of OTHER principals' entries (human reviewers only)
@@ -38,7 +38,7 @@ def P(domains, write=(), **kw) -> Policy:
     return Policy(frozenset(domains), frozenset(write), **kw)
 
 
-INQ, CARDIO, ANY = ("inquiry",), ("cardio",), ("*",)
+INQ, ACAD, ANY = ("inquiry",), ("academic",), ("*",)
 
 POLICIES: dict[str, Policy] = {
     # ---- infrastructure principals
@@ -47,7 +47,7 @@ POLICIES: dict[str, Policy] = {
                  create_problems=True),
     "human_reviewer": P(ANY, {"analysis", "solution", "knowledge"}, arbiter=True, update_any=True),
     "gateway_agent": P(INQ, {"observation"}, read_restricted=True, create_problems=True),
-    "cardio_gateway": P(CARDIO, {"observation"}, create_problems=True),
+    "academic_gateway": P(ACAD, {"observation"}, create_problems=True),
     # ---- UOWD inquiry knowledge sources
     "context_agent": P(INQ, {"observation"}, read_restricted=True),
     "safety_agent": P(INQ, {"observation", "analysis"}, read_restricted=True),
@@ -62,14 +62,14 @@ POLICIES: dict[str, Policy] = {
     "verifier_agent": P(INQ, {"analysis", "request"}, arbiter=True),
     "escalation_agent": P(INQ, {"solution", "analysis"}, read_restricted=True),
     "ticket_status_agent": P(INQ, {"knowledge"}, read_restricted=True),
-    # ---- Reference cardiovascular scenario (Project idea 2, sections 1, 4 and 7)
-    "MonitoringAgent": P(CARDIO, {"observation"}),
-    "RiskAssessmentAgent": P(CARDIO, {"hypothesis"}),
-    "MedicalKnowledgeAgent": P(CARDIO, {"knowledge"}),
-    "DiagnosisAgent": P(CARDIO, {"hypothesis", "analysis", "request"}),
-    "RecommendationAgent": P(CARDIO, {"solution"}),
-    "ClinicalBriefCrew": P(CARDIO, {"analysis"}),       # CrewAI crew (app/agents/frameworks/crew.py)
-    "PatientHistoryAgent": P(CARDIO, {"knowledge"}),   # remote agent written in Node.js (agents_node/)
+    # ---- Academic early warning (students at risk of not progressing)
+    "EngagementMonitorAgent": P(ACAD, {"observation"}),
+    "AcademicRiskAgent": P(ACAD, {"hypothesis"}),
+    "AcademicPolicyAgent": P(ACAD, {"knowledge"}),
+    "AcademicStandingAgent": P(ACAD, {"hypothesis", "analysis", "request"}),   # LangGraph
+    "InterventionAgent": P(ACAD, {"solution"}),
+    "AdvisorBriefCrew": P(ACAD, {"analysis"}),          # CrewAI crew (app/agents/frameworks/crew.py)
+    "StudentRecordAgent": P(ACAD, {"knowledge"}),       # remote agent written in Node.js (agents_node/)
 }
 
 DEPARTMENT_POLICY = P(INQ, {"knowledge", "hypothesis", "request"})

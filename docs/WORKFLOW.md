@@ -3,7 +3,7 @@
 ## 1. Life of a problem
 
 1. **Intake.** A gateway principal creates the problem on the Blackboard (`create_problem`) and posts the first
-   observation: the user's message (`gateway_agent`, restricted) or the patient context (`cardio_gateway`).
+   observation: the user's message (`gateway_agent`, restricted) or the student context (`academic_gateway`).
 2. **Control loop.** The controller runs cycles until the domain's completion criteria are met (below).
 3. **Completion.** The controller accepts the final solution, writes `control/completion` and sets the problem status
    (`solved`, `needs_human`, `needs_input`, `escalated`, `partial` or `unresolved`).
@@ -42,10 +42,10 @@ board itself, not from logs.
 
 | Route | Example | Mechanism |
 |---|---|---|
-| Opportunistic trigger | RiskAssessmentAgent once `vitals` exists | controller -> agent, A2A task |
-| Request for more information | MonitoringAgent fulfils DiagnosisAgent's `vitals_repeat` request | Blackboard request entry -> controller routes to a `provides` agent -> A2A task |
+| Opportunistic trigger | AcademicRiskAgent once `engagement` exists | controller -> agent, A2A task |
+| Request for more information | EngagementMonitorAgent fulfils AcademicStandingAgent's `engagement_update` request | Blackboard request entry -> controller routes to a `provides` agent -> A2A task |
 | Conflict arbitration | verifier_agent resolves a `route.primary_department` conflict | controller -> arbiter, A2A task |
-| Event | DiagnosisAgent on `cardio.vitals.abnormal`; escalation_agent on `safety.alert.urgent` | Pub/Sub delivery -> the agent submits an A2A task to itself (tracked like any task) |
+| Event | AcademicStandingAgent on `academic.engagement.alert`; escalation_agent on `safety.alert.urgent` | Pub/Sub delivery -> the agent submits an A2A task to itself (tracked like any task) |
 
 Routes 1 and 4 can race for the same unit of work; the activation claim (`claim_activation`) guarantees it runs
 once. The console shows the losing attempt as "claim held".
@@ -62,39 +62,40 @@ then **reconsider**: `revise()` creates version *n+1* of their own entry (unchan
 
 `app/blackboard/domains.py`. Checked after every quiet cycle and written to `control/sufficiency`.
 
-| `cardio` | `inquiry` |
+| `academic` | `inquiry` |
 |---|---|
-| observations (vitals) present | request context established |
+| engagement observations present | request context established |
 | risk hypothesis proposed | safety and risk screening completed |
-| clinical knowledge contributed | a final solution or human hand-off decision exists |
-| diagnostic assessment developed | |
+| academic guidance contributed | a final solution or human hand-off decision exists |
+| standing assessment developed | |
 | the assessment says the information is **sufficient** | |
-| recommendation proposed | |
+| intervention proposed | |
 | no unanswered requests | no unanswered requests |
-| conflicts resolved / converged (or escalated in the final recommendation) | conflicts resolved (or escalated in the final hand-off) |
+| conflicts resolved / converged (or escalated in the final intervention) | conflicts resolved (or escalated in the final hand-off) |
 
-Stall handlers: `RecommendationAgent` (cardio) and `escalation_agent` (inquiry) - both produce a safe outcome that
+Stall handlers: `InterventionAgent` (academic) and `escalation_agent` (inquiry) - both produce a safe outcome that
 hands the case to a human.
 
-## 6. Walkthrough: PATIENT-1001 (sections 4 and 7 of the brief)
+## 6. Walkthrough: STUDENT-1001 (academic early warning)
 
-Captured from a real run (single-process mode; times are offsets from problem creation).
+Order of contributions captured from a real run (single-process mode, no LLM).
 
-| t | Cycle / epoch | What happened | Mechanism |
-|---|---|---|---|
-| +0.03 s | c1, e1 | Controller activates **MonitoringAgent** (trigger: patient_context). It writes `vitals` HR 145, BP 150/95, ECG abnormal and publishes `cardio.vitals.abnormal`. | A2A task, Pub/Sub |
-| +0.05 s | - | **DiagnosisAgent wakes up from the event**, delegates `analyze` to **MedicalKnowledgeAgent**, writes a *provisional* assessment and a competing-or-agreeing hypothesis, and **requests `vitals_repeat`**: one reading is not sufficient. | Pub/Sub -> A2A delegation -> Blackboard request |
-| +0.07 s | c2, e1 | **RiskAssessmentAgent** adds hypothesis "Possible cardiovascular abnormality / Further clinical evaluation required" (risk elevated, partial NEWS2 4). | trigger |
-| +0.12 s | c3, e1 | **MedicalKnowledgeAgent** contributes guidance (stage 2 BP range, tachycardia, abnormal wearable ECG needs 12-lead confirmation, repeat measurement after rest...). | trigger |
-| +0.17 s | c4, e1 | Controller routes the open request to **MonitoringAgent** (`provides: vitals_repeat`): repeat reading HR 138, BP 152/96, ECG abnormal, chest discomfort. Request -> fulfilled. | request routing |
-| +0.22 s | c5, e2 | Controller **opens epoch 2** - "new knowledge fulfilled DiagnosisAgent's request". | iteration |
-| +0.22 s .. | c6-c8, e2 | Risk (v2: high, red-flag symptom), Medical Knowledge (v2) and **Diagnosis reconsider (v2: "Potential cardiovascular risk identified / Requires professional clinical review")**. | triggers, versioning |
-| | c9, e2 | **RecommendationAgent**: "Escalate to healthcare professional; review patient measurements and symptoms" (+ emergency advice because of the red flag). | trigger |
-| | c10 | Controller: all criteria met -> accepts the recommendation, writes `completion`, status **solved**. | sufficiency |
+| Cycle / epoch | What happened | Mechanism |
+|---|---|---|
+| c1, e1 | Controller activates **EngagementMonitorAgent** (trigger: student_context). It writes `engagement`: attendance 58%, average mark 44, 2 missing assessments, 1 LMS login, and publishes `academic.engagement.alert`. | A2A task, Pub/Sub |
+| c2, e1 | **AcademicRiskAgent** adds hypothesis "Possible academic risk / Further review by an academic advisor required" (risk high, early-warning score 8). | trigger |
+| (event) | **AcademicStandingAgent wakes up from the event**, delegates `analyze` to **AcademicPolicyAgent**, writes a *provisional* assessment and hypothesis, and **requests `engagement_update`**: one weekly snapshot is not sufficient. | Pub/Sub -> A2A delegation -> Blackboard request |
+| c3, e1 | **AcademicPolicyAgent** contributes guidance (attendance expectations, combined early-warning score, satisfactory progress, online engagement, missing assessments, confirming an early alert). | trigger |
+| c4, e1 | Controller routes the open request to **EngagementMonitorAgent** (`provides: engagement_update`): week 7 checkpoint - attendance 55%, mark 42, 3 missing, no LMS logins; the student told the tutor they feel overwhelmed and are thinking of withdrawing. Request -> fulfilled. | request routing |
+| c5, e2 | Controller **opens epoch 2** - new knowledge fulfilled AcademicStandingAgent's request. | iteration |
+| c6-c8, e2 | Risk (v2), Policy (v2) and **Standing reconsider (v2: "Student at risk of not meeting academic progress requirements / Requires academic advisor review")**. | triggers, versioning |
+| c9, e2 | **InterventionAgent**: refer to the academic advisor, agree a study plan, explain options for the missing work, warm referral to Student Services because of the concern raised; contact within 48 hours. | trigger |
+| c10, e2 | **AdvisorBriefCrew** (CrewAI) writes the SBAR brief for the advisor. | trigger |
+| end | Controller: all criteria met -> accepts the intervention, writes `completion`, status **solved**. | sufficiency |
 
-PATIENT-1002 shows **competing hypotheses**: the Risk agent says *raised* (HR 132 while running), the Diagnosis agent
-proposes *exertional tachycardia* (*not raised*). Both stay on the board as an open conflict; after the repeat reading
-at rest the Risk agent reconsiders and the conflict **converges** - no hypothesis was overwritten.
+STUDENT-1002 shows **competing hypotheses**: the risk agent says *at risk* (attendance 62%), the standing agent says
+the absence was an *approved internship week* (*not at risk*). Both stay on the board as an open conflict; after the
+next checkpoint (attendance 92%) the risk agent reconsiders and the conflict **converges** - nothing was overwritten.
 
 ## 7. Walkthrough: a UOWD enquiry with iteration
 
