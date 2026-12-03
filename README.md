@@ -34,6 +34,7 @@ hypotheses and the final solution - live.
 | [docs/COMPLIANCE_CHECKLIST.md](docs/COMPLIANCE_CHECKLIST.md) | every requirement of the brief mapped to code and tests |
 | [docs/TESTING.md](docs/TESTING.md) | tests, results, manual checks, limitations |
 | [docs/diagrams/](docs/diagrams) | architecture and pipeline diagrams (SVG and PNG) |
+| [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) | screenshots of the website working (student, staff, admin, console) and of the test run |
 | [docs/screenshots/](docs/screenshots) | the console: problem view, problem list, architecture, agents, operations |
 
 ## 1. Prerequisites
