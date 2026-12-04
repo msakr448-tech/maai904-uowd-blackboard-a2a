@@ -15,6 +15,10 @@ opencv-python>=4.8,<5
 scikit-image>=0.22
 pillow>=10.1
 pytesseract>=0.3.10        # also install the Tesseract binary (see README)
+# Face sign-in and document verification dashboard
+cryptography>=42          # encrypted face templates
+pypdfium2>=4.20           # PDF uploads (also installed by pdfplumber)
+reportlab>=4.0            # PDF verification reports
 # Ingest of department source files
 python-docx>=1.1
 openpyxl>=3.1
