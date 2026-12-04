@@ -42,6 +42,7 @@ def seed(force: bool = False) -> None:
         db.execute("INSERT OR IGNORE INTO users(username,uow_username,email,alt_email,full_name,role,department,program,dob,"
                    "password_hash,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                    (un, uow, email, alt, name, role, dep, prog, dob, hash_password(pw), db.now()))
+    _local_test_students()
     if not settings.id_verification:
         return
     for doc_id, typ, holder, sn, award, date in DEMO_DOCS:
@@ -87,3 +88,34 @@ def _write_forensics_template() -> None:
     acc = np.mean([cv2.resize(cv2.cvtColor(cv2.resize(cards.render_certificate(r, style={"width": 900}),
                   (900, 636)), cv2.COLOR_BGR2GRAY), (64, 45)).astype(np.float32) for r in recs], axis=0)
     np.save(vdir / "template_mean.npy", acc)
+
+
+def _local_test_students() -> None:
+    """Optional local test students, never committed: data/demo_faces/students.csv (student_no,name,password) and a
+    photo data/demo_faces/<student_no>.jpg given with the student's consent. The face template is encrypted with this
+    installation's key and recreated when the face engine changes (e.g. after scripts/download_models.py)."""
+    import csv
+    from .services import biometrics as bio
+    folder = settings.data_dir / "demo_faces"
+    roster = folder / "students.csv"
+    if not roster.exists():
+        return
+    for row in csv.DictReader(roster.open(encoding="utf-8")):
+        sn, name, pw = (row.get("student_no") or "").strip(), (row.get("name") or "").strip(), row.get("password") or ""
+        if not sn or not name or not pw:
+            continue
+        if not db.one("SELECT id FROM users WHERE username=?", (sn,)):
+            db.execute("INSERT INTO users(username,email,full_name,role,program,password_hash,created_at) "
+                       "VALUES (?,?,?,?,?,?,?)", (sn, f"{sn}@student.local", name, "student",
+                                                   row.get("program") or "Master of Applied Artificial Intelligence",
+                                                   hash_password(pw), db.now()))
+        u = db.one("SELECT * FROM users WHERE username=?", (sn,))
+        photo = folder / f"{sn}.jpg"
+        t = db.one("SELECT engine FROM biometric_templates WHERE user_id=?", (u["id"],))
+        if not photo.exists() or (t and t["engine"] == bio.engine().engine):
+            continue
+        try:
+            bio.enrol(u["id"], [photo.read_bytes()], consent=True, actor={"id": 0})
+            log.info("face template for local test student %s", sn)
+        except bio.BiometricError as exc:
+            log.warning("face enrolment for %s failed: %s", sn, exc)

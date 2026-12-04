@@ -23,3 +23,6 @@ dist/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# local test students and their photos (personal data, never committed)
+data/demo_faces/
