@@ -231,6 +231,8 @@ Two extra modules share the same database, accounts and agents. The full descrip
    authentication log and locked accounts. After 5 failed attempts an account is locked for 15 minutes; the admin
    can unlock it.
 
+**Adding yourself as a test student:** `python scripts/add_student.py --id <student no> --name "<name>" --password "<password>"`. Then sign in and enrol your face on the Face sign-in page. Your personal data stays in your local database and is never written to the repository.
+
 **Document verification**
 
 1. Sign in as Registry staff, `S10001` / `Staff@12345`, and open **Document verification**.
