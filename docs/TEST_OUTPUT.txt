@@ -80,7 +80,11 @@ tests/test_versioning_concurrency_conflicts.py::test_activation_claim_is_mutuall
 tests/test_versioning_concurrency_conflicts.py::test_competing_hypotheses_are_preserved_and_resolved_explicitly PASSED
 tests/test_versioning_concurrency_conflicts.py::test_conflict_converges_when_an_agent_reconsiders PASSED
 tests/test_versioning_concurrency_conflicts.py::test_audit_log_records_every_action PASSED
-tests/test_vision_and_docs.py::test_signed_qr_roundtrip_on_id_card SKIPPED
-tests/test_vision_and_docs.py::test_document_verdicts_on_samples SKIPPED
-tests/test_vision_and_docs.py::test_otp_flow SKIPPED (Archived biome...)
-======================== 78 passed, 5 skipped in 23.76s ========================
+tests/test_vision_and_docs.py::test_signed_qr_roundtrip_on_id_card PASSED
+tests/test_vision_and_docs.py::test_document_verdicts_on_samples PASSED
+tests/test_vision_and_docs.py::test_otp_flow SKIPPED (Archived accou...)
+tests/test_vision_and_docs.py::test_id_card_check_runs_on_the_blackboard_and_rejects_someone_elses_card PASSED
+tests/test_vision_and_docs.py::test_all_four_sample_certificates_get_the_right_verdict PASSED
+tests/test_vision_and_docs.py::test_students_can_only_check_their_own_card PASSED
+tests/test_vision_and_docs.py::test_card_check_closes_and_live_face_step_opens_a_linked_problem PASSED
+======================== 84 passed, 3 skipped in 35.37s ========================

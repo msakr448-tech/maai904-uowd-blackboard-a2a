@@ -2,7 +2,7 @@
 
 Every A2A call reaches the Blackboard with an AUTHENTICATED caller (see app/a2a/auth.py). The policy decides:
 
-  domains          which problem kinds the principal may see at all  ("inquiry", "academic", "*")
+  domains          which problem kinds the principal may see at all  ("inquiry", "academic", "identity", "document", "*")
   write            which knowledge types it may contribute
   arbiter          may accept/reject OTHER principals' entries and resolve conflicts
   update_any       may create new versions of OTHER principals' entries (human reviewers only)
@@ -39,6 +39,7 @@ def P(domains, write=(), **kw) -> Policy:
 
 
 INQ, ACAD, ANY = ("inquiry",), ("academic",), ("*",)
+IDV, DOC = ("identity",), ("document",)
 
 POLICIES: dict[str, Policy] = {
     # ---- infrastructure principals
@@ -46,7 +47,7 @@ POLICIES: dict[str, Policy] = {
     "console": P(ANY, {"observation", "knowledge", "analysis", "request"}, read_restricted=True, admin=True,
                  create_problems=True),
     "human_reviewer": P(ANY, {"analysis", "solution", "knowledge"}, arbiter=True, update_any=True),
-    "gateway_agent": P(INQ, {"observation"}, read_restricted=True, create_problems=True),
+    "gateway_agent": P(INQ + IDV + DOC, {"observation"}, read_restricted=True, create_problems=True),
     "academic_gateway": P(ACAD, {"observation"}, create_problems=True),
     # ---- UOWD inquiry knowledge sources
     "context_agent": P(INQ, {"observation"}, read_restricted=True),
@@ -70,6 +71,15 @@ POLICIES: dict[str, Policy] = {
     "InterventionAgent": P(ACAD, {"solution"}),
     "AdvisorBriefCrew": P(ACAD, {"analysis"}),          # CrewAI crew (app/agents/frameworks/crew.py)
     "StudentRecordAgent": P(ACAD, {"knowledge"}),       # remote agent written in Node.js (agents_node/)
+    # ---- ID-card and document verification (app/agents/vision.py, workflows.py)
+    "ocr_agent": P(IDV + DOC, {"observation"}, read_restricted=True),
+    "liveness_agent": P(IDV, {"analysis"}, read_restricted=True),
+    "face_match_agent": P(IDV, {"analysis"}, read_restricted=True),
+    "id_verification_agent": P(IDV, {"solution"}, read_restricted=True),
+    "forensics_agent": P(DOC, {"analysis"}),
+    "registry_records_agent": P(DOC, {"analysis"}),
+    "vlm_agent": P(DOC, {"analysis"}),
+    "document_verification_agent": P(DOC, {"solution"}),
 }
 
 DEPARTMENT_POLICY = P(INQ, {"knowledge", "hypothesis", "request"})

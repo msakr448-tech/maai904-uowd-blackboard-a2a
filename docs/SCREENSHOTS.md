@@ -47,5 +47,10 @@ model) by logging in with the demo accounts and using the pages as a user would.
 | 22 | [Test list, part 1](screenshots/walkthrough/22-tests-list-part1.png) | Every test and its result |
 | 23 | [Test list, part 2](screenshots/walkthrough/23-tests-list-part2.png) | Every test and its result |
 
-The five skipped tests are three archived biometric-login features (switched off) and two checks that need the
+The five skipped tests at the time were three archived biometric-login features (switched off) and two checks that need the
 optional LangGraph and CrewAI packages; GitHub Actions installs those and runs them in its `frameworks` job.
+
+## 5. ID card and certificate verification
+
+Added later; 14 screenshots with results in [VERIFICATION.md](VERIFICATION.md) (files in
+[screenshots/verification/](screenshots/verification)). Since then the suite is 84 passed, 3 skipped.

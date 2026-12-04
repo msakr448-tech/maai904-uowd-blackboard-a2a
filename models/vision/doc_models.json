@@ -1,0 +1,46 @@
+{
+  "threshold": 0.5,
+  "trained_at": "2026-12-04T12:00:20Z",
+  "samples": 360,
+  "features": [
+    "ela_mean",
+    "ela_std",
+    "ela_p99",
+    "ela_block_cv",
+    "ela_block_maxratio",
+    "noise_block_cv",
+    "noise_block_maxratio",
+    "sharp_block_cv",
+    "copy_move_ratio",
+    "copy_move_count",
+    "sat_mean",
+    "sat_std",
+    "edge_density",
+    "template_corr",
+    "aspect",
+    "white_ratio",
+    "tpl_inliers",
+    "tpl_block_max",
+    "tpl_block_p99",
+    "tpl_block_ratio",
+    "tpl_anomalous_frac",
+    "tpl_top5",
+    "var_bg_shift",
+    "var_stroke_ratio",
+    "var_edge_step",
+    "fixed_bg_step"
+  ],
+  "model": "RandomForestClassifier(300)",
+  "held_out": {
+    "accuracy": 0.9222,
+    "by_kind": {
+      "genuine": 1.0,
+      "edited": 0.6,
+      "copy_move": 0.9333333333333333,
+      "fake_template": 1.0
+    },
+    "genuine_recall": 1.0,
+    "tampered_recall": 0.8444
+  },
+  "data": "synthetic certificates (genuine, edited text, copy-move, fake template) with scan variation"
+}

@@ -10,6 +10,7 @@ jobs:
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4          # for the Node.js agent in the multi-process test
         with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr   # ID card / certificate text recognition
       - run: pip install -r requirements.txt
       - name: Tests (Blackboard, A2A, Pub/Sub, controller, agents, multi-process deployment, web APIs)
         run: python -m pytest -q tests
@@ -24,6 +25,7 @@ jobs:
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
       - run: pip install -r requirements.txt -r requirements-frameworks.txt
       - name: Full suite with the real LangGraph graph and CrewAI crew definitions
         run: python -m pytest -q tests -rs

@@ -5,6 +5,8 @@ Controller checks after every cycle, which agent to call when the society stalls
 derived. Two domains are registered:
   inquiry  UOWD SmartAssist - university support enquiries (the application of this project)
   academic academic early-warning - spotting students at risk of not progressing (the brief's iterative pattern)
+  identity student / staff ID-card verification (signed QR, OCR, live face check)
+  document certificate verification (registry signature, OCR, forensics)
 """
 from __future__ import annotations
 
@@ -104,7 +106,28 @@ ACADEMIC = DomainSpec(
     allow_open_conflicts_when=lambda final: bool(final) and final["data"].get("escalate_to_advisor", False),
 )
 
-DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, ACADEMIC)}
+IDENTITY = DomainSpec(
+    kind="identity", title="ID card verification",
+    description="ID-card image -> OCR and signed-QR check -> (optional) live face check -> verified / not verified.",
+    criteria=[Criterion("ID card read (text and signed QR) or a face-check decision", check=lambda st: (
+        bool(st["live"].get("id_card_ocr") or st.get("final")),
+        "card read by ocr_agent" if st["live"].get("id_card_ocr") else
+        ("face-check decision exists" if st.get("final") else "card not read yet")))],
+    final_topic="final",
+    final_status=lambda final, state: "solved" if final or state["live"].get("id_card_ocr") else "unresolved",
+)
+
+DOCUMENT = DomainSpec(
+    kind="document", title="Document verification",
+    description="Certificate image -> OCR and QR -> registry signature check + forensics -> VALID / SUSPICIOUS / INVALID.",
+    criteria=[Criterion("Document read (text and QR)", "observation", "document_ocr"),
+              Criterion("Checked against the issuing registry", "analysis", "registry_match"),
+              Criterion("Image forensics completed", "analysis", "forensics"),
+              Criterion("A verdict exists", "solution", "final")],
+    final_topic="final", final_status=lambda final, state: "solved" if final else "unresolved",
+)
+
+DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, ACADEMIC, IDENTITY, DOCUMENT)}
 
 
 def spec(kind: str) -> DomainSpec:

@@ -17,7 +17,12 @@ def test_simple_pages_and_disabled_identity_endpoints():
         if not settings.legacy_features:
             assert c.post('/api/auth/face-login',json={}).status_code in (404,405)
             from app.a2a.server import REGISTRY
-            assert REGISTRY.get('face_match_agent') is None and REGISTRY.get('supervisor_agent') is not None
+            assert REGISTRY.get('supervisor_agent') is not None
+            assert c.post('/api/recovery/start', json={}).status_code in (404, 405)       # account recovery stays off
+            assert REGISTRY.get('account_recovery_agent') is None and REGISTRY.get('fee_plan_agent') is None
+            # ID-card and document verification is part of the system (VERIFICATION_FEATURES, on by default)
+            assert (REGISTRY.get('face_match_agent') is not None) == settings.id_verification
+            assert (REGISTRY.get('document_verification_agent') is not None) == settings.id_verification
         assert c.get('/api/staff/knowledge').status_code==403
         assert c.get('/api/technical/model').status_code==403
         assert c.post('/api/auth/login',json={'username':'A00001','password':'Admin@12345'}).status_code==200

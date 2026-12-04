@@ -56,7 +56,22 @@ official policy; the output is always a recommendation for an advisor, never an 
 | **verifier_agent** | analysis + **arbiter** | trigger: `answer_draft` present, `grounding` absent this epoch; arbiter for `route.*` and `answer:*` conflicts | analysis `grounding`, hypothesis `evidence_route`, **requests** `query_variant` / `answer_draft`; accepts/rejects entries | citation, audience, freshness, contact and textual-support checks | rejects unsupported LLM drafts (kept on the board), escalates conflicting official answers to staff, accepts the evidence-backed route hypothesis |
 | **escalation_agent** | recommendation | trigger: grounding or handoff_intent, no open requests (each epoch); **Pub/Sub `safety.alert.urgent`**; stall handler | solution `final`, solution `urgent_ticket` | decision policy (answer, direct FAQ, merged answer, live hand-off, risk hand-off, conflict hand-off, ticket raise, referral, refusal) | raises tickets through the case service; publishes `gap.detected` |
 
-## C. Infrastructure and observers
+## C. ID card and certificate verification (`identity`, `document`; `app/agents/vision.py`, `workflows.py`)
+
+| Agent | Role | Activated by | Writes | Tools / logic |
+|---|---|---|---|---|
+| **ocr_agent** | observation | `id_card_image` or `document_image` on the board | `id_card_ocr` / `document_ocr` (number, name, QR, signature check) | Tesseract OCR, OpenCV QR, HMAC signature check |
+| **registry_records_agent** | assessment | `document_ocr` present | `registry_match` (record found, signature valid, name / award similarity) | lookup in the Registry's signed issued-documents records |
+| **forensics_agent** | assessment | `document_image` present | `forensics` (document type, tamper probability, signals) | random-forest classifier on image-forensics features (`scripts/train_doc_models.py`), rule-based fallback |
+| **vlm_agent** | assessment | `document_image` present | `vlm_opinion` | optional local vision-language model (Ollama); reports "not installed" otherwise |
+| **document_verification_agent** | solution | `forensics` and `registry_match` present | `final` (VALID / SUSPICIOUS / INVALID, evidence) and a Registry review case when not VALID | decision rules: the Registry signature is authoritative, forensics is advisory |
+| **liveness_agent** | assessment | `live_frames` present | `liveness` | head-turn challenge, motion and single-face checks (needs face models) |
+| **face_match_agent** | assessment | `liveness` present | `face_match` | SFace embeddings (or fallback) live vs card vs registry photo |
+| **id_verification_agent** | solution | `liveness` or `face_match` present | `final` (verified or not, reasons) | combines card, liveness and face match |
+
+Details, results and limits: [VERIFICATION.md](VERIFICATION.md).
+
+## D. Infrastructure and observers
 
 | Agent | What it does |
 |---|---|
@@ -65,17 +80,17 @@ official policy; the output is always a recommendation for an advisor, never an 
 | **telemetry_agent** | Pub/Sub subscriber to `*`: per-topic counters for observability |
 | **notification_agent** | (archived features only) e-mail notifications on ticket events |
 
-## D. Principals that are not knowledge sources
+## E. Principals that are not knowledge sources
 
 | Principal | Used by | Rights |
 |---|---|---|
 | `controller` | the Blackboard Controller | all domains, control entries, arbiter, problem status |
-| `gateway_agent` | SmartAssist chat intake | create inquiry problems, write the (restricted) user message |
+| `gateway_agent` | SmartAssist chat intake and the Verification page | create inquiry, identity and document problems; write the (restricted) user message and uploaded images |
 | `academic_gateway` | early-warning intake | create academic problems, write the student context |
 | `console` | Blackboard console / operations playground | read everything, create problems, post requests and observations |
 | `human_reviewer` | console conflict resolution | arbiter, may version any entry |
 
-## E. Adding an agent
+## F. Adding an agent
 
 1. Subclass `KnowledgeSource`, set `name`, `domains`, `trigger` (or `provides` / `subscribes`), `skills`, and implement
    `activate()` (and `fulfil()` / `arbitrate()` / `on_event()` if needed).

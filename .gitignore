@@ -15,7 +15,11 @@ dist/
 *.db
 *.db-wal
 *.db-shm
-/models/
+/models/*
+!/models/vision/
+/models/vision/*
+!/models/vision/doc_forensics.joblib
+!/models/vision/doc_models.json
 node_modules/
 .DS_Store
 Thumbs.db

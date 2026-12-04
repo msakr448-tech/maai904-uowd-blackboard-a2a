@@ -32,6 +32,7 @@ def _card(title: str, summary: str, href: str, label: str, icon: str = "shield")
 # ===================================================================================== identity decision
 class IdentityVerificationAgent(KnowledgeSource):
     name = "id_verification_agent"
+    domains = ("identity",)
     description = "Decides whether a person is who they claim to be: ID-card OCR/QR + liveness + 3-way face match."
     role = "solution"
     priority = 30
@@ -83,6 +84,7 @@ class IdentityVerificationAgent(KnowledgeSource):
 # ===================================================================================== document decision
 class DocumentVerificationAgent(KnowledgeSource):
     name = "document_verification_agent"
+    domains = ("document",)
     description = "Final verdict on an uploaded degree/transcript: registry record + signature + forensics + VLM."
     role = "solution"
     priority = 30

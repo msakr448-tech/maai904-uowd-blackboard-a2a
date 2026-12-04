@@ -37,13 +37,15 @@ def build() -> None:
     # ---- Pub/Sub observers
     for cls in (workflows.TicketStatusAgent, observers.KnowledgeGapAgent, observers.TelemetryAgent):
         REGISTRY.register(cls())
-    if settings.legacy_features:  # archived biometric / document modules (not part of the upgraded architecture)
-        from . import campus, vision
+    if settings.id_verification:  # ID-card and document verification (identity / document problems)
+        from . import vision
+        for cls in (vision.OCRAgent, vision.LivenessAgent, vision.FaceMatchAgent, workflows.IdentityVerificationAgent,
+                    vision.ForensicsAgent, vision.RegistryRecordsAgent, vision.VLMAgent, workflows.DocumentVerificationAgent):
+            REGISTRY.register(cls())
+    if settings.legacy_features:  # other archived modules (not part of the upgraded architecture)
+        from . import campus
         for cls in (workflows.AccountRecoveryAgent, workflows.IdentityCardAgent, workflows.DocumentIntentAgent,
                     workflows.AppointmentAgent, campus.FeePlanAgent, campus.TimetableAgent, campus.DocumentRequestAgent,
-                    campus.LostFoundAgent, campus.EligibilityAgent, campus.VisaChecklistAgent, vision.OCRAgent,
-                    vision.LivenessAgent, vision.FaceMatchAgent, workflows.IdentityVerificationAgent,
-                    vision.ForensicsAgent, vision.RegistryRecordsAgent, vision.VLMAgent, workflows.DocumentVerificationAgent,
-                    observers.NotificationAgent):
+                    campus.LostFoundAgent, campus.EligibilityAgent, campus.VisaChecklistAgent, observers.NotificationAgent):
             REGISTRY.register(cls())
     _built = True

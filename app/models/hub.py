@@ -73,7 +73,7 @@ class ModelHub:
             self._kb = None
             self._router = None
         from ..config import settings
-        if settings.legacy_features:
+        if settings.id_verification:
             from .vision import forensics
             forensics.reload()
 

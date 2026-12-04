@@ -15,6 +15,9 @@ It solves two kinds of problems on the same platform:
   missing work and online-learning activity, and recommending an intervention for their academic advisor. It follows
   the iterative pattern of the brief: observe, hypothesise, add knowledge, assess, ask for more information when it is
   not enough, reconsider, recommend.
+* **ID card and certificate verification** - checks a student or staff ID card (signed QR code + text recognition)
+  and UOWD degree certificates (Registry signature + image forensics), sending anything doubtful to the Registry.
+  See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 The **Blackboard console** (`/console.html`) shows what happens inside: the board itself, every contribution with its
 provenance and version history, the controller's decisions cycle by cycle, A2A tasks, Pub/Sub events, competing
@@ -34,12 +37,15 @@ hypotheses and the final solution - live.
 | [docs/COMPLIANCE_CHECKLIST.md](docs/COMPLIANCE_CHECKLIST.md) | every requirement of the brief mapped to code and tests |
 | [docs/TESTING.md](docs/TESTING.md) | tests, results, manual checks, limitations |
 | [docs/diagrams/](docs/diagrams) | architecture and pipeline diagrams (SVG and PNG) |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | ID card and certificate verification: how it works, results with screenshots, what does not work yet |
 | [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) | screenshots of the website working (student, staff, admin, console) and of the test run |
 | [docs/screenshots/](docs/screenshots) | the console: problem view, problem list, architecture, agents, operations |
 
 ## 1. Prerequisites
 
 * Python 3.11 (recommended; 3.10-3.13 work). VS Code and a browser.
+* For ID card and certificate verification: [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) (Windows
+  installer; add it to PATH). Optional for the live face check: `python scripts/download_models.py` once, and a webcam.
 * Optional: [Ollama](https://ollama.com/download) for the local language model. Every agent has a deterministic
   fallback, so the system runs completely without it.
 * Optional: [Node.js](https://nodejs.org) 18+ for the Node.js agent in the split deployment.
@@ -214,7 +220,7 @@ From a terminal you can also run a section-3 style exchange as an external A2A c
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Expected: `78 passed, 5 skipped` (three skipped tests cover the archived biometric features; two check the real LangGraph
+Expected: `84 passed, 3 skipped` (one skipped test covers the archived account-recovery feature; two check the real LangGraph
 and CrewAI libraries and run when `requirements-frameworks.txt` is installed - GitHub Actions runs them in a separate job). The suite includes a
 full distributed test that starts the broker, the Blackboard server, the Node.js agent (if installed) and the agents
 host as separate processes. Stop any running servers first only if they use the same ports as your `.env` (the tests
@@ -255,6 +261,7 @@ All settings come from `.env` or environment variables; see `.env.example`.
 | `A2A_REMOTE_AGENTS` | empty | `name=url,...` agents in other processes or languages |
 | `A2A_MODE`, `A2A_BASE` | `inproc` | send A2A calls to local agents over HTTP too (`http`) |
 | `BB_MAX_CYCLES`, `BB_MAX_EPOCHS`, `BB_CONTROLLER_TIMEOUT`, `BB_QUIESCENCE_MS`, `A2A_TASK_TIMEOUT` | 40, 3, 180 s, 350 ms, 120 s | controller budgets |
+| `VERIFICATION_FEATURES` | `true` | ID card and certificate verification (Verification page, 8 agents) |
 | `CONSOLE_PUBLIC` | `false` | console without login (private demo machines only) |
 | `LOG_LEVEL` | `INFO` | Python logging level |
 
@@ -268,3 +275,5 @@ All settings come from `.env` or environment variables; see `.env.example`.
 * Docker Compose files are provided but were not run in the packaging environment; the same topology is verified by
   `scripts/run_split.py` and the multi-process test.
 * The knowledge base is the project's curated FAQ data, not live university policy.
+* The live face check needs face models downloaded with `scripts/download_models.py` and a webcam; it has no web page
+  yet. ID card and certificate checks work without them. See [docs/VERIFICATION.md](docs/VERIFICATION.md).

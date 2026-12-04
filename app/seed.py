@@ -42,14 +42,16 @@ def seed(force: bool = False) -> None:
         db.execute("INSERT OR IGNORE INTO users(username,uow_username,email,alt_email,full_name,role,department,program,dob,"
                    "password_hash,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                    (un, uow, email, alt, name, role, dep, prog, dob, hash_password(pw), db.now()))
-    if (existing and not force) or not settings.legacy_features:
+    if not settings.id_verification:
         return
     for doc_id, typ, holder, sn, award, date in DEMO_DOCS:
         sig = signing.sign(doc_id, sn, holder, award, date)
         db.execute("INSERT OR IGNORE INTO issued_documents(doc_id,doc_type,holder_name,student_number,award,conferral_date,"
                    "signature,status,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
                    (doc_id, typ, holder, sn, award, date, sig, "valid", db.now()))
-    make_samples()
+    if force or not (settings.runtime_dir / "samples" / "4_fake_template.jpg").exists() \
+            or not (settings.models_dir / "vision" / "template_mean.npy").exists():
+        make_samples()
     log.info("demo data seeded")
 
 

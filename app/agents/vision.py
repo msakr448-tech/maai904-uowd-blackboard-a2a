@@ -51,6 +51,7 @@ def emb_unpack(d: dict | str | None, engine: str) -> np.ndarray | None:
 # ===================================================================================== OCR
 class OCRAgent(KnowledgeSource):
     name = "ocr_agent"
+    domains = ("identity", "document")
     description = "Reads student ID cards and academic documents: text (Tesseract), QR codes and the card photo."
     role = "observation"
     priority = 10
@@ -100,6 +101,7 @@ class OCRAgent(KnowledgeSource):
 # ===================================================================================== liveness
 class LivenessAgent(KnowledgeSource):
     name = "liveness_agent"
+    domains = ("identity",)
     description = "Active liveness detection on live-camera frames: head-turn challenge, motion and single-face checks."
     role = "assessment"
     priority = 10
@@ -120,6 +122,7 @@ class LivenessAgent(KnowledgeSource):
 # ===================================================================================== face match
 class FaceMatchAgent(KnowledgeSource):
     name = "face_match_agent"
+    domains = ("identity",)
     description = "Compares the live face with the ID-card photo and the registry photo on file."
     role = "assessment"
     priority = 20
@@ -160,13 +163,14 @@ class FaceMatchAgent(KnowledgeSource):
 # ===================================================================================== forensics
 class ForensicsAgent(KnowledgeSource):
     name = "forensics_agent"
+    domains = ("document",)
     description = "Classifies the document type and estimates tampering probability from image-forensics features."
     role = "assessment"
     priority = 10
     trigger = {"kinds": ["document"], "requires": ["document_image"], "absent": ["forensics"], "epoch_scoped": False}
     skills = [skill("forensics", "Document forensics", "ELA, noise, copy-move, template features + trained classifier",
                     ["vision", "forgery"])]
-    uses_models = ["doc_type classifier (HOG + LR)", "doc_forensics classifier (gradient boosting)"]
+    uses_models = ["doc_forensics classifier (random forest, scripts/train_doc_models.py; rule-based fallback)", "document-type heuristic"]
 
     def activate(self, pid: str, epoch: int) -> dict:
         img = load(self.data(pid, "document_image")["path"])
@@ -201,6 +205,7 @@ class ForensicsAgent(KnowledgeSource):
 # ===================================================================================== registry records
 class RegistryRecordsAgent(KnowledgeSource):
     name = "registry_records_agent"
+    domains = ("document",)
     description = "Checks a document's verification code / QR against the Registry's issued-documents records."
     role = "assessment"
     priority = 20
@@ -246,6 +251,7 @@ class RegistryRecordsAgent(KnowledgeSource):
 # ===================================================================================== VLM second opinion
 class VLMAgent(KnowledgeSource):
     name = "vlm_agent"
+    domains = ("document",)
     description = "Optional vision-language model second opinion on a document (runs only when a local VLM is installed)."
     role = "assessment"
     priority = 15

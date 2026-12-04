@@ -47,6 +47,10 @@ function summarize(e) {
   if (t === 'grounding') return d.passed ? 'passed all checks' : `failed: ${(d.issues || []).map(i => ISSUES[i] || label(i)).join(', ')}`;
   if (t === 'supervisor_plan') return (d.tasks || []).map(x => `${x.id} → ${label(x.agent)}`).join('; ');
   if (t === 'supervisor_join') return (d.tasks || []).map(x => `${x.task}: ${x.verified_evidence ? 'verified' : 'missing'}`).join(', ');
+  if (t === 'final' && d.verdict) return `${d.verdict}: ${(d.evidence || []).slice(0, 2).join('; ')}`;
+  if (t === 'final' && d.verified !== undefined) return `${d.verified ? 'Verified' : 'Not verified'}: ${(d.reasons || []).slice(0, 2).join('; ')}`;
+  if (t === 'id_card_ocr') return `Number ${d.student_number || '?'}, ${d.name || '?'}, QR ${d.qr_valid ? 'valid' : 'not valid'}`;
+  if (t === 'id_card_image') return `Card image for ${d.claimed_user?.username || '?'} (${d.purpose || 'verify'})`;
   if (t === 'final') return `${label(d.decision?.kind)}: ${d.answer}`;
   if (t === 'risk_hypothesis') return `${d.summary} (${d.risk_level}, early-warning score ${d.ews})`;
   if (t === 'policy_knowledge') return (d.guidance || []).map(g => g.title).join('; ');
@@ -108,7 +112,7 @@ function problemList() {
   return `<div class="plist">${S.problems.map(p => `<a href="#/problem/${enc(p.problem_id)}" ${p.problem_id === S.pid ? 'aria-current="page" style="background:#eef3ee"' : ''}>
     <span class="t"><span class="id">${esc(p.problem_id)}</span><span class="status ${esc(p.status)}">${p.running ? 'solving' : label(p.status)}</span></span>
     <span class="title">${esc(p.title || p.summary)}</span>
-    <span class="kind">${p.kind === 'academic' ? 'Academic early warning' : 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
+    <span class="kind">${({academic: 'Academic early warning', identity: 'ID card check', document: 'Certificate check'})[p.kind] || 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
 }
 async function showProblems() {
   try { await loadProblems(); } catch (x) { main.innerHTML = `<div class="error">${esc(x.message)}</div>`; return; }
@@ -120,7 +124,7 @@ async function showProblems() {
 }
 function filters() {
   return `<div class="filters"><select id="fkind" aria-label="Filter by domain"><option value="">All domains</option>
-    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="academic" ${S.kindFilter === 'academic' ? 'selected' : ''}>Academic early warning</option></select>
+    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="academic" ${S.kindFilter === 'academic' ? 'selected' : ''}>Academic early warning</option><option value="identity" ${S.kindFilter === 'identity' ? 'selected' : ''}>ID card checks</option><option value="document" ${S.kindFilter === 'document' ? 'selected' : ''}>Certificate checks</option></select>
     <select id="fstatus" aria-label="Filter by status"><option value="">Any status</option>${['solving', 'solved', 'needs_human', 'needs_input', 'escalated', 'partial', 'unresolved'].map(s => `<option value="${s}" ${S.statusFilter === s ? 'selected' : ''}>${label(s)}</option>`).join('')}</select></div>`;
 }
 function bindFilters() {
@@ -260,8 +264,11 @@ function controlLine(c) {
   return c.topic;
 }
 function finalPanel(final, p, running) {
+  if (!final && p.kind === 'identity') { return `<div class="final"><h2>ID card checked</h2><p class="muted" style="margin:4px 0 0">The OCR agent read the card and checked its signed QR code (see the observation below). A live face check, when used, runs as a separate linked problem.</p></div>`; }
   if (!final) return `<div class="final pending"><h2>${running ? 'Working on it' : 'No final solution'}</h2><p class="muted" style="margin:4px 0 0">${running ? 'Agents are contributing to the Blackboard. This view updates as events arrive.' : 'The controller closed this problem without a final solution.'}</p></div>`;
   const d = final.data;
+  if (p.kind === 'document' && d.verdict) return `<div class="final"><h2>${esc(d.verdict)}</h2><p>${esc(d.next_step || '')}</p><ul>${(d.evidence || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="fmeta">${d.ticket ? `Registry review case ${esc(d.ticket)} raised. ` : ''}Proposed by ${esc(final.source_agent)}, ${label(final.status)}${final.status_by ? ' by ' + esc(final.status_by) : ''}.</div></div>`;
+  if (p.kind === 'identity' && d.verified !== undefined) return `<div class="final"><h2>${d.verified ? 'Identity verified' : 'Identity not verified'}</h2><ul>${(d.reasons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="fmeta">Proposed by ${esc(final.source_agent)}, ${label(final.status)}.</div></div>`;
   if (p.kind === 'academic') return `<div class="final"><h2>${esc(d.headline)}</h2>
     <ul>${(d.actions || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
     <div class="fmeta">Urgency: ${esc(d.urgency)}. Based on: ${esc(d.based_on || '-')}. ${esc(d.disclaimer || '')}<br>Proposed by ${esc(final.source_agent)}, ${label(final.status)}${final.status_by ? ' by ' + esc(final.status_by) : ''}.</div></div>`;
@@ -405,9 +412,9 @@ function versionsHTML(vs) {
 /* ------------------------------------------------------------------ agents */
 async function showAgents() {
   const d = await api('/api/console/agents');
-  const groups = {academic: [], inquiry: [], infra: []};
+  const groups = {academic: [], inquiry: [], verify: [], infra: []};
   d.agents.forEach(a => { const xb = a.card['x-blackboard'] || {}; const dom = (xb.domains || [])[0];
-    (dom === 'academic' ? groups.academic : dom === 'inquiry' && xb.role !== 'observer' ? groups.inquiry : groups.infra).push(a); });
+    (dom === 'academic' ? groups.academic : (dom === 'identity' || dom === 'document') ? groups.verify : dom === 'inquiry' && xb.role !== 'observer' ? groups.inquiry : groups.infra).push(a); });
   const trig = t => { if (!t || !Object.keys(t).length) return 'none (activated by requests, events or delegation)';
     const p = []; if (t.requires) p.push('requires ' + t.requires.join(', ')); if (t.absent) p.push('absent ' + t.absent.join(', '));
     if (t.contains) [].concat(t.contains).forEach(c => p.push(`${c.topic}.${c.path} ∈ ${JSON.stringify(c.value)}`)); if (t.no_open_requests) p.push('no open requests');
@@ -426,6 +433,7 @@ async function showAgents() {
     trigger, provides and arbitration metadata published in those cards - the same way for local agents and agents running in other processes.</p></div></div>
     <h2 class="group-h">UOWD SmartAssist knowledge sources</h2><div class="agrid">${groups.inquiry.map(cardH).join('')}</div>
     <h2 class="group-h">Academic early warning</h2><div class="agrid">${groups.academic.map(cardH).join('')}</div>
+    <h2 class="group-h">ID card and certificate verification</h2><div class="agrid">${groups.verify.map(cardH).join('')}</div>
     <h2 class="group-h">Blackboard server and Pub/Sub observers</h2><div class="agrid">${groups.infra.map(cardH).join('')}</div>
     <h2 class="group-h">Pub/Sub subscriptions</h2><table><thead><tr><th>Subscriber</th><th>Pattern</th><th>Delivered</th><th>Failed</th></tr></thead><tbody>
     ${d.subscriptions.map(s => `<tr><td>${esc(s.subscriber)}</td><td class="mono">${esc(s.pattern)}</td><td>${s.delivered ?? '-'}</td><td class="${s.failed ? 'bad' : ''}">${s.failed ?? '-'}</td></tr>`).join('')}</tbody></table>`;

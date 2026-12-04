@@ -93,6 +93,12 @@ class Settings:
     router_confidence_threshold = env_float("ROUTER_THRESHOLD", 0.30)
 
     legacy_features = env_bool("LEGACY_FEATURES", False)
+    # ID-card and document verification (card QR/OCR, live face check, certificate forensics) on the Blackboard
+    verification_features = env_bool("VERIFICATION_FEATURES", True)
+
+    @property
+    def id_verification(self) -> bool:
+        return self.legacy_features or self.verification_features
 
     # ---- Identity verification -------------------------------------------------
     face_match_threshold = env_float("FACE_MATCH_THRESHOLD", 0.363)   # SFace cosine (OpenCV zoo recommended)

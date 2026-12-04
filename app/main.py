@@ -360,6 +360,11 @@ async def identity_start(request: Request):
     b = await body(request)
     u = current_user(request)
     claimed = None
+    if not settings.legacy_features:   # signed-in only; students may check only their own card, staff/admin any card
+        if not u:
+            return err("Sign in required", 401)
+        if b.get("username") and b["username"].strip() != u["username"] and u["role"] not in ("staff", "admin"):
+            return err("You can only verify your own ID card.", 403)
     if b.get("username"):
         claimed = db.one("SELECT * FROM users WHERE username=?", (b["username"].strip(),))
     elif u:
@@ -885,7 +890,7 @@ async def lifespan(app):
 
 # Removed demo-only identity/document/recovery features from the default public API.
 if not settings.legacy_features:
-    disabled = ("/api/identity/", "/api/recovery/", "/api/documents/", "/api/appointments")
+    disabled = ("/api/recovery/", "/api/appointments") + (() if settings.id_verification else ("/api/identity/", "/api/documents/"))
     routes = [r for r in routes if not (getattr(r, "path", "").startswith(disabled) or getattr(r, "path", "") == "/api/auth/face-login")]
 
 app = Starlette(routes=routes, middleware=[Middleware(GZipMiddleware, minimum_size=1000)], lifespan=lifespan)

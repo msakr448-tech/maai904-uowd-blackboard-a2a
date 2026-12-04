@@ -105,8 +105,18 @@ def identity_start(claimed: dict, purpose: str, card_image: bytes | str) -> dict
 def identity_live(vid: str, frames: dict[str, list[str]], *, claimed: dict | None = None, purpose: str | None = None) -> dict:
     v = db.one("SELECT * FROM verifications WHERE id=?", (vid,)) if vid else None
     if v:
-        pid = db.loads(v["steps"], {}).get("problem_id")
-        steps = {"problem_id": pid}
+        # the card check is its own (closed) problem; the face check is a new, linked problem that re-reads the card
+        card_pid = db.loads(v["steps"], {}).get("problem_id")
+        card = next((e["data"] for e in _bb("read_blackboard", problem_id=card_pid, topic="id_card_image")["entries"]), None) \
+            if card_pid else None
+        u0 = db.one("SELECT * FROM users WHERE id=?", (v["user_id"],))
+        pid = _bb("create_problem", kind="identity", audience="student", owner_user_id=v["user_id"],
+                  summary=f"live face check ({v['purpose']}) for {u0['username']}",
+                  metadata={"card_check_problem": card_pid})["problem_id"]
+        if card:
+            _bb("write_blackboard", problem_id=pid, knowledge_type="observation", topic="id_card_image", data=card)
+        steps = {"problem_id": pid, "card_problem_id": card_pid}
+        db.execute("UPDATE verifications SET steps=?, updated_at=? WHERE id=?", (db.dumps(steps), db.now(), vid))
     else:  # face-only (login) journey
         vid = "VER-" + uuid.uuid4().hex[:10].upper()
         pid = _bb("create_problem", kind="identity", audience="student", owner_user_id=claimed["id"],

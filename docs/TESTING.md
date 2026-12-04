@@ -7,9 +7,11 @@
 python -m pytest -q                                # macOS / Linux
 ```
 
-Result in the packaging environment (Linux, Python 3.13, no Ollama): **78 passed, 5 skipped** in about 23 s, three
-consecutive runs. Full list: [TEST_OUTPUT.txt](TEST_OUTPUT.txt). The 3 skipped tests belong to the archived biometric
-and document features (`LEGACY_FEATURES=false`), exactly as in the original project.
+Result in the packaging environment (Linux, Python 3.13, no Ollama): **84 passed, 3 skipped** in about 35 s.
+Full list: [TEST_OUTPUT.txt](TEST_OUTPUT.txt). One skipped test belongs to the archived account-recovery feature
+(`LEGACY_FEATURES=false`); two check the real LangGraph and CrewAI libraries and run in the GitHub Actions job that
+installs them. ID card and certificate verification is tested in `test_vision_and_docs.py` (see
+[VERIFICATION.md](VERIFICATION.md)).
 
 | File | What it proves |
 |---|---|
