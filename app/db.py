@@ -161,6 +161,34 @@ CREATE TABLE IF NOT EXISTS ps_events (
   problem_id TEXT, ts REAL
 );
 CREATE INDEX IF NOT EXISTS ix_ps_events_problem ON ps_events(problem_id);
+-- ===================== BIOMETRIC SIGN-IN =====================
+CREATE TABLE IF NOT EXISTS biometric_templates (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  engine TEXT NOT NULL,                   -- embedding model that produced the template (yunet+sface / fallback)
+  template_enc TEXT NOT NULL,             -- Fernet-encrypted embedding; raw face images are not kept
+  samples INTEGER, quality TEXT,          -- number of enrolment images averaged, quality report (JSON)
+  consent_at REAL NOT NULL, consent_text TEXT,
+  enrolled_by INTEGER, created_at REAL, updated_at REAL, expires_at REAL
+);
+CREATE TABLE IF NOT EXISTS auth_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, username TEXT, user_id INTEGER, method TEXT, success INTEGER,
+  score REAL, threshold REAL, liveness INTEGER, engine TEXT, reason TEXT, ip TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_auth_log_user ON auth_log(username, ts);
+CREATE TABLE IF NOT EXISTS biometric_audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, actor_id INTEGER, user_id INTEGER, action TEXT, note TEXT
+);
+-- ===================== DOCUMENT VERIFICATION DASHBOARD =====================
+CREATE TABLE IF NOT EXISTS doc_submissions (
+  id TEXT PRIMARY KEY, submitted_by INTEGER REFERENCES users(id), filename TEXT, mime TEXT, sha256 TEXT, pages INTEGER,
+  metadata TEXT, problem_id TEXT, result TEXT, label TEXT, confidence REAL,
+  status TEXT DEFAULT 'awaiting_review',  -- awaiting_review | approved | rejected | escalated
+  decided_by INTEGER, decided_at REAL, created_at REAL, updated_at REAL
+);
+CREATE INDEX IF NOT EXISTS ix_doc_submissions_status ON doc_submissions(status, created_at);
+CREATE TABLE IF NOT EXISTS doc_audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, submission_id TEXT, ts REAL, actor_id INTEGER, actor_name TEXT, action TEXT, note TEXT
+);
 CREATE TABLE IF NOT EXISTS metrics_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, value REAL, labels TEXT, created_at REAL
 );
