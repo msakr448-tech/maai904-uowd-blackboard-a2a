@@ -4,7 +4,7 @@
 
 The step-by-step pipeline for both problem types is in [diagrams/pipeline.png](diagrams/pipeline.png).
 
-UOWD SmartAssist is a **hybrid multi-agent system** built exactly on the recommendation of *Project idea 2*:
+UOWD SmartAssist is a **hybrid multi-agent system** built on the recommendation of *Project idea 2*:
 A2A for direct communication and task delegation, Publish/Subscribe for event notifications, and a Blackboard for
 shared knowledge and collaborative reasoning - with a Blackboard Controller coordinating the problem-solving process.
 
