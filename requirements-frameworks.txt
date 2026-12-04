@@ -1,5 +1,15 @@
-# Optional agent frameworks (the system runs without them; agents fall back to built-in equivalents).
-#   pip install -r requirements-frameworks.txt
-# LangGraph: DiagnosisAgent's reasoning graph. CrewAI: ClinicalBriefCrew (needs an LLM: Ollama, or a Groq/Gemini key).
+# Optional agent frameworks for UOWD SmartAssist.
+# Install using: pip install -r requirements-frameworks.txt
+
+# LangGraph: AcademicStandingAgent - conditional reasoning,
+# academic risk assessment and iterative problem-solving.
+
+# CrewAI: AdvisorBriefCrew - collaboration between the
+# Student Success Analyst and Advisor Briefing Writer.
+# Uses Ollama as the configured local LLM.
+
+# Built-in Python alternatives are used when these frameworks
+# are unavailable.
+
 langgraph>=0.2.50
 crewai>=0.100
