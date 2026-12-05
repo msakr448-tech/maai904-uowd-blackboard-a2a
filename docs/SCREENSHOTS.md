@@ -55,3 +55,22 @@ optional LangGraph and CrewAI packages; GitHub Actions installs those and runs t
 
 Added later; 14 screenshots with results in [VERIFICATION.md](VERIFICATION.md) (files in
 [screenshots/verification/](screenshots/verification)). Since then the suite is 84 passed, 3 skipped.
+
+## Additional test evidence (team review, 5 December)
+
+| # | Screenshot | What it shows |
+|---|---|---|
+| E1 | [read_blackboard](screenshots/evidence/01-read-blackboard.png) | successful authenticated read from the operations console |
+| E2 | [write_blackboard](screenshots/evidence/02-write-blackboard.png) | an advisor note written as an observation |
+| E3 | [anonymous read refused](screenshots/evidence/03-anonymous-read-refused.png) | no or invalid agent credential, no knowledge returned |
+| E4 | [STUDENT-1001 A2A tasks](screenshots/evidence/04-student-1001-a2a-tasks-crewai-ollama.png) | Node.js record, direct policy delegation, CrewAI brief with Ollama qwen2.5:3b-instruct |
+| E5 | [STUDENT-1003 on track](screenshots/evidence/05-student-1003-on-track.png) | 8 cycles, 1 epoch, no intervention |
+| E6 | [custom high-risk case](screenshots/evidence/06-custom-high-risk-two-epochs.png) | 40% attendance, mark 30, 5 missing: 11 cycles, 2 epochs |
+| E7 | [operator requests an update](screenshots/evidence/07-operator-requests-engagement-update.png) | human-triggered reconsideration |
+| E8 | [epoch 3 timeline](screenshots/evidence/08-epoch-3-timeline.png) | renewed activations, delegation, sufficiency check, completion |
+| E9 | [Registry + Finance answer](screenshots/evidence/09-registry-finance-merged-answer.png) | two departments and the verified merged answer on the Blackboard |
+| E10 | [follow-up memory](screenshots/evidence/10-follow-up-second-instalment.png) | "What about the second instalment?" stays in the fee context |
+| E11 | [live Registry chat](screenshots/evidence/11-live-registry-chat.png) | staff and student in the same live session |
+| E12 | [offline case closed](screenshots/evidence/12-offline-case-closed.png) | case created when no operator is online, closed by staff |
+| E13 | [FAQ proposal pending](screenshots/evidence/13-faq-proposal-pending.png) | knowledge-gap proposal awaiting independent approval |
+| E14 | [FAQ approved and used](screenshots/evidence/14-faq-approved-and-used.png) | four-eyes approval, then retrieval in a new chat |
