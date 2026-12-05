@@ -214,6 +214,40 @@ top menu. On a private demo machine you can set `CONSOLE_PUBLIC=true` in `.env`.
 From a terminal you can also run a section-3 style exchange as an external A2A client:
 `.\.venv\Scripts\python.exe scripts/a2a_client_demo.py` (add `--base http://127.0.0.1:8001` in split mode).
 
+## 6b. Face sign-in and the document verification dashboard
+
+Two extra modules share the same database, accounts and agents. The full description is in
+[docs/PLATFORM.md](docs/PLATFORM.md).
+
+**Face sign-in**
+
+1. Download the face models once with `python scripts/download_models.py`, then restart the app. Without the models,
+   face sign-in is switched off on purpose.
+2. Sign in as the student `1122334` / `Student@12345`, open **Face sign-in**, tick the consent box, take three
+   photos and click **Create template**.
+3. Sign out. On the sign-in page click **Sign in with your face**, enter `1122334` and follow the prompts: look
+   straight, turn left, turn right.
+4. Sign in as the admin `A00001` / `Admin@12345` and open **Biometrics admin**. It shows enrolments, the
+   authentication log and locked accounts. After 5 failed attempts an account is locked for 15 minutes; the admin
+   can unlock it.
+
+**Adding yourself as a test student:** `python scripts/add_student.py --id <student no> --name "<name>" --password "<password>"`. Then sign in and enrol your face on the Face sign-in page. Your personal data stays in your local database and is never written to the repository.
+
+**Document verification**
+
+1. Sign in as Registry staff, `S10001` / `Staff@12345`, and open **Document verification**.
+2. Click a SPECIMEN sample, or upload a PDF, JPG or PNG and type in the details.
+3. You get one of three results (Likely authentic, Potentially fraudulent, or Inconclusive), with a confidence
+   score, the reasons, the suspicious areas and the next steps.
+4. From there you can download the PDF report and approve, reject or escalate the document.
+
+**Evaluation**
+
+* `python scripts/evaluate_documents.py --n 20` runs the full document pipeline on a held-out test set and writes
+  the results to `docs/evaluation/document_verification.md`.
+* `python scripts/evaluate_face.py` measures face matching on the LFW benchmark. It needs the face models and
+  internet access the first time.
+
 ## 7. Tests
 
 ```powershell

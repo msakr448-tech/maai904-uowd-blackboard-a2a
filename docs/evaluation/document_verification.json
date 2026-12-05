@@ -1,0 +1,530 @@
+{
+ "n_per_class": 12,
+ "total": 60,
+ "accuracy": 0.95,
+ "per_class_accuracy": {
+  "genuine_registered": 1.0,
+  "edited_text": 0.917,
+  "copy_move": 0.833,
+  "fake_template": 1.0,
+  "unregistered": 1.0
+ },
+ "confusion": {
+  "genuine_registered": {
+   "likely_authentic": 12,
+   "inconclusive": 0,
+   "potentially_fraudulent": 0
+  },
+  "edited_text": {
+   "likely_authentic": 1,
+   "inconclusive": 0,
+   "potentially_fraudulent": 11
+  },
+  "copy_move": {
+   "likely_authentic": 2,
+   "inconclusive": 0,
+   "potentially_fraudulent": 10
+  },
+  "fake_template": {
+   "likely_authentic": 0,
+   "inconclusive": 0,
+   "potentially_fraudulent": 12
+  },
+  "unregistered": {
+   "likely_authentic": 0,
+   "inconclusive": 12,
+   "potentially_fraudulent": 0
+  }
+ },
+ "fraud_detection": {
+  "recall": 0.917,
+  "precision": 1.0,
+  "manipulated_accepted_as_authentic": 3,
+  "genuine_accepted": 12,
+  "genuine_total": 12
+ },
+ "mean_seconds_per_document": 5.02,
+ "total_minutes": 5.1,
+ "rows": [
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.92,
+   "correct": true,
+   "seconds": 2.97,
+   "tamper_probability": 0.321
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.953,
+   "correct": true,
+   "seconds": 2.89,
+   "tamper_probability": 0.188
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.927,
+   "correct": true,
+   "seconds": 2.9,
+   "tamper_probability": 0.293
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.948,
+   "correct": true,
+   "seconds": 3.08,
+   "tamper_probability": 0.21
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.935,
+   "correct": true,
+   "seconds": 2.43,
+   "tamper_probability": 0.261
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.933,
+   "correct": true,
+   "seconds": 2.83,
+   "tamper_probability": 0.266
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.978,
+   "correct": true,
+   "seconds": 2.37,
+   "tamper_probability": 0.09
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.948,
+   "correct": true,
+   "seconds": 2.89,
+   "tamper_probability": 0.208
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.939,
+   "correct": true,
+   "seconds": 3.01,
+   "tamper_probability": 0.243
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.969,
+   "correct": true,
+   "seconds": 2.51,
+   "tamper_probability": 0.124
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.923,
+   "correct": true,
+   "seconds": 2.71,
+   "tamper_probability": 0.307
+  },
+  {
+   "class": "genuine_registered",
+   "label": "likely_authentic",
+   "confidence": 0.941,
+   "correct": true,
+   "seconds": 2.72,
+   "tamper_probability": 0.236
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.804,
+   "correct": true,
+   "seconds": 3.33,
+   "tamper_probability": 0.804
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.832,
+   "correct": true,
+   "seconds": 3.17,
+   "tamper_probability": 0.832
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.877,
+   "correct": true,
+   "seconds": 122.93,
+   "tamper_probability": 0.877
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.826,
+   "correct": true,
+   "seconds": 3.35,
+   "tamper_probability": 0.826
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.875,
+   "correct": true,
+   "seconds": 3.15,
+   "tamper_probability": 0.875
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.77,
+   "correct": true,
+   "seconds": 3.06,
+   "tamper_probability": 0.77
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.869,
+   "correct": true,
+   "seconds": 2.66,
+   "tamper_probability": 0.869
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.75,
+   "correct": true,
+   "seconds": 2.66,
+   "tamper_probability": 0.198
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.845,
+   "correct": true,
+   "seconds": 2.88,
+   "tamper_probability": 0.845
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.75,
+   "correct": true,
+   "seconds": 2.91,
+   "tamper_probability": 0.166
+  },
+  {
+   "class": "edited_text",
+   "label": "potentially_fraudulent",
+   "confidence": 0.852,
+   "correct": true,
+   "seconds": 3.01,
+   "tamper_probability": 0.852
+  },
+  {
+   "class": "edited_text",
+   "label": "likely_authentic",
+   "confidence": 0.95,
+   "correct": false,
+   "seconds": 3.27,
+   "tamper_probability": 0.202
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.985,
+   "correct": true,
+   "seconds": 3.23,
+   "tamper_probability": 0.985
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.26,
+   "tamper_probability": 0.995
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 2.76,
+   "tamper_probability": 1.0
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 2.68,
+   "tamper_probability": 0.997
+  },
+  {
+   "class": "copy_move",
+   "label": "likely_authentic",
+   "confidence": 0.97,
+   "correct": false,
+   "seconds": 3.16,
+   "tamper_probability": 0.122
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.89,
+   "correct": true,
+   "seconds": 3.24,
+   "tamper_probability": 0.89
+  },
+  {
+   "class": "copy_move",
+   "label": "likely_authentic",
+   "confidence": 0.953,
+   "correct": false,
+   "seconds": 3.26,
+   "tamper_probability": 0.189
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.04,
+   "tamper_probability": 1.0
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.44,
+   "tamper_probability": 0.998
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.978,
+   "correct": true,
+   "seconds": 2.89,
+   "tamper_probability": 0.978
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.11,
+   "tamper_probability": 0.993
+  },
+  {
+   "class": "copy_move",
+   "label": "potentially_fraudulent",
+   "confidence": 0.989,
+   "correct": true,
+   "seconds": 2.92,
+   "tamper_probability": 0.989
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.19,
+   "tamper_probability": 1.0
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.69,
+   "tamper_probability": 1.0
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.68,
+   "tamper_probability": 0.998
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.87,
+   "tamper_probability": 0.991
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.38,
+   "tamper_probability": 0.994
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.35,
+   "tamper_probability": 0.994
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.47,
+   "tamper_probability": 0.999
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 2.95,
+   "tamper_probability": 0.998
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 4.06,
+   "tamper_probability": 0.998
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.34,
+   "tamper_probability": 0.998
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 3.18,
+   "tamper_probability": 1.0
+  },
+  {
+   "class": "fake_template",
+   "label": "potentially_fraudulent",
+   "confidence": 0.99,
+   "correct": true,
+   "seconds": 2.81,
+   "tamper_probability": 0.997
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.578,
+   "correct": true,
+   "seconds": 3.13,
+   "tamper_probability": 0.24
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.5,
+   "correct": true,
+   "seconds": 2.91,
+   "tamper_probability": null
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.631,
+   "correct": true,
+   "seconds": 2.92,
+   "tamper_probability": 0.064
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.592,
+   "correct": true,
+   "seconds": 2.29,
+   "tamper_probability": 0.192
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.621,
+   "correct": true,
+   "seconds": 2.62,
+   "tamper_probability": 0.098
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.571,
+   "correct": true,
+   "seconds": 2.74,
+   "tamper_probability": 0.264
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.613,
+   "correct": true,
+   "seconds": 3.19,
+   "tamper_probability": 0.125
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.603,
+   "correct": true,
+   "seconds": 2.6,
+   "tamper_probability": 0.156
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.603,
+   "correct": true,
+   "seconds": 2.7,
+   "tamper_probability": 0.157
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.601,
+   "correct": true,
+   "seconds": 2.89,
+   "tamper_probability": 0.163
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.594,
+   "correct": true,
+   "seconds": 2.75,
+   "tamper_probability": 0.187
+  },
+  {
+   "class": "unregistered",
+   "label": "inconclusive",
+   "confidence": 0.587,
+   "correct": true,
+   "seconds": 2.58,
+   "tamper_probability": 0.211
+  }
+ ]
+}

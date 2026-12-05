@@ -22,7 +22,8 @@ from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, R
 from starlette.routing import Mount, Route, WebSocketRoute
 from starlette.staticfiles import StaticFiles
 
-from . import db, security, console_api
+from . import db, security, console_api, platform_api
+from .services import biometrics
 from .a2a import auth as a2a_auth
 from .a2a.server import REGISTRY
 from .agents.registry import build
@@ -321,8 +322,15 @@ async def login(request: Request):
     ident = (b.get("username") or "").strip().lower()
     u = db.one("SELECT * FROM users WHERE (lower(username)=? OR lower(email)=? OR lower(uow_username)=?) AND status='active'",
                (ident, ident, ident))
+    lk = await run_in_threadpool(biometrics.lockout, ident)
+    if lk["locked"]:
+        return err("Too many failed sign-in attempts. The account is temporarily locked; try again later.", 423)
     if not u or not security.verify_password(b.get("password") or "", u["password_hash"]):
+        await run_in_threadpool(lambda: biometrics.record(ident, "password", False, user_id=(u or {}).get("id"),
+                                                          reason="wrong password", ip=client_key(request)))
         return err("Incorrect username or password.", 401)
+    await run_in_threadpool(lambda: biometrics.record(ident, "password", True, user_id=u["id"], reason="ok",
+                                                      ip=client_key(request)))
     resp = ok({"user": security.public_user(u)})
     resp.set_cookie(security.SESSION_COOKIE, security.make_session(u), httponly=True, samesite="lax",
                     max_age=security.SESSION_MAX_AGE)
@@ -862,6 +870,7 @@ routes = [
     Route("/api/agents", agents), Route("/api/a2a/calls", a2a_calls), Route("/api/events", events),
     Route("/api/inbox", inbox), Route("/api/metrics/summary", metrics_summary),
     *console_api.routes,
+    *platform_api.routes,
     Route("/.well-known/agent-card.json", a2a_card),
     Route("/a2a/{agent}/.well-known/agent-card.json", a2a_card), Route("/a2a/{agent}", a2a_rpc, methods=["POST"]),
     Mount("/", StaticFiles(directory=str(WEB), html=True), name="web"),
@@ -875,6 +884,7 @@ async def startup() -> None:
     await run_in_threadpool(knowledge_loader.build)   # build the knowledge base from the department source files
     build()                                           # assemble the A2A agent society
     await run_in_threadpool(seed)
+    await run_in_threadpool(biometrics.purge_expired)   # biometric retention policy
     if settings.legacy_features:
         await run_in_threadpool(HUB.status)
     else:

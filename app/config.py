@@ -103,6 +103,19 @@ class Settings:
     # ---- Identity verification -------------------------------------------------
     face_match_threshold = env_float("FACE_MATCH_THRESHOLD", 0.363)   # SFace cosine (OpenCV zoo recommended)
     face_fallback_threshold = env_float("FACE_FALLBACK_THRESHOLD", 0.55)
+    # ---- Biometric sign-in (face login) ----------------------------------------
+    biometric_login = env_bool("BIOMETRIC_LOGIN", True)
+    # the LBP fallback engine is demo-grade only; real sign-in needs YuNet + SFace (scripts/download_models.py)
+    biometric_allow_fallback = env_bool("BIOMETRIC_ALLOW_FALLBACK", False)
+    biometric_key = env("BIOMETRIC_KEY", "")                 # empty -> derived from SECRET_KEY
+    biometric_retention_days = int(env("BIOMETRIC_RETENTION_DAYS", "365"))
+    login_max_failures = int(env("LOGIN_MAX_FAILURES", "5"))
+    login_lockout_minutes = int(env("LOGIN_LOCKOUT_MINUTES", "15"))
+    anti_spoof_model = env("ANTI_SPOOF_MODEL", "")           # optional passive anti-spoofing ONNX (see docs/PLATFORM.md)
+    anti_spoof_real_index = int(env("ANTI_SPOOF_REAL_INDEX", "1"))
+    anti_spoof_threshold = env_float("ANTI_SPOOF_THRESHOLD", 0.5)
+    # ---- Document verification dashboard ---------------------------------------
+    docverify_max_mb = env_float("DOCVERIFY_MAX_MB", 10)
     otp_ttl_seconds = int(env("OTP_TTL", "600"))
     otp_max_attempts = int(env("OTP_MAX_ATTEMPTS", "5"))
 
