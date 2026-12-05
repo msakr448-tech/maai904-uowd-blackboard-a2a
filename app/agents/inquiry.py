@@ -73,7 +73,7 @@ class ContextAgent(KnowledgeSource):
             audience = "staff" if user["role"] in ("staff", "admin") else "student"
         text = msg["text"]
         history = msg.get("history", [])[-6:]
-        standalone = text
+        standalone, resolved_by = text, None
         # the topic is the latest earlier question that names one (a chain of "and where?" follow-ups keeps it)
         users = [h["text"] for h in history if h.get("role") == "user"]
         last_user = next((u for u in reversed(users) if len(tokens(u)) >= 2), users[-1] if users else None)
@@ -88,10 +88,16 @@ class ContextAgent(KnowledgeSource):
             rewritten = self.think("Rewrite the user's follow-up into one standalone question. Reply with the question only.",
                                    f"Previous question: {last_user}\nFollow-up: {text}", fast=True, max_tokens=60,
                                    problem_id=pid)
-            standalone = (rewritten or self._resolve(text, last_user, refers_back)).strip().strip('"')
+            rule = self._resolve(text, last_user, refers_back)
+            cand = (rewritten or "").strip().strip('"').splitlines()[0].strip() if rewritten else ""
+            topic = set(tokens(last_user)) - set(tokens(text))
+            # a small local model sometimes answers instead of rewriting, or drops the topic: keep the rule-based
+            # rewrite unless the model's question is short and still names the earlier topic
+            good = bool(cand) and len(cand) <= 200 and (not topic or set(tokens(cand)) & topic)
+            standalone, resolved_by = (cand, "llm") if good else (rule, "rule")
         ctx = {"audience": audience, "authenticated": bool(user), "user_role": (user or {}).get("role"),
                "language": "ar" if ARABIC.search(text) else "en", "text": text, "standalone": standalone,
-               "follow_up": is_follow, "page": msg.get("page")}
+               "follow_up": is_follow, "resolved_by": resolved_by, "page": msg.get("page")}
         self.write(pid, "observation", "context", ctx, 1.0, derived_from=[msg_e["entry_id"]])
         return {"note": f"audience={audience} lang={ctx['language']} follow_up={is_follow}"}
 

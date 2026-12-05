@@ -29,3 +29,16 @@ def test_follow_up_pronoun_keeps_the_previous_topic():
     h = [{"role": "user", "text": q1}, {"role": "assistant", "text": r1["answer"]}]
     r2 = flows.chat("Where should I submit it?", user=st, audience="student", session_id="mem", history=h, page=None)
     assert "Registry" in r2["answer"] and "ITTS" not in r2["answer"]
+
+
+def test_follow_up_ignores_a_bad_llm_rewrite(monkeypatch):
+    from app.agents import inquiry
+    bad = ["Sure! You can email your documents to the office.", ""]   # an answer instead of a rewrite / nothing
+    for reply in bad:
+        monkeypatch.setattr(inquiry.ContextAgent, "think", lambda self, *a, **k: reply)
+        st = db.one("SELECT * FROM users WHERE username='1122334'")
+        q1 = "How do I submit an academic appeal?"
+        r1 = flows.chat(q1, user=st, audience="student", session_id="llm", history=[], page=None)
+        h = [{"role": "user", "text": q1}, {"role": "assistant", "text": r1["answer"]}]
+        r2 = flows.chat("and where to submit it", user=st, audience="student", session_id="llm", history=h, page=None)
+        assert "Registry" in r2["answer"] and "ITTS" not in r2["answer"]
