@@ -24,6 +24,10 @@ DEMO_USERS = [
     ("S10004", "financedemo", "finance.demo@example.com", None, "Finance Demo Operator", "staff", "finance", None, None, "Staff@12345"),
     ("S10005", "admissionsdemo", "admissions.demo@example.com", None, "Admissions Demo Operator", "staff", "admissions", None, None, "Staff@12345"),
     ("A00001", "admin", "admin@uowdubai.ac.ae", None, "Platform Administrator", "admin", None, None, None, "Admin@12345"),
+    ("1122335", "mohameddemo", "mohamed.demo@example.com", None, "Mohamed Sakr", "student", None,
+     "Master of Artificial Intelligence", "2000-01-01", "Student@12345"),
+    ("S10006", "saimademo", "saima.demo@example.com", None, "Saima Farooq", "staff", "it_services", None, None, "Staff@12345"),
+
 ]
 
 DEMO_DOCS = [
