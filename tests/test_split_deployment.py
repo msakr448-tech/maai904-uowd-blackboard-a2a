@@ -39,7 +39,9 @@ def wait(url: str, proc: subprocess.Popen, name: str, seconds: float = 60) -> No
 def cluster(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("split")
     ports = {k: free_port() for k in ("broker", "bb", "node", "app")}
-    env = {**os.environ, "SECRET_KEY": "split-test-secret", "A2A_SHARED_KEY": "split-test-a2a", "LLM_ENABLED": "false",
+    from app.config import settings
+    # same SECRET_KEY as this test process: the services share runtime/samples, whose QR codes are signed with it
+    env = {**os.environ, "SECRET_KEY": settings.secret_key, "A2A_SHARED_KEY": "split-test-a2a", "LLM_ENABLED": "false",
            "LEGACY_FEATURES": "false", "PYTHONUNBUFFERED": "1"}
     for k in ("PUBSUB_URL", "BLACKBOARD_A2A_BASE", "A2A_REMOTE_AGENTS"):
         env.pop(k, None)

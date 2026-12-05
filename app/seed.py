@@ -1,6 +1,8 @@
 """Demo data: users, issued documents and sample (genuine + tampered) document images."""
 from __future__ import annotations
 
+import hashlib
+
 import logging
 
 import cv2
@@ -54,9 +56,15 @@ def seed(force: bool = False) -> None:
         db.execute("INSERT OR IGNORE INTO issued_documents(doc_id,doc_type,holder_name,student_number,award,conferral_date,"
                    "signature,status,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
                    (doc_id, typ, holder, sn, award, date, sig, "valid", db.now()))
+    # the samples' QR codes are signed with this installation's SECRET_KEY: re-create them when the key changed
+    # (e.g. the app ran once before scripts/init_demo_env.py wrote .env), or the genuine sample stops verifying
+    stamp = settings.runtime_dir / "samples" / ".signing_key"
+    key_id = hashlib.sha256(("samples|" + settings.secret_key).encode()).hexdigest()[:16]
     if force or not (settings.runtime_dir / "samples" / "4_fake_template.jpg").exists() \
-            or not (settings.models_dir / "vision" / "template_mean.npy").exists():
+            or not (settings.models_dir / "vision" / "template_mean.npy").exists() \
+            or not stamp.exists() or stamp.read_text().strip() != key_id:
         make_samples()
+        stamp.write_text(key_id)
     log.info("demo data seeded")
 
 

@@ -88,3 +88,16 @@ def test_card_check_closes_and_live_face_step_opens_a_linked_problem():
     assert c.send("blackboard", {"action": "get_problem_status", "problem_id": live["problem_id"]})["status"] == "solved"
     assert live["verified"] is False          # a printed card is not a live face: never verified
     assert live["final"]["checks"]["card_matches_claim"] is True
+
+
+@verification
+def test_samples_are_resigned_when_the_secret_key_changes(monkeypatch):
+    """Reproduces a laptop where the app first ran with another SECRET_KEY: the old samples must be replaced."""
+    from app.config import settings as s
+    from app.seed import seed
+    from app.services import flows
+    stamp = s.runtime_dir / "samples" / ".signing_key"
+    stamp.write_text("stale-key")                       # samples made with a different key
+    seed()
+    assert stamp.read_text() != "stale-key"
+    assert flows.verify_document((s.runtime_dir / "samples" / "1_genuine_certificate.jpg").read_bytes())["verdict"] == "VALID"
