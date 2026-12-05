@@ -35,9 +35,16 @@ def signin(c, username, password):
 
 
 @pytest.fixture
-def fallback_allowed(monkeypatch):
-    # CI and this test machine have no YuNet/SFace download; the LBP engine exercises the same pipeline
+def fallback_allowed(monkeypatch, tmp_path):
+    from app.models.vision import faces
+
     monkeypatch.setattr(settings, "biometric_allow_fallback", True)
+    monkeypatch.setattr(faces, "YUNET", tmp_path / "yunet.onnx")
+    monkeypatch.setattr(faces, "SFACE", tmp_path / "sface.onnx")
+    monkeypatch.setattr(faces, "_ENGINE", None)
+
+    assert bio.engine().engine.startswith("fallback-lbp")
+
     yield
 
 
@@ -49,7 +56,7 @@ def test_templates_are_encrypted_and_round_trip():
     assert np.allclose(bio.decrypt_template(tok), v)
 
 
-def test_quality_check_rejects_blur_and_non_faces():
+def test_quality_check_rejects_blur_and_non_faces(fallback_allowed):
     assert bio.quality_check(face())["ok"]
     assert not bio.quality_check(cv2.GaussianBlur(face(), (31, 31), 12))["ok"]
     assert bio.quality_check(np.full((480, 640, 3), 200, np.uint8))["reason"] == "No face was found."
