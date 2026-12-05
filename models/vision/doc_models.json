@@ -1,7 +1,7 @@
 {
   "threshold": 0.5,
-  "trained_at": "2026-12-04T12:00:20Z",
-  "samples": 360,
+  "trained_at": "2026-12-05T18:34:17Z",
+  "samples": 540,
   "features": [
     "ela_mean",
     "ela_std",
@@ -32,15 +32,15 @@
   ],
   "model": "RandomForestClassifier(300)",
   "held_out": {
-    "accuracy": 0.9222,
+    "accuracy": 0.9185,
     "by_kind": {
-      "genuine": 1.0,
-      "edited": 0.6,
-      "copy_move": 0.9333333333333333,
+      "genuine": 0.9850746268656716,
+      "edited": 0.5652173913043478,
+      "copy_move": 1.0,
       "fake_template": 1.0
     },
-    "genuine_recall": 1.0,
-    "tampered_recall": 0.8444
+    "genuine_recall": 0.9851,
+    "tampered_recall": 0.8529
   },
   "data": "synthetic certificates (genuine, edited text, copy-move, fake template) with scan variation"
 }
