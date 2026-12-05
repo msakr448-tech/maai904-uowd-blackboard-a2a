@@ -46,6 +46,7 @@ model) by logging in with the demo accounts and using the pages as a user would.
 | 21 | [Summary](screenshots/walkthrough/21-tests-summary.png) | 78 passed, 5 skipped, by test file |
 | 22 | [Test list, part 1](screenshots/walkthrough/22-tests-list-part1.png) | Every test and its result |
 | 23 | [Test list, part 2](screenshots/walkthrough/23-tests-list-part2.png) | Every test and its result |
+| 24 | [Agents built with different frameworks](screenshots/walkthrough/24-console-agents-frameworks.png) | AcademicStandingAgent (LangGraph), AdvisorBriefCrew (CrewAI) and StudentRecordAgent (Node.js, remote) side by side, with their triggers, write rights and task counts |
 
 The five skipped tests at the time were three archived biometric-login features (switched off) and two checks that need the
 optional LangGraph and CrewAI packages; GitHub Actions installs those and runs them in its `frameworks` job.
