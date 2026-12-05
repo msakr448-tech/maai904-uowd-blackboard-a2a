@@ -126,6 +126,31 @@ async def bio_admin_enrol(request: Request):
         return err(str(exc))
 
 
+async def bio_admin_create_student(request: Request):
+    """Admin creates a local test student account (synthetic or with the person's consent); face enrolment follows."""
+    a = who(request, ("admin",))
+    if not a:
+        return err("Admin only", 403)
+    b = await body(request)
+    sn = (b.get("student_no") or "").strip()
+    name = " ".join((b.get("full_name") or "").split())
+    program = " ".join((b.get("program") or "").split()) or "Master of Applied Artificial Intelligence"
+    pw = b.get("password") or ""
+    if not sn.isdigit() or not 6 <= len(sn) <= 10:
+        return err("Student ID must be 6 to 10 digits.")
+    if not 2 <= len(name) <= 80:
+        return err("Enter the student's full name.")
+    if len(pw) < 8:
+        return err("The password must be at least 8 characters.")
+    if db.one("SELECT id FROM users WHERE username=? OR lower(uow_username)=?", (sn, sn.lower())):
+        return err("An account with this ID already exists.", 409)
+    db.execute("INSERT INTO users(username,email,full_name,role,program,password_hash,created_at) VALUES (?,?,?,?,?,?,?)",
+               (sn, f"{sn}@student.local", name, "student", program[:120], security.hash_password(pw), db.now()))
+    u = db.one("SELECT id FROM users WHERE username=?", (sn,))
+    bio.audit(a["id"], u["id"], "account_created", "student account created by administrator")
+    return ok({"ok": True, "student": {"username": sn, "full_name": name, "program": program}}, status=201)
+
+
 async def bio_admin_delete(request: Request):
     a = who(request, ("admin",))
     if not a:
@@ -223,6 +248,7 @@ routes = [
     Route("/api/biometric/admin/summary", bio_admin_summary), Route("/api/biometric/admin/students", bio_admin_students),
     Route("/api/biometric/admin/logs", bio_admin_logs),
     Route("/api/biometric/admin/enrol", bio_admin_enrol, methods=["POST"]),
+    Route("/api/biometric/admin/students", bio_admin_create_student, methods=["POST"]),
     Route("/api/biometric/admin/students/{username}", bio_admin_delete, methods=["DELETE"]),
     Route("/api/biometric/admin/students/{username}/unlock", bio_admin_unlock, methods=["POST"]),
     Route("/api/verification/submissions", dv_submit, methods=["POST"]),

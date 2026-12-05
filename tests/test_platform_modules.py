@@ -184,3 +184,23 @@ def test_document_dashboard_is_staff_only():
         signin(c, "1122334", "Student@12345")
         assert c.get("/api/verification/submissions").status_code == 403
         assert upload(c, "x.jpg", (SAMPLES / "1_genuine_certificate.jpg").read_bytes()).status_code == 403
+
+
+def test_admin_creates_student_account_that_can_sign_in():
+    import uuid
+    sn = str(9000000 + uuid.uuid4().int % 999999)
+    with TestClient(app) as c:
+        new = {"student_no": sn, "full_name": "Test Student", "program": "Master of AI", "password": "Tester@2026"}
+        assert c.post("/api/biometric/admin/students", json=new).status_code == 403   # not signed in
+        signin(c, "S10001", "Staff@12345")
+        assert c.post("/api/biometric/admin/students", json=new).status_code == 403   # staff, not admin
+        signin(c, "A00001", "Admin@12345")
+        assert c.post("/api/biometric/admin/students", json={**new, "password": "short"}).status_code == 400
+        assert c.post("/api/biometric/admin/students", json={**new, "student_no": "12ab"}).status_code == 400
+        assert c.post("/api/biometric/admin/students", json=new).status_code == 201
+        assert c.post("/api/biometric/admin/students", json=new).status_code == 409    # duplicate ID
+        studs = {s["username"]: s for s in c.get("/api/biometric/admin/students").json()["students"]}
+        assert studs[sn]["full_name"] == "Test Student" and not studs[sn]["enrolled"]
+        c.post("/api/auth/logout", json={})
+        r = c.post("/api/auth/login", json={"username": sn, "password": "Tester@2026"})
+        assert r.status_code == 200 and r.json()["user"]["role"] == "student"
