@@ -74,19 +74,41 @@ class ContextAgent(KnowledgeSource):
         text = msg["text"]
         history = msg.get("history", [])[-6:]
         standalone = text
-        last_user = next((h["text"] for h in reversed(history) if h.get("role") == "user"), None)
-        is_follow = bool(last_user) and len(tokens(text)) <= 5 and bool(re.match(
+        # the topic is the latest earlier question that names one (a chain of "and where?" follow-ups keeps it)
+        users = [h["text"] for h in history if h.get("role") == "user"]
+        last_user = next((u for u in reversed(users) if len(tokens(u)) >= 2), users[-1] if users else None)
+        connective = bool(re.match(
             r"^\s*(and|what about|how about|also|same for|for|what if|then|ok and|and for)\b", text, re.I))
+        # "Where should I submit it?", "Who approves that?", "How long does this take?": a short question whose only
+        # subject is a pronoun refers to the previous topic
+        refers_back = bool(re.search(r"\b(it|its|this|that|these|those|them|they|there|the form|the same)\b", text, re.I)) \
+            and len(tokens(text)) <= 3
+        is_follow = bool(last_user) and len(tokens(text)) <= 5 and (connective or refers_back)
         if is_follow:
             rewritten = self.think("Rewrite the user's follow-up into one standalone question. Reply with the question only.",
                                    f"Previous question: {last_user}\nFollow-up: {text}", fast=True, max_tokens=60,
                                    problem_id=pid)
-            standalone = (rewritten or f"{last_user} {text}").strip().strip('"')
+            standalone = (rewritten or self._resolve(text, last_user, refers_back)).strip().strip('"')
         ctx = {"audience": audience, "authenticated": bool(user), "user_role": (user or {}).get("role"),
                "language": "ar" if ARABIC.search(text) else "en", "text": text, "standalone": standalone,
                "follow_up": is_follow, "page": msg.get("page")}
         self.write(pid, "observation", "context", ctx, 1.0, derived_from=[msg_e["entry_id"]])
         return {"note": f"audience={audience} lang={ctx['language']} follow_up={is_follow}"}
+
+    @staticmethod
+    def _resolve(text: str, last_user: str, refers_back: bool) -> str:
+        """Without an LLM: put the earlier topic in place of the pronoun ("Where should I submit it?" after
+        "How do I submit an academic appeal?" -> "Where should I submit the academic appeal?"), otherwise append it."""
+        mine = set(tokens(text))
+        verbs = {"submit", "apply", "pay", "get", "reset", "request", "book", "change", "register", "find", "contact",
+                 "make", "do", "use", "send", "take", "need", "want", "check", "renew", "cancel", "update"}
+        topic = [w for w in tokens(last_user) if w not in mine and w not in verbs]
+        if refers_back and topic:
+            phrase = "the " + " ".join(topic)
+            out, n = re.subn(r"\b(it|this|that|them|these|those|the form|the same)\b", phrase, text, count=1, flags=re.I)
+            if n:
+                return out
+        return f"{last_user.rstrip('?. ')} - {text}"
 
 
 # =============================================================================================== safety
