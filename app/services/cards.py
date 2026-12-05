@@ -80,14 +80,19 @@ def avatar(size: int, seed: int = 0) -> Image.Image:
 
 def render_id_card(user: dict, photo: np.ndarray | None = None, *, role: str = "STUDENT",
                    valid_until: str = "31/08/2028") -> np.ndarray:
-    W, H = 1012, 638  # CR80 ratio
+    from pathlib import Path
+
+    W, H = 1012, 638
     im = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 150], fill=NAVY)
     d.rectangle([0, 150, W, 162], fill=RED)
-    crest(d, 80, 70, 42)
-    d.text((140, 30), "UNIVERSITY OF WOLLONGONG", font=font("DejaVuSans-Bold.ttf", 34), fill="white")
-    d.text((140, 80), "IN DUBAI  |  UOWD", font=font("DejaVuSans.ttf", 28), fill=(230, 230, 240))
+
+    logo_path = Path(__file__).resolve().parents[1] / "web" / "assets" / "images" / "my_uowd_logo.png"
+    logo = Image.open(logo_path).convert("RGBA")
+    logo.thumbnail((300, 125), Image.Resampling.LANCZOS)
+    im.paste(logo, (35, (150 - logo.height) // 2), logo)
+
     # photo
     px, py, pw, ph = 50, 200, 270, 340
     if photo is not None:
