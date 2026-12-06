@@ -42,6 +42,9 @@ def build() -> None:
         for cls in (vision.OCRAgent, vision.LivenessAgent, vision.FaceMatchAgent, workflows.IdentityVerificationAgent,
                     vision.ForensicsAgent, vision.RegistryRecordsAgent, vision.VLMAgent, workflows.DocumentVerificationAgent):
             REGISTRY.register(cls())
+        from . import graduation  # Verification centre: employer graduation verification with graduate consent
+        for cls in (graduation.ConsentAgent, graduation.GraduationRecordsAgent, graduation.GraduationReplyAgent):
+            REGISTRY.register(cls())
     if settings.legacy_features:  # other archived modules (not part of the upgraded architecture)
         from . import campus
         for cls in (workflows.AccountRecoveryAgent, workflows.IdentityCardAgent, workflows.DocumentIntentAgent,

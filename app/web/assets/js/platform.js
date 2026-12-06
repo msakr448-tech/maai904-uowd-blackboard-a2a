@@ -9,9 +9,9 @@ async function api(path,data,method){const r=await fetch(path,{method:method||(d
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fileToDataURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 
-function header(){const pages=[['chat','Support']];if(user){pages.push(['verify','Verification']);if(user.role==='student')pages.push(['face','Face sign-in'])}
+function header(){const pages=[['chat','Support']];if(user){pages.push(['verify','Verification'],['vcentre','Verification centre']);if(user.role==='student')pages.push(['face','Face sign-in'])}
  if(user&&['staff','admin'].includes(user.role))pages.push(['staff','Staff desk'],['docverify','Document verification'],['console','Blackboard console']);
- if(user?.role==='admin')pages.push(['biometrics','Biometrics admin']);
+ if(user?.role==='admin')pages.push(['biometrics','Biometrics admin']);if(!user)pages.push(['employer-verify','Verify a graduate']);
  $('#nav').innerHTML=pages.map(([id,t])=>`<a href="/${id}.html" class="${page===id?'active':''}">${t}</a>`).join('');
  $('#identity').textContent=user?`${user.full_name} · ${lab(user.role)}`:'';$('#logout').classList.toggle('hidden',!user);
  $('#logout').onclick=async()=>{await api('/api/auth/logout',{});location.href='/login.html'}}
@@ -146,9 +146,103 @@ function showDetail(s){const r=s.result,d=$('#detail');d.classList.remove('hidde
  d.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const x=$('#derr');x.classList.add('hidden');try{const r2=await api(`/api/verification/submissions/${enc(s.id)}/decision`,{action:b.dataset.a,note:$('#note').value});showDetail(r2);loadList();loadAnalytics()}catch(err){x.textContent=err.message;x.classList.remove('hidden')}});
  d.scrollIntoView({behavior:'smooth'})}
 
+
+/* ------------------------------------------------------------------ verification centre */
+const VLAB={awaiting_consent:['warnl','Awaiting graduate consent'],confirmed:['ok','Confirmed'],not_confirmed:['bad','Not confirmed - Registry review'],declined:['bad','Consent declined'],expired:['warnl','Expired'],closed:['warnl','Closed'],pending:['warnl','Pending'],granted:['ok','Granted'],
+ confirmed_id:['ok','Identity confirmed'],not_confirmed_id:['bad','Identity not confirmed'],refer:['warnl','Referred to the Registry']};
+const vl=(k,suffix='')=>{const x=VLAB[k+suffix]||VLAB[k]||['warnl',lab(k)];return `<span class="lbl ${x[0]}">${e(x[1])}</span>`};
+const pb=pid=>pid?`<a class="link" href="/console.html#/problem/${e(pid)}">${e(pid)}</a>`:'-';
+const auditTable=a=>(a&&a.length)?`<table class="data">${a.map(x=>`<tr><td>${dt(x.ts)}</td><td>${e(x.actor)}</td><td><b>${e(lab(x.action))}</b> ${e(x.note||'')}</td></tr>`).join('')}</table>`:'<p class="muted small">No entries yet.</p>';
+
+async function vcentre(){if(!user){location.href='/login.html';return}
+ if(user.role==='student')return vcStudent();
+ main.innerHTML=`<div class="kicker">Verification centre</div><h1>Identity and graduation verification</h1>
+ <p class="muted">Check the identity of a person at the desk, and follow employers' graduation-verification requests. Every check is a problem on the Blackboard; people make the final decisions.</p>
+ <div class="tabs" style="margin-top:14px"><button id="tdesk" class="active">Desk identity check</button><button id="treq">Employer requests</button></div><div id="vbody"></div>`;
+ $('#tdesk').onclick=()=>{$('#tdesk').classList.add('active');$('#treq').classList.remove('active');vcDesk()};
+ $('#treq').onclick=()=>{$('#treq').classList.add('active');$('#tdesk').classList.remove('active');vcRequests()};
+ vcDesk()}
+
+async function vcDesk(){const b=$('#vbody');
+ b.innerHTML=`<div class="grid2" style="margin-top:14px"><section class="panel pad"><h2>1. Check the card presented</h2>
+ <p class="muted small">Enter the number the person claims, then scan or photograph their card. The OCR agent reads it and checks the university's signed QR code.</p>
+ <label for="dnum">Claimed student / staff number</label><input id="dnum" placeholder="e.g. 1122334">
+ <label for="dfile">Card image</label><input id="dfile" type="file" accept="image/*">
+ <div class="actions"><button class="primary" id="dgo">Check card</button><button id="dissued" title="Demonstration: use the card the university issued to this number">Use the issued card (demo)</button></div>
+ <div id="derr" class="error hidden" role="alert"></div></section>
+ <section class="panel pad" id="dres"><h2>Result</h2><p class="muted">Run a check to see the result, the live face check and the decision.</p></section></div>
+ <section class="panel pad" style="margin-top:16px"><div class="between"><h2>Recent desk checks</h2></div><div id="dlist" class="tablewrap"></div></section>`;
+ const run=async img=>{const x=$('#derr');x.classList.add('hidden');const btn=$('#dgo');btn.disabled=true;btn.textContent='Checking…';
+  try{const r=await api('/api/vcentre/desk',{username:$('#dnum').value.trim(),card_image:img});showDesk(r);deskList()}
+  catch(err){x.textContent=err.message;x.classList.remove('hidden')}finally{btn.disabled=false;btn.textContent='Check card'}};
+ $('#dgo').onclick=async()=>{const f=$('#dfile').files[0];if(!f){const x=$('#derr');x.textContent='Choose a card image, or use the issued card.';x.classList.remove('hidden');return}run(await fileToDataURL(f))};
+ $('#dissued').onclick=async()=>{const n=$('#dnum').value.trim();const x=$('#derr');x.classList.add('hidden');if(!n){x.textContent='Enter the claimed number first.';x.classList.remove('hidden');return}
+  const r=await fetch('/api/vcentre/desk/card.png?username='+enc(n),{credentials:'same-origin'});if(!r.ok){x.textContent='Unknown student or staff number.';x.classList.remove('hidden');return}
+  run(await fileToDataURL(await r.blob()))};
+ deskList()}
+
+async function deskList(){const r=await api('/api/vcentre/desk');const l=$('#dlist');if(!l)return;
+ l.innerHTML=r.checks.length?`<table class="data"><tr><th>Check</th><th>When</th><th>Person</th><th>Card</th><th>Face</th><th>Decision</th><th>Staff</th></tr>${r.checks.map(c=>`<tr><td>${e(c.id)}</td><td>${dt(c.created_at)}</td><td>${e(c.full_name)} (${e(c.username)})</td><td>${c.card.card_matches&&c.card.qr_valid?'<span class="okc">matches</span>':'<span class="badc">does not match</span>'}</td><td>${c.face?(c.face.match?'<span class="okc">match</span>':'<span class="badc">no match</span>'):'-'}</td><td>${c.decision?vl(c.decision,'_id'):'<span class="muted">open</span>'}</td><td>${e(c.staff_name)}</td></tr>`).join('')}</table>`:'<p class="muted">No desk checks yet.</p>'}
+
+function showDesk(c){const d=$('#dres');const k=c.card||{};
+ const ok=k.card_matches&&k.qr_valid;
+ d.innerHTML=`<div class="between"><h2>${e(c.full_name)} <span class="muted small">${e(c.username)}</span></h2><span class="lbl ${ok?'ok':'bad'}">${ok?'Card matches':'Card does not match'}</span></div>
+ <dl class="kv"><dt>Number read from the card</dt><dd>${e(k.student_number||'-')}</dd><dt>Name read from the card</dt><dd>${e(k.name||'-')}</dd><dt>University QR signature</dt><dd>${k.qr_valid?'<span class="okc">valid</span>':'<span class="badc">not valid</span>'}</dd><dt>Card belongs to ${e(c.username)}</dt><dd>${k.card_matches?'<span class="okc">yes</span>':'<span class="badc">no</span>'}</dd><dt>Blackboard problem</dt><dd>${pb(c.problem_id)}</dd></dl>
+ <h3 style="margin-top:16px">2. Live face check <span class="muted small">(optional)</span></h3>
+ <div id="dface">${c.face?faceResult(c.face):(c.face_enrolled===false?'<p class="muted small">This person has not enrolled face sign-in. Compare them with the photo on the card.</p>':'<p class="muted small">Compares the person at the desk with the face template they enrolled for face sign-in, after a head-turn liveness check. Nothing from the camera is stored.</p><button id="fstart">Start live face check</button><div id="camwrap" class="hidden"><div class="cam" id="cam"></div><div class="steps3" id="steps"></div></div>')}</div>
+ <h3 style="margin-top:16px">3. Decision</h3>
+ ${c.decision?`<p>${vl(c.decision,'_id')} ${c.note?`<span class="muted">- ${e(c.note)}</span>`:''}${c.ticket_id?` · Registry case <b>${e(c.ticket_id)}</b>`:''}</p>`:
+ `<label for="dnote">Note (required unless confirmed)</label><textarea id="dnote" rows="2" placeholder="e.g. photo on the card does not resemble the person"></textarea>
+ <div class="actions"><button class="primary" data-d="confirmed">Confirm identity</button><button data-d="not_confirmed">Not confirmed</button><button data-d="refer">Refer to the Registry</button></div><div id="decerr" class="error hidden" role="alert"></div>`}
+ <details style="margin-top:10px"><summary>Audit trail</summary>${auditTable(c.audit)}</details>`;
+ d.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const x=$('#decerr');x.classList.add('hidden');try{showDesk(await api(`/api/vcentre/desk/${enc(c.id)}/decision`,{decision:b.dataset.d,note:$('#dnote').value}));deskList()}catch(err){x.textContent=err.message;x.classList.remove('hidden')}});
+ const fs=$('#fstart');if(fs)fs.onclick=async()=>{try{$('#camwrap').classList.remove('hidden');await startCamera($('#cam'));progress({});const frames=await livenessCapture();stopCamera();
+  showDesk(await api(`/api/vcentre/desk/${enc(c.id)}/face`,{frames}));deskList()}catch(err){stopCamera();$('#dface').insertAdjacentHTML('beforeend',`<p class="error">${e(err.message)}</p>`)}}}
+
+function faceResult(f){return `<p>${f.match?'<span class="lbl ok">Face matches</span>':'<span class="lbl bad">No match</span>'} <span class="muted">${e(f.reason||'')}${f.score!=null?` · score ${e(f.score)} (threshold ${e(f.threshold)})`:''}</span></p>`}
+
+async function vcRequests(){const b=$('#vbody');const r=await api('/api/vcentre/requests');
+ b.innerHTML=`<section class="panel pad" style="margin-top:14px"><h2>Employer graduation-verification requests</h2>
+ <p class="muted small">Employers submit requests on the public <a class="link" href="/employer-verify.html">graduation verification</a> page. The graduate decides whether anything is shared; the agents then check the Registry record and answer with the minimum. Requests that cannot be confirmed arrive in the Registry queue as cases.</p>
+ <div class="tablewrap">${r.requests.length?`<table class="data"><tr><th>Reference</th><th>Received</th><th>Employer</th><th>Student number</th><th>Stated degree</th><th>Consent</th><th>Reply</th><th>Registry case</th><th>Blackboard</th></tr>${r.requests.map(q=>`<tr><td><b>${e(q.reference)}</b></td><td>${dt(q.created_at)}</td><td>${e(q.organisation)}</td><td>${e(q.student_number)}</td><td>${e(q.claimed_award)}, ${e(q.claimed_year)}</td><td>${vl(q.consent)}</td><td>${vl(q.status)}</td><td>${e(q.ticket_id||'-')}</td><td>${pb(q.problem_id)}</td></tr>`).join('')}</table>`:'<p class="muted">No requests yet.</p>'}</div></section>`}
+
+async function vcStudent(){const r=await api('/api/vcentre/my-requests');
+ main.innerHTML=`<div class="kicker">Verification centre</div><h1>Requests to verify your degree</h1>
+ <p class="muted">When an employer asks UOWD to confirm your graduation, nothing is shared until you agree. If you agree, the employer sees only that you graduated, your award and your conferral date - and only if the details they gave match the Registry record.</p>
+ <div id="reqs" style="margin-top:14px">${r.requests.length?r.requests.map(q=>`<section class="panel pad" style="margin-bottom:14px"><div class="between"><h2>${e(q.organisation)}</h2>${q.consent==='pending'?vl('awaiting_consent'):vl(q.status)}</div>
+ <dl class="kv"><dt>Reference</dt><dd>${e(q.reference)}</dd><dt>Contact</dt><dd>${e(q.contact_name)} · ${e(q.contact_email)}</dd><dt>Reason given</dt><dd>${e(q.purpose)}</dd><dt>Degree they stated</dt><dd>${e(q.claimed_award)}, ${e(q.claimed_year)}</dd>
+ <dt>Shared if you agree</dt><dd>${q.shared_if_granted.map(e).join(', ')}</dd><dt>${q.consent==='pending'?'Answer by':'Your decision'}</dt><dd>${q.consent==='pending'?dt(q.consent_deadline):e(lab(q.consent))}</dd>${q.consent!=='pending'?`<dt>Reply to the employer</dt><dd>${e(q.message||'')}</dd>`:''}</dl>
+ ${q.consent==='pending'?`<div class="actions"><button class="primary" data-g="${e(q.reference)}" data-d="grant">Agree to share</button><button data-g="${e(q.reference)}" data-d="decline">Decline</button></div><div class="error hidden" id="e-${e(q.reference)}" role="alert"></div>`:''}
+ <details><summary>Audit trail</summary>${auditTable(q.audit)}</details></section>`).join(''):'<div class="panel pad"><p class="muted">There are no verification requests about you.</p></div>'}</div>`;
+ main.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{const x=$('#e-'+b.dataset.g);x.classList.add('hidden');b.disabled=true;
+  try{await api(`/api/vcentre/my-requests/${enc(b.dataset.g)}/consent`,{decision:b.dataset.d});vcStudent()}catch(err){x.textContent=err.message;x.classList.remove('hidden');b.disabled=false}})}
+
+async function employerPage(){
+ main.innerHTML=`<div class="kicker">Graduation verification</div><h1>Verify a UOWD degree</h1>
+ <p class="muted">For employers and other organisations. We ask the graduate for consent first. If they agree and the details you give match our records, we confirm the award and conferral date; otherwise nothing is disclosed.</p>
+ <div class="grid2" style="margin-top:16px"><section class="panel pad"><h2>Request a verification</h2><form id="ef">
+ <label for="eo">Organisation</label><input id="eo" required><label for="en">Your name</label><input id="en" required><label for="em">Your work e-mail</label><input id="em" type="email" required>
+ <label for="es">Graduate's student number</label><input id="es" required><label for="eg">Graduate's full name</label><input id="eg" required>
+ <label for="ea">Degree awarded (as stated by the candidate)</label><input id="ea" required placeholder="e.g. Bachelor of Computer Science"><label for="ey">Graduation year</label><input id="ey" required inputmode="numeric" maxlength="4" placeholder="e.g. 2024">
+ <label for="ep">Reason for the check</label><textarea id="ep" rows="2" required placeholder="e.g. pre-employment screening for a data analyst role"></textarea>
+ <label class="check"><input type="checkbox" id="ed"> I have a legitimate reason for this check and the candidate knows about it.</label>
+ <div id="eerr" class="error hidden" role="alert"></div><button class="primary">Submit request</button></form><div id="eout"></div></section>
+ <section class="panel pad"><h2>Check a request</h2><form id="cf"><label for="cr">Reference</label><input id="cr" required placeholder="GV-…"><label for="cc">Access code</label><input id="cc" required>
+ <div id="cerr" class="error hidden" role="alert"></div><button class="primary">Check status</button></form><div id="cout" style="margin-top:12px"></div></section></div>`;
+ const showReply=(r,el)=>{el.innerHTML=`<div class="between"><h3>${e(r.reference)}</h3>${vl(r.status)}</div><p>${e(r.message||'')}</p>
+  ${Object.keys(r.disclosed||{}).length?`<dl class="kv"><dt>Graduated</dt><dd>Yes</dd><dt>Award</dt><dd>${e(r.disclosed.award)}</dd><dt>Conferral date</dt><dd>${e(r.disclosed.conferral_date)}</dd></dl>`:''}
+  <p class="small muted">Submitted ${dt(r.submitted_at)}${r.status==='awaiting_consent'?` · the graduate can answer until ${dt(r.consent_deadline)}`:''}</p>`};
+ $('#ef').onsubmit=async ev=>{ev.preventDefault();const x=$('#eerr');x.classList.add('hidden');
+  try{const r=await api('/api/vcentre/employer/requests',{organisation:$('#eo').value,contact_name:$('#en').value,contact_email:$('#em').value,student_number:$('#es').value,graduate_name:$('#eg').value,award:$('#ea').value,year:$('#ey').value,purpose:$('#ep').value,declaration:$('#ed').checked});
+   $('#ef').classList.add('hidden');$('#eout').innerHTML=`<p class="success">Request received.</p><dl class="kv"><dt>Reference</dt><dd><b>${e(r.reference)}</b></dd><dt>Access code</dt><dd><b>${e(r.access_code)}</b></dd></dl><p class="small muted">Keep the reference and the access code: you need both to see the answer, and the code is shown only once.</p>`;
+   $('#cr').value=r.reference;$('#cc').value=r.access_code;showReply(r,$('#cout'))}
+  catch(err){x.textContent=err.message;x.classList.remove('hidden')}};
+ $('#cf').onsubmit=async ev=>{ev.preventDefault();const x=$('#cerr');x.classList.add('hidden');
+  try{showReply(await api('/api/vcentre/employer/status',{reference:$('#cr').value,access_code:$('#cc').value}),$('#cout'))}catch(err){x.textContent=err.message;x.classList.remove('hidden')}}}
+
 /* ------------------------------------------------------------------ boot */
 (async()=>{try{user=(await api('/api/auth/me')).user;header();
  if(page==='face-login'){if(user){location.href='/chat.html';return}await faceLogin()}
- else if(page==='face')await faceEnrol();else if(page==='biometrics')await bioAdmin();else if(page==='docverify')await docDash()}
+ else if(page==='face')await faceEnrol();else if(page==='biometrics')await bioAdmin();else if(page==='docverify')await docDash();else if(page==='vcentre')await vcentre();else if(page==='employer-verify')await employerPage()}
  catch(x){main.innerHTML=`<div class="panel pad"><h2>Something went wrong</h2><p>${e(x.message)}</p></div>`}})();
 window.addEventListener('pagehide',stopCamera);

@@ -22,7 +22,7 @@ from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, R
 from starlette.routing import Mount, Route, WebSocketRoute
 from starlette.staticfiles import StaticFiles
 
-from . import db, security, console_api, platform_api
+from . import db, security, console_api, platform_api, vcentre_api
 from .services import biometrics
 from .a2a import auth as a2a_auth
 from .a2a.server import REGISTRY
@@ -871,6 +871,7 @@ routes = [
     Route("/api/inbox", inbox), Route("/api/metrics/summary", metrics_summary),
     *console_api.routes,
     *platform_api.routes,
+    *vcentre_api.routes,
     Route("/.well-known/agent-card.json", a2a_card),
     Route("/a2a/{agent}/.well-known/agent-card.json", a2a_card), Route("/a2a/{agent}", a2a_rpc, methods=["POST"]),
     Mount("/", StaticFiles(directory=str(WEB), html=True), name="web"),

@@ -51,7 +51,7 @@ function summarize(e) {
   if (t === 'final' && d.verified !== undefined) return `${d.verified ? 'Verified' : 'Not verified'}: ${(d.reasons || []).slice(0, 2).join('; ')}`;
   if (t === 'id_card_ocr') return `Number ${d.student_number || '?'}, ${d.name || '?'}, QR ${d.qr_valid ? 'valid' : 'not valid'}`;
   if (t === 'id_card_image') return `Card image for ${d.claimed_user?.username || '?'} (${d.purpose || 'verify'})`;
-  if (t === 'final') return `${label(d.decision?.kind)}: ${d.answer}`;
+  if (t === 'final') return `${label(d.decision?.kind)}: ${d.answer || d.message || d.verdict || ''}`;
   if (t === 'risk_hypothesis') return `${d.summary} (${d.risk_level}, early-warning score ${d.ews})`;
   if (t === 'policy_knowledge') return (d.guidance || []).map(g => g.title).join('; ');
   if (t === 'standing_assessment') return `${d.headline}${d.sufficient ? '' : ' (provisional)'}`;
@@ -112,7 +112,7 @@ function problemList() {
   return `<div class="plist">${S.problems.map(p => `<a href="#/problem/${enc(p.problem_id)}" ${p.problem_id === S.pid ? 'aria-current="page" style="background:#eef3ee"' : ''}>
     <span class="t"><span class="id">${esc(p.problem_id)}</span><span class="status ${esc(p.status)}">${p.running ? 'solving' : label(p.status)}</span></span>
     <span class="title">${esc(p.title || p.summary)}</span>
-    <span class="kind">${({academic: 'Academic early warning', identity: 'ID card check', document: 'Certificate check'})[p.kind] || 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
+    <span class="kind">${({academic: 'Academic early warning', identity: 'ID card check', document: 'Certificate check', graduation: 'Graduation verification'})[p.kind] || 'UOWD enquiry'}, ${p.cycles || 0} cycles, epoch ${(p.epoch || 0) + 1}, ${ago(p.created_at)}</span></a>`).join('')}</div>`;
 }
 async function showProblems() {
   try { await loadProblems(); } catch (x) { main.innerHTML = `<div class="error">${esc(x.message)}</div>`; return; }
@@ -124,7 +124,7 @@ async function showProblems() {
 }
 function filters() {
   return `<div class="filters"><select id="fkind" aria-label="Filter by domain"><option value="">All domains</option>
-    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="academic" ${S.kindFilter === 'academic' ? 'selected' : ''}>Academic early warning</option><option value="identity" ${S.kindFilter === 'identity' ? 'selected' : ''}>ID card checks</option><option value="document" ${S.kindFilter === 'document' ? 'selected' : ''}>Certificate checks</option></select>
+    <option value="inquiry" ${S.kindFilter === 'inquiry' ? 'selected' : ''}>UOWD enquiries</option><option value="academic" ${S.kindFilter === 'academic' ? 'selected' : ''}>Academic early warning</option><option value="identity" ${S.kindFilter === 'identity' ? 'selected' : ''}>ID card checks</option><option value="document" ${S.kindFilter === 'document' ? 'selected' : ''}>Certificate checks</option><option value="graduation" ${S.kindFilter === 'graduation' ? 'selected' : ''}>Graduation verification</option></select>
     <select id="fstatus" aria-label="Filter by status"><option value="">Any status</option>${['solving', 'solved', 'needs_human', 'needs_input', 'escalated', 'partial', 'unresolved'].map(s => `<option value="${s}" ${S.statusFilter === s ? 'selected' : ''}>${label(s)}</option>`).join('')}</select></div>`;
 }
 function bindFilters() {
@@ -269,6 +269,7 @@ function finalPanel(final, p, running) {
   const d = final.data;
   if (p.kind === 'document' && d.verdict) return `<div class="final"><h2>${esc(d.verdict)}</h2><p>${esc(d.next_step || '')}</p><ul>${(d.evidence || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="fmeta">${d.ticket ? `Registry review case ${esc(d.ticket)} raised. ` : ''}Proposed by ${esc(final.source_agent)}, ${label(final.status)}${final.status_by ? ' by ' + esc(final.status_by) : ''}.</div></div>`;
   if (p.kind === 'identity' && d.verified !== undefined) return `<div class="final"><h2>${d.verified ? 'Identity verified' : 'Identity not verified'}</h2><ul>${(d.reasons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="fmeta">Proposed by ${esc(final.source_agent)}, ${label(final.status)}.</div></div>`;
+  if (p.kind === 'graduation') { const dis = d.disclosed || {}; return `<div class="final"><h2>${esc(cap(label(d.status || 'reply')))}</h2><p>${esc(d.message || '')}</p>${Object.keys(dis).length ? `<ul><li>Graduated: yes</li><li>Award: ${esc(dis.award)}</li><li>Conferral date: ${esc(dis.conferral_date)}</li></ul>` : '<p class="muted">Nothing disclosed to the employer.</p>'}<div class="fmeta">Reply for the employer, proposed by ${esc(final.source_agent)}, ${label(final.status)}.</div></div>`; }
   if (p.kind === 'academic') return `<div class="final"><h2>${esc(d.headline)}</h2>
     <ul>${(d.actions || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
     <div class="fmeta">Urgency: ${esc(d.urgency)}. Based on: ${esc(d.based_on || '-')}. ${esc(d.disclaimer || '')}<br>Proposed by ${esc(final.source_agent)}, ${label(final.status)}${final.status_by ? ' by ' + esc(final.status_by) : ''}.</div></div>`;

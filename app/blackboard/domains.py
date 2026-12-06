@@ -7,6 +7,7 @@ derived. Two domains are registered:
   academic academic early-warning - spotting students at risk of not progressing (the brief's iterative pattern)
   identity student / staff ID-card verification (signed QR, OCR, live face check)
   document certificate verification (registry signature, OCR, forensics)
+  graduation employer graduation-verification request, answered only with the graduate's consent
 """
 from __future__ import annotations
 
@@ -127,7 +128,30 @@ DOCUMENT = DomainSpec(
     final_topic="final", final_status=lambda final, state: "solved" if final else "unresolved",
 )
 
-DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, ACADEMIC, IDENTITY, DOCUMENT)}
+
+
+def _records_if_consented(state: dict) -> tuple[bool, str]:
+    rows = state["live"].get("consent_status", [])
+    if not rows:
+        return False, "consent not established yet"
+    if rows[-1]["data"].get("state") != "granted":
+        return True, f"not needed - consent is {rows[-1]['data'].get('state')}"
+    rec = state["live"].get("graduation_record", [])
+    return (bool(rec), "graduation record checked against the Registry" if rec else "consent granted - Registry check missing")
+
+
+GRADUATION = DomainSpec(
+    kind="graduation", title="Employer graduation verification",
+    description="Employer request -> graduate consent -> Registry graduation record check -> minimal-disclosure reply.",
+    criteria=[Criterion("Employer request recorded", "observation", "verification_request"),
+              Criterion("Graduate consent established", "analysis", "consent_status"),
+              Criterion("Registry record checked (only after consent)", check=_records_if_consented),
+              Criterion("A reply for the employer exists", "solution", "final")],
+    final_topic="final",
+    final_status=lambda final, state: "solved" if final else "unresolved",
+)
+
+DOMAINS: dict[str, DomainSpec] = {d.kind: d for d in (INQUIRY, ACADEMIC, IDENTITY, DOCUMENT, GRADUATION)}
 
 
 def spec(kind: str) -> DomainSpec:

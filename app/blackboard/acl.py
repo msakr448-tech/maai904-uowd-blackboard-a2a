@@ -2,7 +2,7 @@
 
 Every A2A call reaches the Blackboard with an AUTHENTICATED caller (see app/a2a/auth.py). The policy decides:
 
-  domains          which problem kinds the principal may see at all  ("inquiry", "academic", "identity", "document", "*")
+  domains          which problem kinds the principal may see at all  ("inquiry", "academic", "identity", "document", "graduation", "*")
   write            which knowledge types it may contribute
   arbiter          may accept/reject OTHER principals' entries and resolve conflicts
   update_any       may create new versions of OTHER principals' entries (human reviewers only)
@@ -39,7 +39,7 @@ def P(domains, write=(), **kw) -> Policy:
 
 
 INQ, ACAD, ANY = ("inquiry",), ("academic",), ("*",)
-IDV, DOC = ("identity",), ("document",)
+IDV, DOC, GRAD = ("identity",), ("document",), ("graduation",)
 
 POLICIES: dict[str, Policy] = {
     # ---- infrastructure principals
@@ -49,6 +49,10 @@ POLICIES: dict[str, Policy] = {
     "human_reviewer": P(ANY, {"analysis", "solution", "knowledge"}, arbiter=True, update_any=True),
     "gateway_agent": P(INQ + IDV + DOC, {"observation"}, read_restricted=True, create_problems=True),
     "academic_gateway": P(ACAD, {"observation"}, create_problems=True),
+    # Verification centre gateway: opens desk and employer problems, records a graduate's consent decision and asks
+    # the society to reconsider (a request), which re-opens an answered problem - hence admin, but only in its domains
+    "verification_gateway": P(IDV + GRAD, {"observation", "request"}, read_restricted=True, create_problems=True,
+                              admin=True),
     # ---- UOWD inquiry knowledge sources
     "context_agent": P(INQ, {"observation"}, read_restricted=True),
     "safety_agent": P(INQ, {"observation", "analysis"}, read_restricted=True),
@@ -80,6 +84,10 @@ POLICIES: dict[str, Policy] = {
     "registry_records_agent": P(DOC, {"analysis"}),
     "vlm_agent": P(DOC, {"analysis"}),
     "document_verification_agent": P(DOC, {"solution"}),
+    # ---- employer graduation verification (app/agents/graduation.py)
+    "consent_agent": P(GRAD, {"analysis"}, read_restricted=True),
+    "graduation_records_agent": P(GRAD, {"analysis"}, read_restricted=True),
+    "graduation_reply_agent": P(GRAD, {"solution"}, read_restricted=True),
 }
 
 DEPARTMENT_POLICY = P(INQ, {"knowledge", "hypothesis", "request"})

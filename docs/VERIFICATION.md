@@ -38,6 +38,26 @@ All screenshots are in [screenshots/verification/](screenshots/verification).
 * Text recognition on certificates is imperfect (the OCR text on the board is noisy); the decision relies on the QR
   code and the Registry signature, not on the OCR text.
 
+## Verification centre
+
+The Verification centre (`/vcentre.html`, `/employer-verify.html`, `app/services/vcentre.py`) combines two checks:
+
+* **Desk identity check (staff).** The card presented is checked by the ID-card agents (`identity` problem). An
+  optional live face check compares the person with the face template they enrolled for face sign-in, after the
+  head-turn liveness check; it is not a sign-in attempt and nothing from the camera is stored. The staff member
+  then records *confirmed*, *not confirmed* (note required) or *refer to the Registry* (note required, Registry case
+  raised). The decision is written to the Blackboard by `human_reviewer`.
+* **Employer graduation verification (public, with consent).** An employer submits a request and receives a
+  reference and a one-time access code. A `graduation` problem is opened: `consent_agent` states that consent is
+  pending and `graduation_reply_agent` answers "awaiting consent". The graduate sees the request (who asks, why, what
+  would be shared) and agrees or declines within 14 days. The decision is written to the board and a request asks
+  for `consent_status` again, so the problem re-opens in a new epoch. Only with consent does
+  `graduation_records_agent` read the Registry record; the reply then confirms the award and conferral date when
+  the stated name, award and year match a valid record, and otherwise discloses nothing and raises a Registry case.
+  A confirmed answer stays visible to the employer for 30 days.
+
+Tests: `tests/test_verification_centre.py`.
+
 ## Set-up notes
 
 * On by default (`VERIFICATION_FEATURES=true`). Account recovery, face login and the other archived features stay off

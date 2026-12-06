@@ -71,6 +71,17 @@ official policy; the output is always a recommendation for an advisor, never an 
 
 Details, results and limits: [VERIFICATION.md](VERIFICATION.md).
 
+### Verification centre: employer graduation verification (`graduation`, `app/agents/graduation.py`)
+
+| Agent | Role | Activated by | Writes | Tools / logic |
+|---|---|---|---|---|
+| **consent_agent** | assessment | `verification_request` present, `consent_status` absent this epoch; also `provides` `consent_status`, so a request re-runs it | `consent_status` (pending / granted / declined / expired, scope, valid until) | reads the graduate's decision (`graduate_consent`) and the consent deadline from the board |
+| **graduation_records_agent** | assessment | `consent_status.state` = granted, `graduation_record` absent this epoch | `graduation_record` (restricted: found, name / award / year match, record valid) | Registry issued-degree records; it never runs before consent |
+| **graduation_reply_agent** | solution | `consent_status` present, `final` absent this epoch | `final` (awaiting consent, declined, expired, confirmed with award and date only, or not confirmed with nothing disclosed) | minimal-disclosure rules; a "not confirmed" reply raises a Registry review case |
+
+The graduate's decision is written by the `verification_gateway` principal, which then asks for `consent_status`
+again; the fulfilled request opens a new epoch, exactly like the academic early-warning iteration.
+
 ## D. Infrastructure and observers
 
 | Agent | What it does |

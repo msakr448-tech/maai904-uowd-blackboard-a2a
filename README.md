@@ -18,6 +18,9 @@ It solves two kinds of problems on the same platform:
 * **ID card and certificate verification** - checks a student or staff ID card (signed QR code + text recognition)
   and UOWD degree certificates (Registry signature + image forensics), sending anything doubtful to the Registry.
   See [docs/VERIFICATION.md](docs/VERIFICATION.md).
+* **Verification centre** - staff check the identity of a person at the desk (ID card + optional live face check +
+  a recorded human decision), and employers ask UOWD to confirm a graduation. Nothing is shared until the graduate
+  consents, and then only the award and conferral date when the stated details match the Registry record.
 
 The **Blackboard console** (`/console.html`) shows what happens inside: the board itself, every contribution with its
 provenance and version history, the controller's decisions cycle by cycle, A2A tasks, Pub/Sub events, competing
@@ -241,6 +244,20 @@ Two extra modules share the same database, accounts and agents. The full descrip
    score, the reasons, the suspicious areas and the next steps.
 4. From there you can download the PDF report and approve, reject or escalate the document.
 
+**Verification centre**
+
+1. Open **Verify a graduate** without signing in (`/employer-verify.html`). Enter an organisation, a contact, the
+   student number `1122334`, the name `Aisha Rahman`, the degree `Bachelor of Computer Science`, the year `2024` and a
+   reason, tick the declaration and submit. Note the reference and the access code: the request is awaiting consent.
+2. Sign in as the graduate `1122334` / `Student@12345`, open **Verification centre** and click **Agree to share**
+   (or **Decline**).
+3. Back on the employer page, check the request with the reference and the access code: it is confirmed with the
+   award and conferral date only. A request whose details do not match the record is answered "not confirmed",
+   discloses nothing and creates a Registry case.
+4. Sign in as Registry staff `S10001` / `Staff@12345`, open **Verification centre**: **Desk identity check** checks a
+   card (use **Use the issued card (demo)**), runs an optional live face check against the person's face sign-in
+   template and records the staff decision; **Employer requests** lists every request with its Blackboard problem.
+
 **Evaluation**
 
 * `python scripts/evaluate_documents.py --n 20` runs the full document pipeline on a held-out test set and writes
@@ -254,7 +271,7 @@ Two extra modules share the same database, accounts and agents. The full descrip
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Expected: `84 passed, 3 skipped` (one skipped test covers the archived account-recovery feature; two check the real LangGraph
+Expected: every test passes and a few are skipped by design (one skipped test covers the archived account-recovery feature; two check the real LangGraph
 and CrewAI libraries and run when `requirements-frameworks.txt` is installed - GitHub Actions runs them in a separate job). The suite includes a
 full distributed test that starts the broker, the Blackboard server, the Node.js agent (if installed) and the agents
 host as separate processes. Stop any running servers first only if they use the same ports as your `.env` (the tests
@@ -295,7 +312,7 @@ All settings come from `.env` or environment variables; see `.env.example`.
 | `A2A_REMOTE_AGENTS` | empty | `name=url,...` agents in other processes or languages |
 | `A2A_MODE`, `A2A_BASE` | `inproc` | send A2A calls to local agents over HTTP too (`http`) |
 | `BB_MAX_CYCLES`, `BB_MAX_EPOCHS`, `BB_CONTROLLER_TIMEOUT`, `BB_QUIESCENCE_MS`, `A2A_TASK_TIMEOUT` | 40, 3, 180 s, 350 ms, 120 s | controller budgets |
-| `VERIFICATION_FEATURES` | `true` | ID card and certificate verification (Verification page, 8 agents) |
+| `VERIFICATION_FEATURES` | `true` | ID card and certificate verification (Verification page, 8 agents) and the Verification centre (3 agents) |
 | `CONSOLE_PUBLIC` | `false` | console without login (private demo machines only) |
 | `LOG_LEVEL` | `INFO` | Python logging level |
 
