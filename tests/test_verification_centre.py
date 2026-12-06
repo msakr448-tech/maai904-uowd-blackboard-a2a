@@ -115,3 +115,34 @@ def test_staff_desk_check_records_a_human_decision_on_the_blackboard():
         assert not r2["card"]["card_matches"]
     e = db.one("SELECT * FROM bb_entries WHERE problem_id=? AND topic='desk_decision'", (chk["problem_id"],))
     assert e and e["source_agent"] == "human_reviewer"
+
+
+def test_registry_officer_can_confirm_or_uphold_an_unconfirmed_request():
+    r = submit(student_number="7654321", graduate_name="Omar Khalid", award="Bachelor of Business", year="2025")
+    assert consent("7654321", r["reference"], "grant")["status"] == "not_confirmed"
+    with TestClient(app) as c:
+        signin(c, "S10002", "Staff@12345")       # IT staff may not decide Registry matters
+        assert c.post(f"/api/vcentre/requests/{r['reference']}/review",
+                      json={"decision": "confirm", "note": "x"}).status_code == 403
+    with TestClient(app) as c:
+        signin(c, "S10001", "Staff@12345")       # Registry
+        assert c.post(f"/api/vcentre/requests/{r['reference']}/review", json={"decision": "confirm"}).status_code == 400
+        out = c.post(f"/api/vcentre/requests/{r['reference']}/review",
+                     json={"decision": "confirm", "note": "award abbreviated by the employer"}).json()
+        assert out["status"] == "confirmed" and out["reviewed"]
+        assert c.post(f"/api/vcentre/requests/{r['reference']}/review",
+                      json={"decision": "uphold", "note": "again"}).status_code == 400
+    s = status(r["reference"], r["access_code"]).json()
+    assert s["status"] == "confirmed"
+    assert s["disclosed"] == {"graduated": True, "award": "Bachelor of Business - Finance", "conferral_date": "20 March 2025"}
+    t = db.one("SELECT status FROM tickets WHERE id=(SELECT ticket_id FROM employer_requests WHERE id=?)", (r["reference"],))
+    assert t["status"] == "resolved"
+    # an officer can also keep the answer "not confirmed"; nothing is disclosed
+    r2 = submit(student_number="7654321", graduate_name="Omar Khalid", award="Master of Finance", year="2025")
+    consent("7654321", r2["reference"], "grant")
+    with TestClient(app) as c:
+        signin(c, "S10001", "Staff@12345")
+        out = c.post(f"/api/vcentre/requests/{r2['reference']}/review",
+                     json={"decision": "uphold", "note": "no such award"}).json()
+        assert out["status"] == "not_confirmed"
+    assert status(r2["reference"], r2["access_code"]).json()["disclosed"] == {}

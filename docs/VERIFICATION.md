@@ -54,7 +54,9 @@ The Verification centre (`/vcentre.html`, `/employer-verify.html`, `app/services
   for `consent_status` again, so the problem re-opens in a new epoch. Only with consent does
   `graduation_records_agent` read the Registry record; the reply then confirms the award and conferral date when
   the stated name, award and year match a valid record, and otherwise discloses nothing and raises a Registry case.
-  A confirmed answer stays visible to the employer for 30 days.
+  A confirmed answer stays visible to the employer for 30 days. A Registry officer can review a request that was not confirmed: *confirm*
+  discloses the degree as held in the Registry record (the graduate has already consented), *cannot confirm*
+  keeps the answer; the decision is a `human_reviewer` entry and the reply agent reconsiders in a new epoch.
 
 Tests: `tests/test_verification_centre.py`.
 

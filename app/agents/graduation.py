@@ -102,6 +102,8 @@ class GraduationRecordsAgent(KnowledgeSource):
                 year_match=str(r.get("year") or "").strip() in rec["conferral_date"],
                 record_valid=rec["status"] == "valid")
             out["all_match"] = all(out[k] for k in ("name_match", "award_match", "year_match", "record_valid"))
+            out["record"] = {"holder_name": rec["holder_name"], "award": rec["award"],
+                             "conferral_date": rec["conferral_date"], "valid": rec["status"] == "valid"}
             if out["all_match"]:
                 out["confirmed"] = {"award": rec["award"], "conferral_date": rec["conferral_date"]}
             out["mismatches"] = [k.replace("_match", "").replace("record_valid", "record not valid")
@@ -119,6 +121,7 @@ class GraduationReplyAgent(KnowledgeSource):
     description = "Writes the employer's reply with minimal disclosure, or a consent status message."
     role = "solution"
     priority = 40
+    provides = ["final"]          # a Registry review asks for the reply to be reconsidered
     trigger = {"kinds": ["graduation"], "requires": ["consent_status"], "absent": ["final"], "epoch_scoped": True}
     skills = [skill("reply", "Employer reply", "Minimal-disclosure reply for a graduation verification request",
                     ["privacy", "verification"])]
@@ -142,6 +145,22 @@ class GraduationReplyAgent(KnowledgeSource):
                 return {"note": "waiting for the Registry check"}
             derived.append(rec["entry_id"])
             d = rec["data"]
+            review = self.latest(pid, "registry_review")
+            if review:
+                derived.append(review["entry_id"])
+                rv = review["data"]
+                if rv.get("decision") == "confirm" and d.get("record", {}).get("valid"):
+                    out = {"status": "confirmed", "registry_reviewed": True,
+                           "disclosed": {"graduated": True, "award": d["record"]["award"],
+                                         "conferral_date": d["record"]["conferral_date"]},
+                           "valid_until": consent["data"].get("valid_until"),
+                           "message": "After review, the UOWD Registry confirms the graduate's degree as shown."}
+                else:
+                    out = {"status": "not_confirmed", "registry_reviewed": True, "disclosed": {},
+                           "message": "After review, the UOWD Registry cannot confirm the details given."}
+                self.revise(pid, "solution", "final", {**out, "decision": {"kind": out["status"]}}, 1.0,
+                            derived_from=derived, rationale=f"Registry review: {rv.get('decision')}")
+                return {"note": f"{out['status']} after Registry review"}
             if d.get("all_match"):
                 out = {"status": "confirmed", "disclosed": {"graduated": True, **d["confirmed"]},
                        "valid_until": consent["data"].get("valid_until"),

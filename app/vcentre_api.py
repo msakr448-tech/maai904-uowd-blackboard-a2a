@@ -115,6 +115,22 @@ async def staff_requests(request: Request):
     return ok({"requests": await run_in_threadpool(vc.staff_requests)})
 
 
+async def review(request: Request):
+    u = who(request, STAFF)
+    if not u:
+        return err("Staff only", 403)
+    b = await body(request)
+    try:
+        return ok(await run_in_threadpool(vc.registry_review, u, request.path_params["rid"], b.get("decision", ""),
+                                          b.get("note", "")))
+    except PermissionError as exc:
+        return err(str(exc), 403)
+    except LookupError as exc:
+        return err(str(exc), 404)
+    except ValueError as exc:
+        return err(str(exc))
+
+
 routes = [
     Route("/api/vcentre/desk", desk_list), Route("/api/vcentre/desk/card.png", desk_card),
     Route("/api/vcentre/desk", desk_check, methods=["POST"]),
@@ -125,4 +141,5 @@ routes = [
     Route("/api/vcentre/my-requests", my_requests),
     Route("/api/vcentre/my-requests/{rid}/consent", consent, methods=["POST"]),
     Route("/api/vcentre/requests", staff_requests),
+    Route("/api/vcentre/requests/{rid}/review", review, methods=["POST"]),
 ]

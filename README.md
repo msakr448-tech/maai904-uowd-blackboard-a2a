@@ -257,6 +257,8 @@ Two extra modules share the same database, accounts and agents. The full descrip
 4. Sign in as Registry staff `S10001` / `Staff@12345`, open **Verification centre**: **Desk identity check** checks a
    card (use **Use the issued card (demo)**), runs an optional live face check against the person's face sign-in
    template and records the staff decision; **Employer requests** lists every request with its Blackboard problem.
+   A request that could not be confirmed shows a **Registry review** panel: Registry staff can confirm the degree as
+   held in the Registry record, or keep the answer "not confirmed"; the employer's status updates either way.
 
 **Evaluation**
 

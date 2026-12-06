@@ -250,10 +250,10 @@ def _expire_stale() -> None:
         audit(r["id"], "system", "consent_expired")
 
 
-def _reconsider(rid: str, reason: str) -> None:
+def _reconsider(rid: str, reason: str, need: str = "consent_status", target: str = "consent_agent") -> None:
     r = db.one("SELECT * FROM employer_requests WHERE id=?", (rid,))
-    _bb(GW, "write_blackboard", problem_id=r["problem_id"], knowledge_type="request", topic="request:consent_status",
-        data={"need": "consent_status", "reason": reason, "target": "consent_agent"})
+    _bb(GW, "write_blackboard", problem_id=r["problem_id"], knowledge_type="request", topic=f"request:{need}",
+        data={"need": need, "reason": reason, "target": target})
     _solve(rid)
 
 
@@ -279,6 +279,35 @@ def consent_decide(student: dict, rid: str, decision: str) -> dict:
     audit(rid, student["full_name"], "consent_" + ("granted" if decision == "grant" else "declined"))
     _reconsider(rid, f"the graduate {'granted' if decision == 'grant' else 'declined'} consent")
     return graduate_view(rid)
+
+
+def registry_review(staff: dict, rid: str, decision: str, note: str = "") -> dict:
+    """A Registry officer reviews a request the agents could not confirm. "confirm" discloses the degree as held in the
+    Registry record (the graduate already consented); "uphold" keeps the answer "not confirmed". The decision is a
+    human-reviewer entry on the Blackboard, and the problem is reconsidered in a new epoch."""
+    _db()
+    if decision not in ("confirm", "uphold"):
+        raise ValueError("decision must be confirm or uphold")
+    if staff["role"] != "admin" and staff.get("department") != "registry":
+        raise PermissionError("Only Registry staff or an administrator can review graduation requests.")
+    r = db.one("SELECT * FROM employer_requests WHERE id=?", (rid,))
+    if not r:
+        raise LookupError("unknown request")
+    if r["consent"] != "granted" or r["status"] != "not_confirmed":
+        raise ValueError("Only requests that the graduate consented to and that could not be confirmed can be reviewed.")
+    if (db.loads(r["reply"], {}) or {}).get("registry_reviewed"):
+        raise ValueError("This request was already reviewed.")
+    if not note.strip():
+        raise ValueError("Add a short note explaining the decision.")
+    _bb(REVIEWER, "write_blackboard", problem_id=r["problem_id"], knowledge_type="analysis", topic="registry_review",
+        data={"decision": decision, "note": note[:300], "officer": staff["full_name"]})
+    audit(rid, staff["full_name"], "registry_" + ("confirmed" if decision == "confirm" else "upheld"), note[:200])
+    _reconsider(rid, f"Registry review by {staff['full_name']}: {decision}", need="final", target="graduation_reply_agent")
+    r = db.one("SELECT * FROM employer_requests WHERE id=?", (rid,))
+    if r["ticket_id"]:
+        tickets.update(r["ticket_id"], status="resolved", author=staff["full_name"],
+                       reply=f"Registry review recorded ({decision}): {note[:200]}")
+    return {r2["reference"]: r2 for r2 in staff_requests()}[rid]
 
 
 def _reply(r: dict) -> dict:
@@ -326,6 +355,9 @@ def staff_requests() -> list[dict]:
     return [{"reference": r["id"], "problem_id": r["problem_id"], "organisation": r["organisation"],
              "student_number": r["student_number"], "claimed_award": r["claimed_award"], "claimed_year": r["claimed_year"],
              "consent": r["consent"], "status": r["status"], "ticket_id": r["ticket_id"], "created_at": r["created_at"],
+             "reviewed": bool((db.loads(r["reply"], {}) or {}).get("registry_reviewed")),
+             "review_needed": r["consent"] == "granted" and r["status"] == "not_confirmed"
+             and not (db.loads(r["reply"], {}) or {}).get("registry_reviewed"),
              "audit": audit_log(r["id"])} for r in rows]
 
 
