@@ -37,6 +37,7 @@ DEMO_DOCS = [
     ("UOWD-2025-OK93LM", "degree", "Omar Khalid", "7654321", "Bachelor of Business - Finance", "20 March 2025"),
     ("UOWD-2023-FZ11PA", "degree", "Fatima Zahra", "5566778", "Master of Business Administration", "12 October 2023"),
     ("UOWD-2022-JM55XR", "degree", "John Mathew", "4455667", "Master of Engineering Management", "08 April 2022"),
+    ("UOWD-2026-MS11AI", "degree", "Mohamed Sakr", "1122335", "Master of Artificial Intelligence", "10 December 2026"),
 ]
 
 
