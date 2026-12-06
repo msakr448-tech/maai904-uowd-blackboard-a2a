@@ -299,6 +299,10 @@ def registry_review(staff: dict, rid: str, decision: str, note: str = "") -> dic
         raise ValueError("This request was already reviewed.")
     if not note.strip():
         raise ValueError("Add a short note explaining the decision.")
+    if decision == "confirm" and not db.one("SELECT 1 x FROM issued_documents WHERE student_number=? AND doc_type='degree' "
+                                            "AND status='valid'", (r["student_number"],)):
+        raise ValueError("There is no valid degree record for this student number in the Registry, so it cannot be "
+                         "confirmed. Use 'Cannot confirm'.")
     _bb(REVIEWER, "write_blackboard", problem_id=r["problem_id"], knowledge_type="analysis", topic="registry_review",
         data={"decision": decision, "note": note[:300], "officer": staff["full_name"]})
     audit(rid, staff["full_name"], "registry_" + ("confirmed" if decision == "confirm" else "upheld"), note[:200])
